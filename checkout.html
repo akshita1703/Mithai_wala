@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Mithaiwala</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#5B1520">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page woocommerce-checkout woocommerce-page">
+  <div id="site-header"></div>
+
+  <main>
+    <header class="page-hero">
+      <div class="wrap">
+        <nav class="woocommerce-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">✦</span><a href="cart.html">Cart</a><span class="sep">✦</span>Checkout</nav>
+        <h1 data-checkout-title>Checkout</h1>
+      </div>
+    </header>
+
+    <section class="section" style="padding-top:60px">
+      <div class="wrap woocommerce" data-checkout-page>
+        <form class="checkout woocommerce-checkout checkout-layout" novalidate data-checkout-form>
+          <div class="col2-set" id="customer_details">
+            <div class="woocommerce-info">Returning customer? Your details are saved on this device after your first order.</div>
+            <div class="woocommerce-billing-fields">
+              <h3 class="section-title">Delivery details</h3>
+              <div class="form-row">
+                <div class="field"><label for="billing_first_name">First name <abbr title="required">*</abbr></label><input id="billing_first_name" name="first_name" required autocomplete="given-name"></div>
+                <div class="field"><label for="billing_last_name">Last name <abbr title="required">*</abbr></label><input id="billing_last_name" name="last_name" required autocomplete="family-name"></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="billing_phone">Mobile number <abbr title="required">*</abbr></label><input id="billing_phone" name="phone" type="tel" required pattern="[6-9][0-9]{9}" placeholder="10-digit mobile" autocomplete="tel-national"></div>
+                <div class="field"><label for="billing_email">Email address <abbr title="required">*</abbr></label><input id="billing_email" name="email" type="email" required autocomplete="email"></div>
+              </div>
+              <div class="field"><label for="billing_address_1">House / flat, street <abbr title="required">*</abbr></label><input id="billing_address_1" name="address" required autocomplete="address-line1"></div>
+              <div class="field"><label for="billing_address_2">Landmark (optional)</label><input id="billing_address_2" name="landmark" autocomplete="address-line2"></div>
+              <div class="form-row">
+                <div class="field"><label for="billing_city">Town / city <abbr title="required">*</abbr></label><input id="billing_city" name="city" required autocomplete="address-level2"></div>
+                <div class="field"><label for="billing_postcode">Pincode <abbr title="required">*</abbr></label><input id="billing_postcode" name="postcode" required pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6" autocomplete="postal-code"></div>
+              </div>
+              <div class="field"><label for="billing_state">State <abbr title="required">*</abbr></label>
+                <select id="billing_state" name="state" required class="select">
+                  <option value="">Select a state…</option>
+                  <option>Rajasthan</option><option>Delhi</option><option>Maharashtra</option><option>Karnataka</option><option>Gujarat</option><option>Uttar Pradesh</option><option>Haryana</option><option>Punjab</option><option>Madhya Pradesh</option><option>Tamil Nadu</option><option>Telangana</option><option>West Bengal</option><option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="woocommerce-additional-fields" style="margin-top:20px">
+              <h3 class="section-title">Make it special</h3>
+              <div class="form-row">
+                <div class="field"><label for="delivery_date">Preferred delivery date</label><input id="delivery_date" name="delivery_date" type="date"></div>
+                <div class="field"><label for="occasion">Occasion</label>
+                  <select id="occasion" name="occasion" class="select"><option>Just because</option><option>Diwali</option><option>Wedding</option><option>Raksha Bandhan</option><option>Birthday</option><option>Corporate gift</option></select></div>
+              </div>
+              <div class="field"><label for="order_comments">Gift note (we’ll handwrite it)</label><textarea id="order_comments" name="note" rows="3" placeholder="Wishing you a sweet Diwali…"></textarea></div>
+            </div>
+          </div>
+
+          <div id="order_review" class="woocommerce-checkout-review-order">
+            <h3>Your order</h3>
+            <div data-review-items></div>
+            <table class="totals-table" data-review-totals></table>
+            <ul class="wc_payment_methods payment_methods methods">
+              <li class="is-active"><label><input type="radio" name="payment_method" value="upi" checked> UPI (GPay, PhonePe, Paytm)</label><div class="payment_box">You’ll be shown a UPI QR / link after placing the order.</div></li>
+              <li><label><input type="radio" name="payment_method" value="card"> Credit / Debit card</label><div class="payment_box">Secure card payment via the payment gateway configured in WooCommerce (Razorpay / PayU / Stripe).</div></li>
+              <li><label><input type="radio" name="payment_method" value="cod"> Cash on delivery</label><div class="payment_box">Pay in cash or UPI when your mithai arrives. Available up to ₹5,000.</div></li>
+            </ul>
+            <label class="check" style="font-size:14px;margin-bottom:18px"><input type="checkbox" required name="terms"> I agree to the terms &amp; refund policy</label>
+            <button type="submit" class="btn btn--block" id="place_order">Place order</button>
+            <p class="form-note" style="text-align:center"><svg class="icon" style="width:14px;vertical-align:-2px"><use href="#i-shield"/></svg> Secure checkout · Freshness guaranteed</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/cart.js"></script>
+</body>
+</html>

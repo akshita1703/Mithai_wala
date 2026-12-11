@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product — Mithaiwala</title>
+  <meta name="description" content="Fresh, hand-made mithai from Mithaiwala.">
+  <meta name="theme-color" content="#5B1520">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="product-template-default single single-product woocommerce woocommerce-page">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section" style="padding-top:36px">
+      <div class="wrap">
+        <nav class="woocommerce-breadcrumb" aria-label="Breadcrumb" style="margin-bottom:34px" data-crumb></nav>
+        <div class="product type-product product-layout" data-product>
+          <div class="woocommerce-product-gallery">
+            <div class="gallery-thumbs" data-thumbs></div>
+            <div class="gallery-main" data-zoom><img data-main-img src="" alt=""></div>
+          </div>
+
+          <div class="summary entry-summary">
+            <span class="product__cat" data-cat></span>
+            <h1 class="product_title entry-title" data-title></h1>
+            <span class="star-rating" data-rating></span>
+            <p class="price" data-price></p>
+            <p class="short woocommerce-product-details__short-description" data-short></p>
+
+            <form class="cart variations_form" data-cart-form>
+              <div class="variations" data-variations></div>
+              <div class="cart-row">
+                <div class="qty qty--lg">
+                  <button type="button" data-q="-1" aria-label="Decrease quantity"><svg class="icon"><use href="#i-minus"/></svg></button>
+                  <input type="number" value="1" min="1" max="99" name="quantity" aria-label="Quantity" data-qty>
+                  <button type="button" data-q="1" aria-label="Increase quantity"><svg class="icon"><use href="#i-plus"/></svg></button>
+                </div>
+                <button type="submit" class="btn single_add_to_cart_button">Add to box <svg class="icon"><use href="#i-bag"/></svg></button>
+              </div>
+              <button type="button" class="btn btn--ghost btn--block" style="margin-top:12px" data-buy-now>Buy it now</button>
+            </form>
+
+            <form class="pincode" data-pincode>
+              <input type="text" inputmode="numeric" maxlength="6" placeholder="Enter pincode to check delivery" aria-label="Pincode">
+              <button type="submit">Check</button>
+            </form>
+            <p class="pincode-msg" data-pin-msg></p>
+
+            <div class="product-perks">
+              <div><svg class="icon"><use href="#i-ghee"/></svg>Pure desi ghee</div>
+              <div><svg class="icon"><use href="#i-truck"/></svg>Ships today</div>
+              <div><svg class="icon"><use href="#i-shield"/></svg>Freshness guarantee</div>
+            </div>
+
+            <div class="product_meta" data-meta></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sand" style="padding-block:70px">
+      <div class="wrap woocommerce-tabs">
+        <ul class="wc-tabs" role="tablist">
+          <li><button class="is-active" data-tab-btn="desc">Description</button></li>
+          <li><button data-tab-btn="info">Ingredients &amp; storage</button></li>
+          <li><button data-tab-btn="reviews" data-reviews-label>Reviews</button></li>
+        </ul>
+        <div class="wc-tab is-active" data-tab-panel="desc"></div>
+        <div class="wc-tab" data-tab-panel="info"></div>
+        <div class="wc-tab" data-tab-panel="reviews"></div>
+      </div>
+    </section>
+
+    <section class="section related products">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Pairs beautifully with</span>
+          <h2>You may also <em class="gold">like</em></h2>
+          <div class="divider"></div>
+        </div>
+        <ul class="products columns-4" data-related></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/product.js"></script>
+</body>
+</html>

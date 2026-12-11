@@ -1,0 +1,62 @@
+ID,Type,SKU,Name,Parent,Published,Is featured?,Visibility in catalog,Short description,Description,In stock?,Regular price,Categories,Tags,Images,Attribute 1 name,Attribute 1 value(s),Attribute 1 visible,Attribute 1 global,Attribute 1 default
+,variable,MW-MOTICHOOR-LADDOO,Motichoor Laddoo,,1,1,visible,"Tiny gram-flour pearls fried in desi ghee, bound in saffron syrup.","Made every morning in small batches in our Chandni Chowk-style kitchen. We use A2 cow ghee, unbleached sugar and no preservatives — so we pack to order and ship the same day.",1,,Classic Mithai,Bestseller,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/motichoor-laddoo.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-MOTICHOOR-LADDOO-250G,Motichoor Laddoo - 250 g,MW-MOTICHOOR-LADDOO,1,0,visible,,,1,260,,,,Weight,250 g,,0,
+,variation,MW-MOTICHOOR-LADDOO-500G,Motichoor Laddoo - 500 g,MW-MOTICHOOR-LADDOO,1,0,visible,,,1,480,,,,Weight,500 g,,0,
+,variation,MW-MOTICHOOR-LADDOO-1KG,Motichoor Laddoo - 1 kg,MW-MOTICHOOR-LADDOO,1,0,visible,,,1,910,,,,Weight,1 kg,,0,
+,variable,MW-BESAN-LADDOO,Besan Laddoo,,1,1,visible,"Slow-roasted gram flour, ghee and cardamom — nutty, melt-in-mouth.","Made every morning in small batches in our Chandni Chowk-style kitchen. We use A2 cow ghee, unbleached sugar and no preservatives — so we pack to order and ship the same day.",1,,Classic Mithai,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/besan-laddoo.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-BESAN-LADDOO-250G,Besan Laddoo - 250 g,MW-BESAN-LADDOO,1,0,visible,,,1,240,,,,Weight,250 g,,0,
+,variation,MW-BESAN-LADDOO-500G,Besan Laddoo - 500 g,MW-BESAN-LADDOO,1,0,visible,,,1,440,,,,Weight,500 g,,0,
+,variation,MW-BESAN-LADDOO-1KG,Besan Laddoo - 1 kg,MW-BESAN-LADDOO,1,0,visible,,,1,840,,,,Weight,1 kg,,0,
+,variable,MW-MATHURA-PEDA,Mathura Peda,,1,0,visible,"Caramelised khoya pressed by hand, finished with a saffron dot.","Made every morning in small batches in our Chandni Chowk-style kitchen. We use A2 cow ghee, unbleached sugar and no preservatives — so we pack to order and ship the same day.",1,,Classic Mithai,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/mathura-peda.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-MATHURA-PEDA-250G,Mathura Peda - 250 g,MW-MATHURA-PEDA,1,0,visible,,,1,250,,,,Weight,250 g,,0,
+,variation,MW-MATHURA-PEDA-500G,Mathura Peda - 500 g,MW-MATHURA-PEDA,1,0,visible,,,1,460,,,,Weight,500 g,,0,
+,variation,MW-MATHURA-PEDA-1KG,Mathura Peda - 1 kg,MW-MATHURA-PEDA,1,0,visible,,,1,870,,,,Weight,1 kg,,0,
+,variable,MW-KESARI-JALEBI,Kesari Jalebi,,1,0,visible,Crisp spirals soaked in saffron syrup. Best enjoyed warm.,"Made every morning in small batches in our Chandni Chowk-style kitchen. We use A2 cow ghee, unbleached sugar and no preservatives — so we pack to order and ship the same day.",1,,Classic Mithai,Weekends,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/kesari-jalebi.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-KESARI-JALEBI-250G,Kesari Jalebi - 250 g,MW-KESARI-JALEBI,1,0,visible,,,1,180,,,,Weight,250 g,,0,
+,variation,MW-KESARI-JALEBI-500G,Kesari Jalebi - 500 g,MW-KESARI-JALEBI,1,0,visible,,,1,320,,,,Weight,500 g,,0,
+,variation,MW-KESARI-JALEBI-1KG,Kesari Jalebi - 1 kg,MW-KESARI-JALEBI,1,0,visible,,,1,610,,,,Weight,1 kg,,0,
+,variable,MW-MYSORE-PAK,Ghee Mysore Pak,,1,1,visible,"Porous, golden and generous with ghee — a southern classic.","Made every morning in small batches in our Chandni Chowk-style kitchen. We use A2 cow ghee, unbleached sugar and no preservatives — so we pack to order and ship the same day.",1,,Classic Mithai,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/mysore-pak.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-MYSORE-PAK-250G,Ghee Mysore Pak - 250 g,MW-MYSORE-PAK,1,0,visible,,,1,290,,,,Weight,250 g,,0,
+,variation,MW-MYSORE-PAK-500G,Ghee Mysore Pak - 500 g,MW-MYSORE-PAK,1,0,visible,,,1,520,,,,Weight,500 g,,0,
+,variation,MW-MYSORE-PAK-1KG,Ghee Mysore Pak - 1 kg,MW-MYSORE-PAK,1,0,visible,,,1,990,,,,Weight,1 kg,,0,
+,variable,MW-SOAN-PAPDI,Pista Soan Papdi,,1,0,visible,"Flaky, airy layers pulled by hand and dusted with pistachio.","Made every morning in small batches in our Chandni Chowk-style kitchen. We use A2 cow ghee, unbleached sugar and no preservatives — so we pack to order and ship the same day.",1,,Classic Mithai,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/soan-papdi.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-SOAN-PAPDI-250G,Pista Soan Papdi - 250 g,MW-SOAN-PAPDI,1,0,visible,,,1,160,,,,Weight,250 g,,0,
+,variation,MW-SOAN-PAPDI-500G,Pista Soan Papdi - 500 g,MW-SOAN-PAPDI,1,0,visible,,,1,290,,,,Weight,500 g,,0,
+,variation,MW-SOAN-PAPDI-1KG,Pista Soan Papdi - 1 kg,MW-SOAN-PAPDI,1,0,visible,,,1,550,,,,Weight,1 kg,,0,
+,variable,MW-KAJU-KATLI,Kesar Kaju Katli,,1,1,visible,Cashew fudge kissed with saffron and finished in silver vark.,Our dry-fruit sweets are ground on stone and cooked over a low flame until they leave the kadhai clean. Nuts are sourced whole and roasted in-house.,1,,Dry Fruit Sweets,Bestseller,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/kaju-katli.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-KAJU-KATLI-250G,Kesar Kaju Katli - 250 g,MW-KAJU-KATLI,1,0,visible,,,1,470,,,,Weight,250 g,,0,
+,variation,MW-KAJU-KATLI-500G,Kesar Kaju Katli - 500 g,MW-KAJU-KATLI,1,0,visible,,,1,850,,,,Weight,500 g,,0,
+,variation,MW-KAJU-KATLI-1KG,Kesar Kaju Katli - 1 kg,MW-KAJU-KATLI,1,0,visible,,,1,1620,,,,Weight,1 kg,,0,
+,variable,MW-PISTA-BARFI,Pista Barfi,,1,1,visible,"Iranian pistachios ground with khoya — rich, green, glorious.",Our dry-fruit sweets are ground on stone and cooked over a low flame until they leave the kadhai clean. Nuts are sourced whole and roasted in-house.,1,,Dry Fruit Sweets,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/pista-barfi.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-PISTA-BARFI-250G,Pista Barfi - 250 g,MW-PISTA-BARFI,1,0,visible,,,1,510,,,,Weight,250 g,,0,
+,variation,MW-PISTA-BARFI-500G,Pista Barfi - 500 g,MW-PISTA-BARFI,1,0,visible,,,1,920,,,,Weight,500 g,,0,
+,variation,MW-PISTA-BARFI-1KG,Pista Barfi - 1 kg,MW-PISTA-BARFI,1,0,visible,,,1,1750,,,,Weight,1 kg,,0,
+,variable,MW-KALAKAND,Kalakand,,1,1,visible,"Grainy, moist milk cake set overnight, topped with pistachio.",Chhena is split fresh every dawn from full-cream milk. Packed in sealed tins with syrup so they reach you as soft as they left us.,1,,Bengali & Milk Sweets,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/kalakand.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-KALAKAND-250G,Kalakand - 250 g,MW-KALAKAND,1,0,visible,,,1,300,,,,Weight,250 g,,0,
+,variation,MW-KALAKAND-500G,Kalakand - 500 g,MW-KALAKAND,1,0,visible,,,1,540,,,,Weight,500 g,,0,
+,variation,MW-KALAKAND-1KG,Kalakand - 1 kg,MW-KALAKAND,1,0,visible,,,1,1030,,,,Weight,1 kg,,0,
+,simple,MW-RASGULLA,Spongy Rasgulla (12 pc),,1,0,visible,Cloud-soft chhena balls in light sugar syrup.,Chhena is split fresh every dawn from full-cream milk. Packed in sealed tins with syrup so they reach you as soft as they left us.,1,380,Bengali & Milk Sweets,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/rasgulla.jpg,,,,,
+,simple,MW-GULAB-JAMUN,Gulab Jamun (12 pc),,1,1,visible,"Khoya dumplings fried low and slow, soaked in rose-cardamom syrup.",Chhena is split fresh every dawn from full-cream milk. Packed in sealed tins with syrup so they reach you as soft as they left us.,1,360,Bengali & Milk Sweets,Hot pick,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/gulab-jamun.jpg,,,,,
+,variable,MW-ANJEER-BARFI,Sugar-Free Anjeer Barfi,,1,0,visible,"Figs, dates and nuts — no added sugar, all indulgence.","Naturally sweetened with dates, figs and a touch of jaggery. No refined sugar, no artificial sweeteners — suitable for mindful indulgence.",1,,Sugar-Free,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/anjeer-barfi.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-ANJEER-BARFI-250G,Sugar-Free Anjeer Barfi - 250 g,MW-ANJEER-BARFI,1,0,visible,,,1,540,,,,Weight,250 g,,0,
+,variation,MW-ANJEER-BARFI-500G,Sugar-Free Anjeer Barfi - 500 g,MW-ANJEER-BARFI,1,0,visible,,,1,980,,,,Weight,500 g,,0,
+,variation,MW-ANJEER-BARFI-1KG,Sugar-Free Anjeer Barfi - 1 kg,MW-ANJEER-BARFI,1,0,visible,,,1,1860,,,,Weight,1 kg,,0,
+,variable,MW-DATES-LADDOO,Dates & Nut Laddoo,,1,0,visible,"Medjool dates rolled with almonds, cashews and toasted sesame.","Naturally sweetened with dates, figs and a touch of jaggery. No refined sugar, no artificial sweeteners — suitable for mindful indulgence.",1,,Sugar-Free,No sugar,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/dates-laddoo.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-DATES-LADDOO-250G,Dates & Nut Laddoo - 250 g,MW-DATES-LADDOO,1,0,visible,,,1,420,,,,Weight,250 g,,0,
+,variation,MW-DATES-LADDOO-500G,Dates & Nut Laddoo - 500 g,MW-DATES-LADDOO,1,0,visible,,,1,760,,,,Weight,500 g,,0,
+,variation,MW-DATES-LADDOO-1KG,Dates & Nut Laddoo - 1 kg,MW-DATES-LADDOO,1,0,visible,,,1,1440,,,,Weight,1 kg,,0,
+,variable,MW-BIKANERI-BHUJIA,Bikaneri Bhujia,,1,0,visible,"Thin moth-bean sev, peppery and impossibly crunchy.",Fried in cold-pressed groundnut oil and seasoned with spices we grind ourselves. Sealed in nitrogen-flushed pouches for lasting crunch.,1,,Namkeen,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/bikaneri-bhujia.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-BIKANERI-BHUJIA-250G,Bikaneri Bhujia - 250 g,MW-BIKANERI-BHUJIA,1,0,visible,,,1,120,,,,Weight,250 g,,0,
+,variation,MW-BIKANERI-BHUJIA-500G,Bikaneri Bhujia - 500 g,MW-BIKANERI-BHUJIA,1,0,visible,,,1,220,,,,Weight,500 g,,0,
+,variation,MW-BIKANERI-BHUJIA-1KG,Bikaneri Bhujia - 1 kg,MW-BIKANERI-BHUJIA,1,0,visible,,,1,420,,,,Weight,1 kg,,0,
+,variable,MW-MASALA-KAJU,Masala Kaju,,1,0,visible,Whole cashews roasted with chaat masala and black pepper.,Fried in cold-pressed groundnut oil and seasoned with spices we grind ourselves. Sealed in nitrogen-flushed pouches for lasting crunch.,1,,Namkeen,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/masala-kaju.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-MASALA-KAJU-250G,Masala Kaju - 250 g,MW-MASALA-KAJU,1,0,visible,,,1,350,,,,Weight,250 g,,0,
+,variation,MW-MASALA-KAJU-500G,Masala Kaju - 500 g,MW-MASALA-KAJU,1,0,visible,,,1,640,,,,Weight,500 g,,0,
+,variation,MW-MASALA-KAJU-1KG,Masala Kaju - 1 kg,MW-MASALA-KAJU,1,0,visible,,,1,1220,,,,Weight,1 kg,,0,
+,variable,MW-ROYAL-DIWALI-HAMPER,Royal Diwali Hamper,,1,1,visible,"Kaju katli, motichoor, pista barfi, masala kaju & a brass diya.",Hand-assembled in reusable keepsake boxes. Add a personal note at checkout — we write it by hand.,1,,Gift Hampers,Festive,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/royal-diwali-hamper.jpg,Size,"Classic, Grand",1,0,Grand
+,variation,MW-ROYAL-DIWALI-HAMPER-CLASSIC,Royal Diwali Hamper - Classic,MW-ROYAL-DIWALI-HAMPER,1,0,visible,,,1,2500,,,,Size,Classic,,0,
+,variation,MW-ROYAL-DIWALI-HAMPER-GRAND,Royal Diwali Hamper - Grand,MW-ROYAL-DIWALI-HAMPER,1,0,visible,,,1,4000,,,,Size,Grand,,0,
+,variable,MW-SHAGUN-WEDDING-BOX,Shagun Wedding Box,,1,0,visible,Gilded box of six signature sweets — made for baraat & bidaai.,Hand-assembled in reusable keepsake boxes. Add a personal note at checkout — we write it by hand.,1,,Gift Hampers,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/shagun-wedding-box.jpg,Size,"9 pc, 16 pc",1,0,16 pc
+,variation,MW-SHAGUN-WEDDING-BOX-9PC,Shagun Wedding Box - 9 pc,MW-SHAGUN-WEDDING-BOX,1,0,visible,,,1,1850,,,,Size,9 pc,,0,
+,variation,MW-SHAGUN-WEDDING-BOX-16PC,Shagun Wedding Box - 16 pc,MW-SHAGUN-WEDDING-BOX,1,0,visible,,,1,3150,,,,Size,16 pc,,0,
+,simple,MW-RAKHI-TREAT-BOX,Rakhi Treat Box,,1,0,visible,"Handmade rakhi, roli-chawal and an assortment of mithai.",Hand-assembled in reusable keepsake boxes. Add a personal note at checkout — we write it by hand.,1,1299,Gift Hampers,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/rakhi-treat-box.jpg,,,,,
