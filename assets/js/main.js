@@ -12,7 +12,7 @@
     phone: '+91 98765 43210',
     whatsapp: '919876543210',
     email: 'orders@mithaiwala.in',
-    address: '14, Halwai Gali, Old Market Road, Jaipur 302001',
+    address: '14, Halwai Gali, Old Market Road',
     hours: 'Open daily · 8:00 AM – 10:00 PM',
     freeShipAt: 999,
     shipFee: 79,
@@ -142,7 +142,7 @@
         </div>
         <a href="index.html" class="brand" aria-label="${SHOP.name} home">
           <img src="assets/images/logo-mark.svg" alt="" width="46" height="54">
-          <span><span class="brand__name">${SHOP.name}</span><span class="brand__tag">EST. 1987 · JAIPUR</span></span>
+          <span><span class="brand__name">${SHOP.name}</span><span class="brand__tag">EST. 1987</span></span>
         </a>
         <div class="header-actions">
           <nav class="main-nav main-nav--right" aria-label="Secondary" style="margin-right:14px"><ul>${right}</ul></nav>
@@ -169,7 +169,7 @@
     <footer class="site-footer">
       <div class="wrap footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="brand"><img src="assets/images/logo-mark.svg" alt="" width="46" height="54"><span><span class="brand__name">${SHOP.name}</span><span class="brand__tag">EST. 1987 · JAIPUR</span></span></a>
+          <a href="index.html" class="brand"><img src="assets/images/logo-mark.svg" alt="" width="46" height="54"><span><span class="brand__name">${SHOP.name}</span><span class="brand__tag">EST. 1987</span></span></a>
           <p>Three generations of halwais, one kadhai of pure ghee, and the same rule since day one — if we wouldn’t serve it at home, it doesn’t leave our shop.</p>
           <div class="socials">
             <a href="#" aria-label="Instagram">${icon('instagram')}</a><a href="#" aria-label="Facebook">${icon('facebook')}</a>
