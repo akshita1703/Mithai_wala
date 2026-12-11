@@ -7,9 +7,11 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#5B1520">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,401,501&f[]=switzer@300,400,500,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="page woocommerce-checkout woocommerce-page">
@@ -27,7 +29,8 @@
       <div class="wrap woocommerce" data-checkout-page>
         <form class="checkout woocommerce-checkout checkout-layout" novalidate data-checkout-form>
           <div class="col2-set" id="customer_details">
-            <div class="woocommerce-info">Returning customer? Your details are saved on this device after your first order.</div>
+            <div class="woocommerce-info" data-checkout-greeting>Returning customer? <a href="account.html" style="color:var(--maroon);border-bottom:1px solid var(--gold)">Sign in</a> for faster checkout and to track your orders.</div>
+            <ol class="checkout-steps"><li class="is-done"><span>1</span>Cart</li><li class="is-current"><span>2</span>Details &amp; payment</li><li><span>3</span>Confirmation</li></ol>
             <div class="woocommerce-billing-fields">
               <h3 class="section-title">Delivery details</h3>
               <div class="form-row">
@@ -67,13 +70,14 @@
             <div data-review-items></div>
             <table class="totals-table" data-review-totals></table>
             <ul class="wc_payment_methods payment_methods methods">
-              <li class="is-active"><label><input type="radio" name="payment_method" value="upi" checked> UPI (GPay, PhonePe, Paytm)</label><div class="payment_box">You’ll be shown a UPI QR / link after placing the order.</div></li>
-              <li><label><input type="radio" name="payment_method" value="card"> Credit / Debit card</label><div class="payment_box">Secure card payment via the payment gateway configured in WooCommerce (Razorpay / PayU / Stripe).</div></li>
+              <li class="is-active"><label><input type="radio" name="payment_method" value="upi" checked> UPI <span class="pm-tags"><i>GPay</i><i>PhonePe</i><i>Paytm</i></span></label><div class="payment_box"><div class="field"><label for="upi_id">UPI ID <abbr title="required">*</abbr></label><input id="upi_id" name="upi_id" required placeholder="yourname@okaxis" pattern="[A-Za-z0-9._-]{2,}@[A-Za-z]{2,}" autocomplete="off"></div>We’ll send a payment request to this UPI ID. Approve it in your UPI app.</div></li>
+              <li><label><input type="radio" name="payment_method" value="card"> Credit / Debit card <span class="pm-tags"><i>Visa</i><i>Mastercard</i><i>RuPay</i></span></label><div class="payment_box"><div class="field"><label for="card_number">Card number <abbr title="required">*</abbr></label><input id="card_number" name="card_number" required inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="23" data-card-number></div><div class="form-row"><div class="field"><label for="card_exp">Expiry <abbr title="required">*</abbr></label><input id="card_exp" name="card_exp" required inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" data-card-exp></div><div class="field"><label for="card_cvv">CVV <abbr title="required">*</abbr></label><input id="card_cvv" name="card_cvv" required inputmode="numeric" autocomplete="cc-csc" placeholder="123" pattern="[0-9]{3,4}" maxlength="4" type="password"></div></div>Card details go straight to the payment gateway and are never stored on this site.</div></li>
               <li><label><input type="radio" name="payment_method" value="cod"> Cash on delivery</label><div class="payment_box">Pay in cash or UPI when your mithai arrives. Available up to ₹5,000.</div></li>
             </ul>
-            <label class="check" style="font-size:14px;margin-bottom:18px"><input type="checkbox" required name="terms"> I agree to the terms &amp; refund policy</label>
-            <button type="submit" class="btn btn--block" id="place_order">Place order</button>
+            <label class="check" style="font-size:14px;margin-bottom:18px"><input type="checkbox" required name="terms"> I agree to the&nbsp;<a href="policies.html#terms" target="_blank" style="border-bottom:1px solid var(--gold)">terms &amp; refund policy</a></label>
+            <button type="submit" class="btn btn--block" id="place_order" data-place-order><svg class="icon"><use href="#i-lock"/></svg> <span>Place order</span></button>
             <p class="form-note" style="text-align:center"><svg class="icon" style="width:14px;vertical-align:-2px"><use href="#i-shield"/></svg> Secure checkout · Freshness guaranteed</p>
+            <p class="form-note test-mode">Preview mode: no real payment is taken until the store is connected to a payment gateway.</p>
           </div>
         </form>
       </div>

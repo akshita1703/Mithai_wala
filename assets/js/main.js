@@ -50,6 +50,12 @@
     whatsapp: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.8L4 20z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2L9 9z"/>',
     youtube: '<rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10 9 5 3-5 3V9z"/>',
     flame: '<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1 1.5 2 1.5 3C12 9 12 6 12 3z"/>',
+    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/>',
+    logout: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    bolt: '<path d="M13 3 5 14h6l-1 7 8-11h-6l1-7z"/>',
   };
   const icon = (n, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   function injectSprite() {
@@ -116,6 +122,58 @@
     },
   };
 
+  /* ---------- Wishlist store (localStorage) ---------- */
+  const WKEY = 'mw_wishlist_v1';
+  const Wish = {
+    ids() { try { return (JSON.parse(localStorage.getItem(WKEY)) || []).filter(byId); } catch (e) { return []; } },
+    has(id) { return this.ids().includes(id); },
+    save(ids) { localStorage.setItem(WKEY, JSON.stringify(ids)); document.dispatchEvent(new CustomEvent('wish:change')); },
+    toggle(id) { const ids = this.ids(); const on = !ids.includes(id); this.save(on ? [...ids, id] : ids.filter(x => x !== id)); return on; },
+    remove(id) { this.save(this.ids().filter(x => x !== id)); },
+    clear() { this.save([]); },
+  };
+
+  /* ---------- Account + order history (this device only) ----------
+     On WooCommerce these come from My Account and the orders table. */
+  const Account = {
+    read(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } },
+    user() { return this.read('mw_user', null); },
+    users() { return this.read('mw_users', {}); },
+    register(name, email) {
+      email = email.trim().toLowerCase();
+      const users = this.users();
+      if (users[email]) return { ok: false, msg: 'An account with this email already exists. Please sign in.' };
+      users[email] = { name: name.trim(), email, since: Date.now() };
+      localStorage.setItem('mw_users', JSON.stringify(users));
+      localStorage.setItem('mw_user', JSON.stringify(users[email]));
+      document.dispatchEvent(new CustomEvent('account:change'));
+      return { ok: true };
+    },
+    signIn(email) {
+      const u = this.users()[email.trim().toLowerCase()];
+      if (!u) return { ok: false, msg: 'We couldn’t find an account with that email. Create one below.' };
+      localStorage.setItem('mw_user', JSON.stringify(u)); document.dispatchEvent(new CustomEvent('account:change'));
+      return { ok: true };
+    },
+    update(fields) {
+      const u = this.user(); if (!u) return;
+      const users = this.users(); Object.assign(u, fields); users[u.email] = u;
+      localStorage.setItem('mw_users', JSON.stringify(users)); localStorage.setItem('mw_user', JSON.stringify(u));
+      document.dispatchEvent(new CustomEvent('account:change'));
+    },
+    signOut() { localStorage.removeItem('mw_user'); document.dispatchEvent(new CustomEvent('account:change')); },
+    orders() { return this.read('mw_orders', []); },
+    addOrder(o) { const list = this.orders(); list.unshift(o); localStorage.setItem('mw_orders', JSON.stringify(list.slice(0, 50))); },
+    // Status is estimated from the order time, standing in for live updates from the store.
+    status(o) {
+      if (o.cancelled) return { step: -1, label: 'Cancelled' };
+      const h = (Date.now() - o.placed) / 36e5;
+      const steps = ['Order confirmed', 'Being prepared', 'Out for delivery', 'Delivered'];
+      const step = h < 1 ? 0 : h < 6 ? 1 : h < 30 ? 2 : 3;
+      return { step, label: steps[step], steps };
+    },
+  };
+
   /* ---------- Layout ---------- */
   const NAV = [
     ['index.html', 'Home'], ['shop.html', 'Shop'], ['shop.html?cat=gift-hampers', 'Gift Hampers'],
@@ -127,7 +185,7 @@
       const active = href === here || (href === 'shop.html' && here === 'shop.html' && !location.search.includes('gift-hampers')) || (href.includes('gift-hampers') && location.search.includes('gift-hampers'));
       return `<li><a href="${href}" class="${active ? 'is-active' : ''}">${label}</a></li>`;
     });
-    const left = navHtml.slice(0, 3).join(''), right = navHtml.slice(3).join('');
+    const left = navHtml.slice(0, 4).join(''), right = navHtml.slice(4).join('');
     return `
     <div class="announce" role="region" aria-label="Announcements"><div class="announce__track">
       <span>Order before 3 PM for same-day dispatch</span>
@@ -145,10 +203,11 @@
           <span><span class="brand__name">${SHOP.name}</span><span class="brand__tag">EST. 1987</span></span>
         </a>
         <div class="header-actions">
-          <nav class="main-nav main-nav--right" aria-label="Secondary" style="margin-right:14px"><ul>${right}</ul></nav>
+          <nav class="main-nav main-nav--right" aria-label="Secondary" style="margin-right:8px"><ul>${right}</ul></nav>
           <button class="icon-btn" aria-label="Search" data-open-search>${icon('search')}</button>
-          <a class="icon-btn hide-sm" aria-label="Account" href="checkout.html">${icon('user')}</a>
-          <button class="icon-btn" aria-label="Cart" data-open-cart>${icon('bag')}<span class="cart-count">0</span></button>
+          <a class="icon-btn hide-sm" aria-label="My account" href="account.html" data-account-link>${icon('user')}</a>
+          <a class="icon-btn" aria-label="Wishlist" href="wishlist.html">${icon('heart')}<span class="cart-count wish-count">0</span></a>
+          <button class="icon-btn" aria-label="Cart" data-open-cart>${icon('bag')}<span class="cart-count" data-cart-count>0</span></button>
         </div>
       </div>
     </header>
@@ -159,6 +218,7 @@
           <input type="search" name="q" placeholder="Search kaju katli, laddoo, hampers…" aria-label="Search products" autocomplete="off">
           <button type="button" class="icon-btn" aria-label="Close search" data-close-search>${icon('close')}</button>
         </form>
+        <div class="search-results" data-search-results></div>
         <p class="hint">Popular: <a href="shop.html?q=laddoo">Laddoo</a><a href="shop.html?q=kaju">Kaju Katli</a><a href="shop.html?cat=sugar-free">Sugar-free</a><a href="shop.html?cat=gift-hampers">Diwali hampers</a></p>
       </div>
     </div>`;
@@ -178,8 +238,9 @@
         </div>
         <div><h4>Shop</h4><ul>${cats}<li><a href="shop.html">All products</a></li></ul></div>
         <div><h4>Help</h4><ul>
+          <li><a href="account.html">My account</a></li><li><a href="account.html#track">Track your order</a></li><li><a href="wishlist.html">Wishlist</a></li>
           <li><a href="about.html#contact">Contact us</a></li><li><a href="about.html#contact">Bulk &amp; corporate orders</a></li>
-          <li><a href="#">Shipping &amp; delivery</a></li><li><a href="#">Refunds &amp; returns</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Terms of service</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
+          <li><a href="policies.html#shipping">Shipping &amp; delivery</a></li><li><a href="policies.html#refunds">Refunds &amp; returns</a></li><li><a href="policies.html#privacy">Privacy policy</a></li><li><a href="policies.html#terms">Terms of service</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
         <div><h4>Visit the shop</h4><ul>
           <li style="display:flex;gap:10px">${icon('pin')}<span>${SHOP.address}</span></li>
           <li style="display:flex;gap:10px">${icon('clock')}<span>${SHOP.hours}</span></li>
@@ -197,7 +258,10 @@
       <div class="drawer__body" data-mini-cart></div>
       <div class="drawer__foot" data-mini-foot></div>
     </aside>
-    <div class="toast" role="status" aria-live="polite">${icon('check')}<span></span></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Quick view" aria-hidden="true" data-modal>
+      <div class="modal__dialog"><button class="icon-btn modal__close" aria-label="Close" data-close-panel>${icon('close')}</button><div data-modal-body></div></div>
+    </div>
+    <div class="toast" role="status" aria-live="polite">${icon('check')}<span></span><a href="cart.html" class="toast__link" hidden>View cart</a></div>
     <button class="to-top" aria-label="Back to top">${icon('up')}</button>`;
   }
   function mountLayout() {
@@ -211,8 +275,13 @@
     const sync = () => {
       if (!right) return;
       const rightItems = right.querySelector('ul');
-      if (mq.matches) { [...rightItems.children].forEach(li => mainNav.appendChild(li.cloneNode(true))); right.style.display = 'none'; }
-      else { [...mainNav.children].slice(3).forEach(li => li.remove()); right.style.display = ''; }
+      if (mq.matches) {
+        if (!mainNav.querySelector('.is-clone')) {
+          const extra = ['<a href="account.html">My account</a>', '<a href="wishlist.html">Wishlist</a>'].map(h => Object.assign(document.createElement('li'), { innerHTML: h }));
+          [...[...rightItems.children].map(li => li.cloneNode(true)), ...extra].forEach(li => { li.classList.add('is-clone'); mainNav.appendChild(li); });
+        }
+        right.style.display = 'none';
+      } else { mainNav.querySelectorAll('.is-clone').forEach(li => li.remove()); right.style.display = ''; }
     };
     sync(); mq.addEventListener('change', sync);
   }
@@ -227,7 +296,7 @@
     if (sel === '.search-panel') setTimeout(() => el.querySelector('input').focus(), 200);
   }
   function closePanels() {
-    document.querySelectorAll('.drawer, .search-panel, .main-nav, .shop-sidebar').forEach(el => { el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); });
+    document.querySelectorAll('.drawer, .search-panel, .main-nav, .shop-sidebar, .modal').forEach(el => { el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); });
     const o = document.querySelector('[data-overlay]'); if (o) o.classList.remove('is-open');
     document.body.style.overflow = '';
   }
@@ -242,7 +311,7 @@
   function renderMiniCart() {
     const body = document.querySelector('[data-mini-cart]'), foot = document.querySelector('[data-mini-foot]');
     const count = Cart.count();
-    document.querySelectorAll('.cart-count').forEach(el => { el.textContent = count; el.classList.toggle('has-items', count > 0); });
+    document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = count; el.classList.toggle('has-items', count > 0); });
     if (!body) return;
     const lines = Cart.lines();
     if (!lines.length) {
@@ -268,22 +337,28 @@
 
   /* ---------- Toast ---------- */
   let toastTimer;
-  function toast(msg) {
+  function toast(msg, withCartLink) {
     const t = document.querySelector('.toast'); if (!t) return;
     t.querySelector('span').textContent = msg; t.classList.add('is-show');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('is-show'), 2600);
+    t.querySelector('.toast__link').hidden = !withCartLink;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('is-show'), withCartLink ? 3600 : 2600);
   }
 
   /* ---------- Product card (WooCommerce loop markup) ---------- */
   function productCard(p) {
     const d = defaultOpt(p);
     const opts = p.options ? `<div class="product__opts" role="group" aria-label="${p.options.label}">${p.options.values.map(v => `<button type="button" class="chip ${d && v.label === d.label ? 'is-active' : ''}" data-opt="${esc(v.label)}" data-price="${v.price}">${esc(v.label)}</button>`).join('')}</div>` : '';
+    const wished = Wish.has(p.id);
     return `
     <li class="product type-product product_cat-${p.category}" data-id="${p.id}">
       ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}
-      <a href="product.html?id=${p.id}" class="product__media woocommerce-LoopProduct-link">
-        <img src="${p.image}" alt="${esc(p.name)}" loading="lazy" width="400" height="400">
-      </a>
+      <button type="button" class="wish-btn ${wished ? 'is-on' : ''}" data-wish="${p.id}" aria-pressed="${wished}" aria-label="${wished ? 'Remove from' : 'Add to'} wishlist: ${esc(p.name)}">${icon('heart')}</button>
+      <div class="product__media-wrap">
+        <a href="product.html?id=${p.id}" class="product__media woocommerce-LoopProduct-link">
+          <img src="${p.image}" alt="${esc(p.name)}" loading="lazy" width="400" height="400">
+        </a>
+        <button type="button" class="quick-view" data-quick="${p.id}">${icon('eye')}Quick view</button>
+      </div>
       <div class="product__body">
         <span class="product__cat">${esc(catOf(p.category).name)}</span>
         <h2 class="woocommerce-loop-product__title"><a href="product.html?id=${p.id}">${esc(p.name)}</a></h2>
@@ -291,10 +366,82 @@
         ${opts}
         <div class="product__foot">
           <span class="price" data-price-el>${inr(d ? d.price : p.price)}${d ? `<small>/ ${esc(d.label)}</small>` : ''}</span>
-          <button type="button" class="button add_to_cart_button ajax_add_to_cart" data-add="${p.id}" data-option="${d ? esc(d.label) : ''}" aria-label="Add ${esc(p.name)} to cart">${icon('plus')}</button>
+          <button type="button" class="button add_to_cart_button ajax_add_to_cart" data-add="${p.id}" data-option="${d ? esc(d.label) : ''}" aria-label="Add ${esc(p.name)} to cart">${ADD_LABEL}</button>
         </div>
       </div>
     </li>`;
+  }
+  const ADD_LABEL = `${icon('bag')}<span>Add</span>`;
+  const ADDED_LABEL = `${icon('check')}<span>Added</span>`;
+
+  /* ---------- Wishlist buttons ---------- */
+  function syncWish() {
+    const ids = Wish.ids();
+    document.querySelectorAll('.wish-count').forEach(el => { el.textContent = ids.length; el.classList.toggle('has-items', ids.length > 0); });
+    document.querySelectorAll('[data-wish]').forEach(b => {
+      const on = ids.includes(b.dataset.wish);
+      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on);
+      const lbl = b.querySelector('[data-wish-label]'); if (lbl) lbl.textContent = on ? 'Saved to wishlist' : 'Add to wishlist';
+    });
+    renderWishlistPage();
+  }
+  function renderWishlistPage() {
+    const root = document.querySelector('[data-wishlist-page]'); if (!root) return;
+    const list = Wish.ids().map(byId);
+    if (!list.length) {
+      root.innerHTML = `<div class="empty-state">${icon('heart')}<h2>Your wishlist is empty</h2><p>Tap the heart on any sweet to save it for later.</p><a href="shop.html" class="btn">Browse mithai</a></div>`;
+      return;
+    }
+    root.innerHTML = `
+      <div class="shop-toolbar"><p class="woocommerce-result-count">${list.length} saved ${list.length === 1 ? 'item' : 'items'}</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn--ghost" data-wish-clear>Clear list</button><button class="btn" data-wish-all>${icon('bag')} Add all to cart</button></div></div>
+      <ul class="products columns-4">${list.map(productCard).join('')}</ul>`;
+  }
+
+  /* ---------- Quick view ---------- */
+  function openQuickView(id) {
+    const p = byId(id); if (!p) return;
+    const d = defaultOpt(p);
+    const body = document.querySelector('[data-modal-body]');
+    body.innerHTML = `
+      <div class="qv" data-qv="${p.id}" data-option="${d ? esc(d.label) : ''}">
+        <div class="qv__media"><img src="${p.image}" alt="${esc(p.name)}"></div>
+        <div class="qv__info">
+          <span class="product__cat">${esc(catOf(p.category).name)}</span>
+          <h2>${esc(p.name)}</h2>
+          <span class="star-rating"><span class="stars">${stars(p.rating)}</span>${p.rating} · ${p.reviews} reviews</span>
+          <p class="price" data-qv-price>${inr(d ? d.price : p.price)}${d ? `<small> / ${esc(d.label)}</small>` : ''}</p>
+          <p class="qv__short">${esc(p.short)}</p>
+          ${p.options ? `<div class="variations"><label>${esc(p.options.label)}</label><div class="chips">${p.options.values.map(v => `<button type="button" class="chip ${d && v.label === d.label ? 'is-active' : ''}" data-qv-opt="${esc(v.label)}" data-price="${v.price}">${esc(v.label)}</button>`).join('')}</div></div>` : ''}
+          <div class="cart-row">
+            <div class="qty qty--lg"><button type="button" data-qv-step="-1" aria-label="Decrease quantity">${icon('minus')}</button><input type="number" value="1" min="1" max="99" aria-label="Quantity" data-qv-qty><button type="button" data-qv-step="1" aria-label="Increase quantity">${icon('plus')}</button></div>
+            <button type="button" class="btn" data-qv-add>Add to cart ${icon('bag')}</button>
+          </div>
+          <div class="qv__row">
+            <button type="button" class="btn btn--gold btn--block" data-qv-buy>${icon('bolt')} Buy it now</button>
+            <button type="button" class="wish-btn wish-btn--inline ${Wish.has(p.id) ? 'is-on' : ''}" data-wish="${p.id}" aria-label="Toggle wishlist">${icon('heart')}</button>
+          </div>
+          <a class="link-arrow" href="product.html?id=${p.id}">View full details ${icon('arrow')}</a>
+        </div>
+      </div>`;
+    openPanel('.modal');
+    setTimeout(() => body.querySelector('[data-qv-add]').focus(), 50);
+  }
+  function qvState() {
+    const qv = document.querySelector('[data-qv]');
+    return { qv, id: qv.dataset.qv, option: qv.dataset.option || null, qty: Math.max(1, Math.min(99, +qv.querySelector('[data-qv-qty]').value || 1)) };
+  }
+
+  /* ---------- Live search ---------- */
+  function liveSearch(q) {
+    const out = document.querySelector('[data-search-results]'); if (!out) return;
+    q = q.trim().toLowerCase();
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    const hits = DATA.products.filter(p => (p.name + ' ' + p.short + ' ' + catOf(p.category).name).toLowerCase().includes(q)).slice(0, 6);
+    out.innerHTML = hits.length
+      ? `<ul>${hits.map(p => `<li><a href="product.html?id=${p.id}"><img src="${p.image}" alt="" width="56" height="56"><span><b>${esc(p.name)}</b><small>${esc(catOf(p.category).name)}</small></span><em>${p.options ? 'from ' : ''}${inr(fromPrice(p))}</em></a></li>`).join('')}</ul>
+         <a class="link-arrow" href="shop.html?q=${encodeURIComponent(q)}">See all results ${icon('arrow')}</a>`
+      : `<p class="hint">No sweets match “${esc(q)}”. Try “laddoo”, “barfi” or “hamper”.</p>`;
   }
 
   /* ---------- Global events ---------- */
@@ -319,11 +466,41 @@
         e.preventDefault();
         Cart.add(add.dataset.add, add.dataset.option || null, 1);
         const p = byId(add.dataset.add);
-        add.classList.add('added'); add.innerHTML = icon('check');
-        setTimeout(() => { add.classList.remove('added'); add.innerHTML = icon('plus'); }, 1400);
-        toast(`${p.name}${add.dataset.option ? ' (' + add.dataset.option + ')' : ''} added to your box`);
+        add.classList.add('added'); add.innerHTML = ADDED_LABEL;
+        setTimeout(() => { add.classList.remove('added'); add.innerHTML = ADD_LABEL; }, 1400);
+        toast(`${p.name}${add.dataset.option ? ' (' + add.dataset.option + ')' : ''} added to your cart`, true);
         bumpCount();
       }
+
+      const wish = t.closest('[data-wish]');
+      if (wish) {
+        e.preventDefault();
+        const on = Wish.toggle(wish.dataset.wish);
+        toast(on ? `Saved ${byId(wish.dataset.wish).name} to your wishlist` : 'Removed from your wishlist');
+      }
+      if (t.closest('[data-wish-clear]')) Wish.clear();
+      if (t.closest('[data-wish-all]')) {
+        const ids = Wish.ids(); ids.forEach(id => Cart.add(id, null, 1));
+        toast(`${ids.length} ${ids.length === 1 ? 'item' : 'items'} added to your cart`, true); bumpCount();
+      }
+
+      const quick = t.closest('[data-quick]');
+      if (quick) { e.preventDefault(); openQuickView(quick.dataset.quick); }
+      if (t.matches('[data-modal]')) closePanels();
+      const qvOpt = t.closest('[data-qv-opt]');
+      if (qvOpt) {
+        const { qv } = qvState();
+        qv.dataset.option = qvOpt.dataset.qvOpt;
+        qv.querySelectorAll('[data-qv-opt]').forEach(c => c.classList.toggle('is-active', c === qvOpt));
+        qv.querySelector('[data-qv-price]').innerHTML = `${inr(+qvOpt.dataset.price)}<small> / ${esc(qvOpt.dataset.qvOpt)}</small>`;
+      }
+      const qvStep = t.closest('[data-qv-step]');
+      if (qvStep) { const inp = document.querySelector('[data-qv-qty]'); inp.value = Math.max(1, Math.min(99, (+inp.value || 1) + (+qvStep.dataset.qvStep))); }
+      if (t.closest('[data-qv-add]')) {
+        const s = qvState(); Cart.add(s.id, s.option, s.qty); bumpCount();
+        closePanels(); toast(`${s.qty} × ${byId(s.id).name}${s.option ? ' (' + s.option + ')' : ''} added to your cart`, true);
+      }
+      if (t.closest('[data-qv-buy]')) { const s = qvState(); Cart.add(s.id, s.option, s.qty); location.href = 'checkout.html'; }
       const step = t.closest('.qty [data-step]');
       if (step && step.closest('[data-key]')) {
         const q = step.closest('[data-key]'), input = q.querySelector('input');
@@ -338,7 +515,12 @@
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanels(); });
     document.addEventListener('cart:change', renderMiniCart);
-    window.addEventListener('storage', e => { if (e.key === KEY) renderMiniCart(); });
+    document.addEventListener('wish:change', syncWish);
+    window.addEventListener('storage', e => { if (e.key === KEY) renderMiniCart(); if (e.key === WKEY) syncWish(); });
+    const sInput = document.querySelector('.search-panel input');
+    if (sInput) sInput.addEventListener('input', () => liveSearch(sInput.value));
+    const syncAccount = () => { const u = Account.user(); document.querySelectorAll('[data-account-link]').forEach(a => { a.classList.toggle('is-signed-in', !!u); a.setAttribute('aria-label', u ? `My account (${u.name})` : 'Sign in'); }); };
+    document.addEventListener('account:change', syncAccount); syncAccount();
 
     const head = document.querySelector('.site-header'), top = document.querySelector('.to-top');
     const onScroll = () => { const y = window.scrollY; head && head.classList.toggle('is-scrolled', y > 40); top && top.classList.toggle('is-show', y > 700); };
@@ -357,7 +539,7 @@
       toast(f.dataset.success || 'Thank you!'); f.reset();
     }));
   }
-  function bumpCount() { document.querySelectorAll('.cart-count').forEach(el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }); }
+  function bumpCount() { document.querySelectorAll('[data-cart-count]').forEach(el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }); }
 
   function reveal() {
     const els = document.querySelectorAll('.reveal');
@@ -390,13 +572,14 @@
   }
 
   /* ---------- Boot ---------- */
-  window.MW = { DATA, SHOP, Cart, inr, byId, catOf, fromPrice, defaultOpt, priceFor, stars, esc, icon, productCard, toast, openPanel, closePanels, reveal };
+  window.MW = { DATA, SHOP, Cart, Wish, Account, inr, byId, catOf, fromPrice, defaultOpt, priceFor, stars, esc, icon, productCard, toast, openPanel, closePanels, openQuickView, reveal, bumpCount };
   document.addEventListener('DOMContentLoaded', () => {
     injectSprite();
     mountLayout();
     bind();
     homeWidgets();
     renderMiniCart();
+    syncWish();
     document.dispatchEvent(new CustomEvent('mw:ready'));
     reveal();
   });

@@ -1,6 +1,6 @@
 /* Single product page. Reads ?id=<product-id>. */
 document.addEventListener('mw:ready', () => {
-  const { DATA, Cart, inr, byId, catOf, defaultOpt, stars, esc, productCard, toast, openPanel } = window.MW;
+  const { DATA, Cart, inr, byId, catOf, defaultOpt, stars, esc, productCard, toast, openPanel, Wish } = window.MW;
   const $ = s => document.querySelector(s);
   const id = new URLSearchParams(location.search).get('id');
   const p = byId(id) || DATA.products[0];
@@ -14,6 +14,8 @@ document.addEventListener('mw:ready', () => {
   $('[data-title]').textContent = p.name;
   $('[data-rating]').innerHTML = `<span class="stars">${stars(p.rating)}</span>${p.rating} · <a href="#reviews" data-goto-reviews style="border-bottom:1px dotted var(--gold)">${p.reviews} reviews</a>`;
   $('[data-short]').textContent = p.short;
+  const wishBtn = $('[data-product-wish]'); wishBtn.dataset.wish = p.id;
+  wishBtn.classList.toggle('is-on', Wish.has(p.id)); wishBtn.querySelector('[data-wish-label]').textContent = Wish.has(p.id) ? 'Saved to wishlist' : 'Add to wishlist';
 
   // Gallery: product shot + category shot (replace with real photo angles later).
   const shots = [...new Set([p.image, catOf(p.category).image, p.illustration].filter(Boolean))];
@@ -53,7 +55,7 @@ document.addEventListener('mw:ready', () => {
   const add = () => { Cart.add(p.id, option, Math.max(1, +qty.value || 1)); };
   $('[data-cart-form]').addEventListener('submit', e => {
     e.preventDefault(); add();
-    toast(`${qty.value} × ${p.name}${option ? ' (' + option + ')' : ''} added to your box`);
+    toast(`${qty.value} × ${p.name}${option ? ' (' + option + ')' : ''} added to your cart`, true);
     setTimeout(() => openPanel('.drawer'), 350);
   });
   $('[data-buy-now]').addEventListener('click', () => { add(); location.href = 'checkout.html'; });

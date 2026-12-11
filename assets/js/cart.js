@@ -1,6 +1,6 @@
 /* Cart page + checkout page. Both share the cart store from main.js. */
 document.addEventListener('mw:ready', () => {
-  const { Cart, inr, esc, icon, SHOP, toast, catOf } = window.MW;
+  const { Cart, Account, inr, esc, icon, SHOP, toast, catOf } = window.MW;
   const $ = s => document.querySelector(s);
 
   const totalsRows = t => `
@@ -78,14 +78,47 @@ document.addEventListener('mw:ready', () => {
   if (!renderReview()) return;
   document.addEventListener('cart:change', renderReview);
 
-  // Restore saved details, set delivery date minimum.
+  // Restore saved details (or the signed-in account), set delivery date minimum.
   try { const s = JSON.parse(localStorage.getItem(SAVED)); if (s) Object.entries(s).forEach(([k, v]) => { if (form.elements[k] && form.elements[k].type !== 'checkbox') form.elements[k].value = v; }); } catch (e) { /* ignore */ }
+  const user = Account.user();
+  if (user) {
+    const [first, ...rest] = user.name.split(' ');
+    if (!form.elements.first_name.value) form.elements.first_name.value = first;
+    if (!form.elements.last_name.value) form.elements.last_name.value = rest.join(' ');
+    if (!form.elements.email.value) form.elements.email.value = user.email;
+    $('[data-checkout-greeting]').innerHTML = `Signed in as <b>${esc(user.name)}</b>. This order will appear in <a href="account.html" style="color:var(--maroon);border-bottom:1px solid var(--gold)">My account</a>.`;
+  }
   const dd = form.elements.delivery_date; const today = new Date(); dd.min = today.toISOString().slice(0, 10);
 
-  form.querySelectorAll('.wc_payment_methods input').forEach(r => r.addEventListener('change', () => {
-    form.querySelectorAll('.wc_payment_methods li').forEach(li => li.classList.toggle('is-active', li.contains(r) && r.checked));
-  }));
+  // Payment methods: only the selected method's fields are active (and validated).
+  const methods = form.querySelectorAll('.wc_payment_methods li');
+  const syncMethods = () => methods.forEach(li => {
+    const on = li.querySelector('input[type=radio]').checked;
+    li.classList.toggle('is-active', on);
+    li.querySelectorAll('.payment_box input').forEach(i => { i.disabled = !on; });
+  });
+  form.querySelectorAll('.wc_payment_methods input[type=radio]').forEach(r => r.addEventListener('change', syncMethods));
+  syncMethods();
 
+  // Card helpers: grouping, Luhn check and expiry check.
+  const num = form.querySelector('[data-card-number]'), exp = form.querySelector('[data-card-exp]');
+  const luhn = d => { let sum = 0; for (let i = 0; i < d.length; i++) { let n = +d[d.length - 1 - i]; if (i % 2) { n *= 2; if (n > 9) n -= 9; } sum += n; } return sum % 10 === 0; };
+  num.addEventListener('input', () => {
+    const d = num.value.replace(/\D/g, '').slice(0, 19);
+    num.value = d.replace(/(.{4})/g, '$1 ').trim();
+    num.setCustomValidity(d.length >= 13 && luhn(d) ? '' : 'Please enter a valid card number.');
+  });
+  exp.addEventListener('input', () => {
+    const d = exp.value.replace(/\D/g, '').slice(0, 4);
+    exp.value = d.length > 2 ? d.slice(0, 2) + ' / ' + d.slice(2) : d;
+    const m = +d.slice(0, 2), y = 2000 + +d.slice(2);
+    const now = new Date(), valid = d.length === 4 && m >= 1 && m <= 12 && (y > now.getFullYear() || (y === now.getFullYear() && m >= now.getMonth() + 1));
+    exp.setCustomValidity(valid ? '' : 'Please enter a valid expiry date.');
+  });
+  num.setCustomValidity('Please enter a valid card number.'); exp.setCustomValidity('Please enter a valid expiry date.');
+  form.addEventListener('input', e => { const f = e.target.closest('.field.invalid'); if (f && e.target.checkValidity()) f.classList.remove('invalid'); });
+
+  const PM_LABEL = { upi: 'UPI', card: 'Card', cod: 'Cash on delivery' };
   form.addEventListener('submit', e => {
     e.preventDefault();
     let ok = true;
@@ -94,34 +127,55 @@ document.addEventListener('mw:ready', () => {
       const bad = el && !el.checkValidity();
       f.classList.toggle('invalid', !!bad); if (bad) ok = false;
     });
-    if (!form.elements.terms.checked) { toast('Please accept the terms to continue'); return; }
     if (!ok) { toast('Please check the highlighted fields'); const first = form.querySelector('.invalid input, .invalid select'); first && first.focus(); return; }
+    if (!form.elements.terms.checked) { toast('Please accept the terms to continue'); return; }
     const pm = form.elements.payment_method.value;
     const t = Cart.totals();
     if (pm === 'cod' && t.total > 5000) { toast('Cash on delivery is available up to ₹5,000'); return; }
 
     const data = Object.fromEntries(new FormData(form));
-    delete data.terms; delete data.payment_method;
+    ['terms', 'payment_method', 'upi_id', 'card_number', 'card_exp', 'card_cvv'].forEach(k => delete data[k]);
     localStorage.setItem(SAVED, JSON.stringify(data));
 
     // Front-end preview only: on WordPress this form posts to WooCommerce, which creates the order and takes payment.
-    const orderNo = 'MW' + String(Date.now()).slice(-6);
-    const when = data.delivery_date ? new Date(data.delivery_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' }) : 'within 1–3 days';
-    Cart.clear();
-    $('[data-checkout-title]').textContent = 'Order received';
-    root.innerHTML = `
-      <div class="order-received woocommerce-order">
-        <div class="seal">${icon('check')}</div>
-        <span class="hindi" style="font-size:1.2rem">धन्यवाद!</span>
-        <h2>Thank you, ${esc(data.first_name)}. Your mithai is on its way to the kadhai.</h2>
-        <p style="color:var(--muted)">We’ve sent a confirmation to <b>${esc(data.email)}</b> and will WhatsApp you on <b>${esc(data.phone)}</b> when it ships.</p>
-        <ul class="order-overview woocommerce-order-overview">
-          <li>Order number<strong>${orderNo}</strong></li>
-          <li>Total<strong>${inr(t.total)}</strong></li>
-          <li>Delivery<strong>${esc(when)}</strong></li>
-        </ul>
-        <a href="shop.html" class="btn">Continue shopping</a>
-      </div>`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const lines = Cart.lines();
+    const order = {
+      no: 'MW' + String(Date.now()).slice(-6), placed: Date.now(), email: data.email.toLowerCase(),
+      name: `${data.first_name} ${data.last_name}`.trim(), phone: data.phone,
+      address: [data.address, data.landmark, data.city, data.state, data.postcode].filter(Boolean).join(', '),
+      payment: PM_LABEL[pm], totals: t, deliveryDate: data.delivery_date || null, note: data.note || '',
+      items: lines.map(l => ({ id: l.id, name: l.product.name, image: l.product.image, option: l.option, qty: l.qty, price: l.price })),
+    };
+    const when = order.deliveryDate ? new Date(order.deliveryDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' }) : '1–3 days';
+
+    const btn = form.querySelector('[data-place-order]');
+    btn.disabled = true; btn.classList.add('is-loading');
+    btn.querySelector('span').textContent = pm === 'upi' ? 'Waiting for UPI approval…' : pm === 'card' ? 'Authorising payment…' : 'Placing order…';
+
+    setTimeout(() => {
+      Account.addOrder(order);
+      Cart.clear();
+      $('[data-checkout-title]').textContent = 'Order received';
+      root.innerHTML = `
+        <div class="order-received woocommerce-order">
+          <ol class="checkout-steps"><li class="is-done"><span>1</span>Cart</li><li class="is-done"><span>2</span>Details &amp; payment</li><li class="is-current"><span>3</span>Confirmation</li></ol>
+          <div class="seal">${icon('check')}</div>
+          <span class="hindi" style="font-size:1.2rem">धन्यवाद!</span>
+          <h2>Thank you, ${esc(data.first_name)}. Your order is confirmed.</h2>
+          <p style="color:var(--muted)">We’ve sent a confirmation to <b>${esc(data.email)}</b> and will WhatsApp you on <b>${esc(data.phone)}</b> when it ships.</p>
+          <ul class="order-overview woocommerce-order-overview">
+            <li>Order number<strong>${order.no}</strong></li>
+            <li>Total<strong>${inr(t.total)}</strong></li>
+            <li>Payment<strong>${esc(order.payment)}</strong></li>
+            <li>Delivery<strong>${esc(when)}</strong></li>
+          </ul>
+          <div class="order-received__items">${order.items.map(i => `<div class="review-item"><img src="${i.image}" alt="" width="54" height="54"><div><b>${esc(i.name)}</b><small style="color:var(--muted)">${i.option ? esc(i.option) + ' · ' : ''}× ${i.qty}</small></div><span>${inr(i.price * i.qty)}</span></div>`).join('')}</div>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <a href="account.html?order=${order.no}#track" class="btn">${icon('box')} Track this order</a>
+            <a href="shop.html" class="btn btn--ghost">Continue shopping</a>
+          </div>
+        </div>`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, pm === 'cod' ? 700 : 1800);
   });
 });

@@ -12,7 +12,10 @@ index.html          Home
 shop.html           Shop archive (filters, sorting, ?cat=slug, ?q=search)
 product.html        Single product (?id=product-id)
 cart.html           Cart (quantities, coupons, totals)
-checkout.html       Checkout + order-received screen
+checkout.html       Checkout (UPI / card / COD) + order-received screen
+account.html        Sign in / register, orders, order tracking, address
+wishlist.html       Saved items
+policies.html       Shipping, refunds, privacy, terms (template text: review before launch)
 about.html          Our story + contact (#contact)
 assets/
   css/style.css     All styles (WooCommerce class names)
@@ -21,6 +24,7 @@ assets/
   js/shop.js        Shop filters
   js/product.js     Product page
   js/cart.js        Cart + checkout
+  js/account.js     My account + order tracking
   images/           logo, favicon, products/, categories/, moments/, banners/
   data/woocommerce-products.csv   Ready-to-import WooCommerce products
 tools/generate-assets.js          Rebuilds images, products.js and CSV
@@ -42,6 +46,10 @@ node tools/generate-assets.js
 - To fetch different stock photos: `node tools/fetch-photos.js search <folder>`, pick from the generated sheet,
   then `node tools/fetch-photos.js download <folder>/candidates.json picks.json` and `node tools/generate-assets.js`.
 
+## Fonts
+Gambetta (headings) and Switzer (body) from Fontshare, free for commercial use. Hindi lines use Tiro Devanagari Hindi (Google Fonts).
+To change them, edit the font links in each page head and `--f-display` / `--f-body` in `style.css`.
+
 ## Shop details
 Shop name, phone, address, free-delivery limit and coupon codes are at the top of `assets/js/main.js` (`SHOP`).
 Demo coupons: `MITHAI10` (10% off) and `FESTIVE200` (₹200 off above ₹1,500).
@@ -52,4 +60,4 @@ Demo coupons: `MITHAI10` (10% off) and `FESTIVE200` (₹200 off above ₹1,500).
    (variable products with 250 g / 500 g / 1 kg weights are included; replace YOUR-DOMAIN image URLs first).
 3. The markup uses WooCommerce class names (`ul.products li.product`, `.shop_table`, `.cart_totals`,
    `#order_review`, `.woocommerce-breadcrumb`), so `style.css` can be enqueued in a child theme.
-The cart and checkout here run in the browser only. Real orders and payments (UPI, Razorpay and so on) are handled by WooCommerce once it is installed.
+The cart, wishlist, accounts, orders and checkout here run in the browser only (saved in localStorage); payments are simulated and the checkout says so. Real orders and payments (UPI, Razorpay and so on) are handled by WooCommerce once it is installed.

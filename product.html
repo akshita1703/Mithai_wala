@@ -7,9 +7,11 @@
   <meta name="description" content="Fresh, hand-made mithai from Mithaiwala.">
   <meta name="theme-color" content="#5B1520">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,401,501&f[]=switzer@300,400,500,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="product-template-default single single-product woocommerce woocommerce-page">
@@ -40,9 +42,13 @@
                   <input type="number" value="1" min="1" max="99" name="quantity" aria-label="Quantity" data-qty>
                   <button type="button" data-q="1" aria-label="Increase quantity"><svg class="icon"><use href="#i-plus"/></svg></button>
                 </div>
-                <button type="submit" class="btn single_add_to_cart_button">Add to box <svg class="icon"><use href="#i-bag"/></svg></button>
+                <button type="submit" class="btn single_add_to_cart_button">Add to cart <svg class="icon"><use href="#i-bag"/></svg></button>
               </div>
-              <button type="button" class="btn btn--ghost btn--block" style="margin-top:12px" data-buy-now>Buy it now</button>
+              <div class="buy-row">
+                <button type="button" class="btn btn--gold" data-buy-now><svg class="icon"><use href="#i-bolt"/></svg> Buy it now</button>
+                <button type="button" class="btn btn--ghost wish-toggle" data-wish data-product-wish><svg class="icon"><use href="#i-heart"/></svg><span data-wish-label>Add to wishlist</span></button>
+              </div>
+              <p class="stock-note"><span class="dot"></span> In stock · made fresh today, ships within 24 hours</p>
             </form>
 
             <form class="pincode" data-pincode>
