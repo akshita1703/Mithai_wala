@@ -9,14 +9,17 @@
   const DATA = window.MW_DATA || { products: [], categories: [] };
   const SHOP = {
     name: 'Mithaiwala',
-    phone: '+91 98765 43210',
-    whatsapp: '919876543210',
-    email: 'orders@mithaiwala.in',
-    address: '14, Halwai Gali, Old Market Road',
-    hours: 'Open daily · 8:00 AM – 10:00 PM',
-    freeShipAt: 999,
-    shipFee: 79,
-    coupons: { MITHAI10: { type: 'pct', value: 10, label: '10% off' }, FESTIVE200: { type: 'flat', value: 200, min: 1500, label: '₹200 off above ₹1,500' } },
+    // Placeholders: replace phone, WhatsApp, email and Facebook with the client's real details.
+    phone: '+64 9 000 0000',
+    whatsapp: '6490000000',
+    email: 'orders@mithaiwala.co.nz',
+    facebook: '#',
+    address: '10 restaurants · Auckland, Hamilton & Tauranga',
+    hours: 'Open daily · 9:00 AM – 9:00 PM',
+    restaurants: [{ city: 'Auckland', count: 7 }, { city: 'Hamilton', count: 2 }, { city: 'Tauranga', count: 1 }],
+    freeShipAt: 80,
+    shipFee: 10,
+    coupons: { MITHAI10: { type: 'pct', value: 10, label: '10% off' }, FESTIVE20: { type: 'flat', value: 20, min: 150, label: '$20 off above $150' } },
   };
 
   /* ---------- Icons (inline sprite) ---------- */
@@ -64,7 +67,8 @@
   }
 
   /* ---------- Formatting & lookups ---------- */
-  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  // Prices are in New Zealand dollars (whole dollars show without cents).
+  const inr = n => '$' + (Number.isInteger(+n) ? (+n).toLocaleString('en-NZ') : (+n).toLocaleString('en-NZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   const byId = id => DATA.products.find(p => p.id === id);
   const catOf = slug => DATA.categories.find(c => c.slug === slug) || { name: '', slug };
   const fromPrice = p => p.options ? Math.min(...p.options.values.map(v => v.price)) : p.price;
@@ -80,7 +84,15 @@
   /* ---------- Cart store (localStorage) ---------- */
   const KEY = 'mw_cart_v1';
   const Cart = {
-    items() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } },
+    // Drops saved lines whose product or size no longer exists (e.g. after the catalogue changes).
+    items() {
+      try {
+        return (JSON.parse(localStorage.getItem(KEY)) || []).filter(i => {
+          const p = byId(i.id);
+          return p && (!i.option || (p.options && p.options.values.some(v => v.label === i.option)));
+        });
+      } catch (e) { return []; }
+    },
     save(items) { localStorage.setItem(KEY, JSON.stringify(items)); document.dispatchEvent(new CustomEvent('cart:change')); },
     add(id, option, qty = 1) {
       const p = byId(id); if (!p) return;
@@ -176,21 +188,22 @@
 
   /* ---------- Layout ---------- */
   const NAV = [
-    ['index.html', 'Home'], ['shop.html', 'Shop'], ['shop.html?cat=gift-hampers', 'Gift Hampers'],
-    ['index.html#celebrate', 'Celebrations'], ['about.html', 'Our Story'], ['about.html#contact', 'Contact'],
+    ['index.html', 'Home'], ['shop.html', 'Shop Sweets'], ['shop.html?cat=namkeen', 'Namkeen'],
+    ['catering.html', 'Catering'], ['about.html', 'Our Story'], ['about.html#contact', 'Contact'],
   ];
   function header() {
     const here = location.pathname.split('/').pop() || 'index.html';
     const navHtml = NAV.map(([href, label]) => {
-      const active = href === here || (href === 'shop.html' && here === 'shop.html' && !location.search.includes('gift-hampers')) || (href.includes('gift-hampers') && location.search.includes('gift-hampers'));
+      const active = href === here || (href === 'shop.html' && here === 'shop.html' && !location.search.includes('namkeen')) || (href.includes('namkeen') && location.search.includes('namkeen'));
       return `<li><a href="${href}" class="${active ? 'is-active' : ''}">${label}</a></li>`;
     });
     const left = navHtml.slice(0, 4).join(''), right = navHtml.slice(4).join('');
     return `
     <div class="announce" role="region" aria-label="Announcements"><div class="announce__track">
-      <span>Order before 3 PM for same-day dispatch</span>
+      <span>No Mithaiwala near you? We deliver sweets &amp; namkeen across New Zealand</span>
       <span>Free delivery on orders above ${inr(SHOP.freeShipAt)}</span>
-      <span>Hot jalebi &amp; kachori — Saturdays &amp; Sundays only</span>
+      <span>Made fresh in New Zealand with NZ milk &amp; ghee</span>
+      <span>Catering for weddings &amp; parties · bulk gift orders</span>
     </div></div>
     <header class="site-header" id="top">
       <div class="wrap site-header__inner">
@@ -200,7 +213,7 @@
         </div>
         <a href="index.html" class="brand" aria-label="${SHOP.name} home">
           <img src="assets/images/logo-mark.svg" alt="" width="46" height="54">
-          <span><span class="brand__name">${SHOP.name}</span><span class="brand__tag">EST. 1987</span></span>
+          <span><span class="brand__name">${SHOP.name}</span><span class="brand__tag">MADE IN NEW ZEALAND</span></span>
         </a>
         <div class="header-actions">
           <nav class="main-nav main-nav--right" aria-label="Secondary" style="margin-right:8px"><ul>${right}</ul></nav>
@@ -215,11 +228,11 @@
       <div class="wrap">
         <form action="shop.html" role="search">
           ${icon('search')}
-          <input type="search" name="q" placeholder="Search kaju katli, laddoo, hampers…" aria-label="Search products" autocomplete="off">
+          <input type="search" name="q" placeholder="Search kaju barfi, ladoo, mathri…" aria-label="Search products" autocomplete="off">
           <button type="button" class="icon-btn" aria-label="Close search" data-close-search>${icon('close')}</button>
         </form>
         <div class="search-results" data-search-results></div>
-        <p class="hint">Popular: <a href="shop.html?q=laddoo">Laddoo</a><a href="shop.html?q=kaju">Kaju Katli</a><a href="shop.html?cat=sugar-free">Sugar-free</a><a href="shop.html?cat=gift-hampers">Diwali hampers</a></p>
+        <p class="hint">Popular: <a href="shop.html?cat=ladoo">Ladoos</a><a href="shop.html?q=kaju">Kaju</a><a href="shop.html?cat=namkeen">Namkeen</a><a href="shop.html?q=mathri">Mathri</a><a href="shop.html?cat=gift-boxes">Gift boxes</a></p>
       </div>
     </div>`;
   }
@@ -229,27 +242,27 @@
     <footer class="site-footer">
       <div class="wrap footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="brand"><img src="assets/images/logo-mark.svg" alt="" width="46" height="54"><span><span class="brand__name">${SHOP.name}</span><span class="brand__tag">EST. 1987</span></span></a>
-          <p>Three generations of halwais, one kadhai of pure ghee, and the same rule since day one — if we wouldn’t serve it at home, it doesn’t leave our shop.</p>
+          <a href="index.html" class="brand"><img src="assets/images/logo-mark.svg" alt="" width="46" height="54"><span><span class="brand__name">${SHOP.name}</span><span class="brand__tag">MADE IN NEW ZEALAND</span></span></a>
+          <p>Three generations of halwais and the flavours of royal Rajasthan, made fresh in New Zealand with NZ milk and NZ ghee for 25 years.</p>
           <div class="socials">
-            <a href="#" aria-label="Instagram">${icon('instagram')}</a><a href="#" aria-label="Facebook">${icon('facebook')}</a>
+            <a href="#" aria-label="Instagram">${icon('instagram')}</a><a href="${SHOP.facebook}" aria-label="Facebook">${icon('facebook')}</a>
             <a href="https://wa.me/${SHOP.whatsapp}" aria-label="WhatsApp">${icon('whatsapp')}</a><a href="#" aria-label="YouTube">${icon('youtube')}</a>
           </div>
         </div>
         <div><h4>Shop</h4><ul>${cats}<li><a href="shop.html">All products</a></li></ul></div>
         <div><h4>Help</h4><ul>
           <li><a href="account.html">My account</a></li><li><a href="account.html#track">Track your order</a></li><li><a href="wishlist.html">Wishlist</a></li>
-          <li><a href="about.html#contact">Contact us</a></li><li><a href="about.html#contact">Bulk &amp; corporate orders</a></li>
-          <li><a href="policies.html#shipping">Shipping &amp; delivery</a></li><li><a href="policies.html#refunds">Refunds &amp; returns</a></li><li><a href="policies.html#privacy">Privacy policy</a></li><li><a href="policies.html#terms">Terms of service</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
-        <div><h4>Visit the shop</h4><ul>
-          <li style="display:flex;gap:10px">${icon('pin')}<span>${SHOP.address}</span></li>
+          <li><a href="about.html#contact">Contact us</a></li><li><a href="catering.html">Catering &amp; private parties</a></li><li><a href="catering.html#enquire">Bulk &amp; gift orders</a></li>
+          <li><a href="policies.html#shipping">Shipping &amp; delivery</a></li><li><a href="policies.html#refunds">Refunds &amp; returns</a></li><li><a href="policies.html#privacy">Privacy policy</a></li><li><a href="policies.html#terms">Terms of service</a></li></ul></div>
+        <div><h4>Our restaurants</h4><ul>
+          <li style="display:flex;gap:10px">${icon('pin')}<span>${SHOP.restaurants.map(r => `${r.city} (${r.count})`).join(' · ')}</span></li>
           <li style="display:flex;gap:10px">${icon('clock')}<span>${SHOP.hours}</span></li>
           <li style="display:flex;gap:10px">${icon('phone')}<a href="tel:${SHOP.phone.replace(/\s/g, '')}">${SHOP.phone}</a></li>
           <li style="display:flex;gap:10px">${icon('mail')}<a href="mailto:${SHOP.email}">${SHOP.email}</a></li></ul></div>
       </div>
       <div class="wrap footer-bottom">
         <span>© ${new Date().getFullYear()} ${SHOP.name}. Made with ghee &amp; love.</span>
-        <div class="pay-list"><span>UPI</span><span>VISA</span><span>MASTERCARD</span><span>RUPAY</span><span>COD</span></div>
+        <div class="pay-list"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>APPLE PAY</span><span>GOOGLE PAY</span></div>
       </div>
     </footer>
     <div class="overlay" data-overlay></div>
@@ -299,6 +312,7 @@
     document.querySelectorAll('.drawer, .search-panel, .main-nav, .shop-sidebar, .modal').forEach(el => { el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); });
     const o = document.querySelector('[data-overlay]'); if (o) o.classList.remove('is-open');
     document.body.style.overflow = '';
+    const vEmbed = document.querySelector('[data-modal-body] .video-embed'); if (vEmbed) vEmbed.remove(); // stop video playback
   }
 
   /* ---------- Mini cart ---------- */
@@ -362,7 +376,7 @@
       <div class="product__body">
         <span class="product__cat">${esc(catOf(p.category).name)}</span>
         <h2 class="woocommerce-loop-product__title"><a href="product.html?id=${p.id}">${esc(p.name)}</a></h2>
-        <span class="star-rating" aria-label="Rated ${p.rating} out of 5"><span class="stars">${stars(p.rating)}</span>${p.rating} (${p.reviews})</span>
+        ${p.rating ? `<span class="star-rating" aria-label="Rated ${p.rating} out of 5"><span class="stars">${stars(p.rating)}</span>${p.rating} (${p.reviews})</span>` : ''}
         ${opts}
         <div class="product__foot">
           <span class="price" data-price-el>${inr(d ? d.price : p.price)}${d ? `<small>/ ${esc(d.label)}</small>` : ''}</span>
@@ -409,7 +423,7 @@
         <div class="qv__info">
           <span class="product__cat">${esc(catOf(p.category).name)}</span>
           <h2>${esc(p.name)}</h2>
-          <span class="star-rating"><span class="stars">${stars(p.rating)}</span>${p.rating} · ${p.reviews} reviews</span>
+          ${p.rating ? `<span class="star-rating"><span class="stars">${stars(p.rating)}</span>${p.rating} · ${p.reviews} reviews</span>` : ''}
           <p class="price" data-qv-price>${inr(d ? d.price : p.price)}${d ? `<small> / ${esc(d.label)}</small>` : ''}</p>
           <p class="qv__short">${esc(p.short)}</p>
           ${p.options ? `<div class="variations"><label>${esc(p.options.label)}</label><div class="chips">${p.options.values.map(v => `<button type="button" class="chip ${d && v.label === d.label ? 'is-active' : ''}" data-qv-opt="${esc(v.label)}" data-price="${v.price}">${esc(v.label)}</button>`).join('')}</div></div>` : ''}
@@ -441,7 +455,7 @@
     out.innerHTML = hits.length
       ? `<ul>${hits.map(p => `<li><a href="product.html?id=${p.id}"><img src="${p.image}" alt="" width="56" height="56"><span><b>${esc(p.name)}</b><small>${esc(catOf(p.category).name)}</small></span><em>${p.options ? 'from ' : ''}${inr(fromPrice(p))}</em></a></li>`).join('')}</ul>
          <a class="link-arrow" href="shop.html?q=${encodeURIComponent(q)}">See all results ${icon('arrow')}</a>`
-      : `<p class="hint">No sweets match “${esc(q)}”. Try “laddoo”, “barfi” or “hamper”.</p>`;
+      : `<p class="hint">No sweets match “${esc(q)}”. Try “ladoo”, “barfi” or “mathri”.</p>`;
   }
 
   /* ---------- Global events ---------- */
@@ -484,6 +498,14 @@
         toast(`${ids.length} ${ids.length === 1 ? 'item' : 'items'} added to your cart`, true); bumpCount();
       }
 
+      const vid = t.closest('[data-fb-video]');
+      if (vid && vid.dataset.fbVideo) {
+        e.preventDefault();
+        const src = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(vid.dataset.fbVideo)}&show_text=false&autoplay=true`;
+        openPanel('.modal'); // closes other panels first, so insert the video afterwards
+        document.querySelector('[data-modal-body]').innerHTML = `<div class="video-embed"><iframe src="${src}" title="${esc(vid.querySelector('h3').textContent)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+      }
+
       const quick = t.closest('[data-quick]');
       if (quick) { e.preventDefault(); openQuickView(quick.dataset.quick); }
       if (t.matches('[data-modal]')) closePanels();
@@ -514,6 +536,9 @@
       if (q) Cart.setQty(q.dataset.key, +e.target.value || 1);
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanels(); });
+    // Facebook links: the page link, and video cards that don't have a video link yet.
+    document.querySelectorAll('[data-fb-page], [data-fb-video=""]').forEach(a => { a.href = SHOP.facebook; if (SHOP.facebook !== '#') { a.target = '_blank'; a.rel = 'noopener'; } });
+
     document.addEventListener('cart:change', renderMiniCart);
     document.addEventListener('wish:change', syncWish);
     window.addEventListener('storage', e => { if (e.key === KEY) renderMiniCart(); if (e.key === WKEY) syncWish(); });
@@ -560,7 +585,9 @@
     const grid = document.querySelector('[data-featured]');
     if (grid) {
       const render = cat => {
-        const list = DATA.products.filter(p => cat === 'all' ? p.featured : p.category === cat).slice(0, 8);
+        // Products with a real shop photo come first.
+        const list = DATA.products.filter(p => cat === 'all' ? p.featured : p.category === cat)
+          .sort((a, b) => b.image.endsWith('.jpg') - a.image.endsWith('.jpg')).slice(0, 8);
         grid.innerHTML = list.map(productCard).join('');
       };
       render('all');

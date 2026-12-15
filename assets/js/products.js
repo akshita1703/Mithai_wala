@@ -2,568 +2,1813 @@
 window.MW_DATA = {
   "categories": [
     {
-      "slug": "classic-mithai",
-      "name": "Classic Mithai",
-      "blurb": "Laddoos, pedas & jalebi the way Dadi made them",
-      "image": "assets/images/photos/cat-classic-mithai.jpg",
-      "illustration": "assets/images/categories/classic-mithai.svg"
+      "slug": "ladoo",
+      "name": "Ladoos",
+      "blurb": "Motichoor, boondi, besan, panjiri & alsi",
+      "image": "assets/images/photos/cat-ladoo.jpg",
+      "illustration": "assets/images/categories/ladoo.svg"
     },
     {
-      "slug": "dry-fruit",
-      "name": "Dry Fruit Sweets",
-      "blurb": "Kaju, pista & badam — rich and royal",
-      "image": "assets/images/photos/cat-dry-fruit.jpg",
-      "illustration": "assets/images/categories/dry-fruit.svg"
+      "slug": "barfi",
+      "name": "Barfi & Kalakand",
+      "blurb": "Milk cake, kalakand & classic barfis",
+      "image": "assets/images/photos/cat-barfi.jpg",
+      "illustration": "assets/images/categories/barfi.svg"
     },
     {
       "slug": "bengali",
-      "name": "Bengali & Milk Sweets",
-      "blurb": "Soft chhena, syrup-soaked & festive",
+      "name": "Syrup & Bengali Sweets",
+      "blurb": "Gulab jamun, rasgulla, cham-cham & jalebi",
       "image": "assets/images/photos/cat-bengali.jpg",
       "illustration": "assets/images/categories/bengali.svg"
     },
     {
-      "slug": "sugar-free",
-      "name": "Sugar-Free",
-      "blurb": "Sweetened with dates, figs & jaggery",
-      "image": "assets/images/photos/cat-sugar-free.jpg",
-      "illustration": "assets/images/categories/sugar-free.svg"
+      "slug": "dry-fruit",
+      "name": "Kaju & Dry Fruit",
+      "blurb": "Kaju barfi, rolls, badam & anjeer",
+      "image": "assets/images/photos/cat-dry-fruit.jpg",
+      "illustration": "assets/images/categories/dry-fruit.svg"
+    },
+    {
+      "slug": "peda-halwa",
+      "name": "Peda, Halwa & More",
+      "blurb": "Pedas, halwas, patisa, petha & gujia",
+      "image": "assets/images/photos/cat-peda-halwa.jpg",
+      "illustration": "assets/images/categories/peda-halwa.svg"
     },
     {
       "slug": "namkeen",
       "name": "Namkeen",
-      "blurb": "Crunchy companions for chai time",
+      "blurb": "Mathris, paras, masala nuts & NZ-made packs",
       "image": "assets/images/photos/cat-namkeen.jpg",
       "illustration": "assets/images/categories/namkeen.svg"
     },
     {
-      "slug": "gift-hampers",
-      "name": "Gift Hampers",
-      "blurb": "Boxed for weddings, festivals & teams",
-      "image": "assets/images/photos/cat-gift-hampers.jpg",
-      "illustration": "assets/images/categories/gift-hampers.svg"
+      "slug": "kulfi",
+      "name": "Kulfi",
+      "blurb": "Malai and kesar pista, made with NZ milk",
+      "image": "assets/images/categories/kulfi.svg",
+      "illustration": "assets/images/categories/kulfi.svg"
+    },
+    {
+      "slug": "gift-boxes",
+      "name": "Gift Boxes",
+      "blurb": "Mithai boxes for gifting & bulk orders",
+      "image": "assets/images/photos/cat-gift-boxes.jpg",
+      "illustration": "assets/images/categories/gift-boxes.svg"
     }
   ],
   "products": [
     {
       "id": "motichoor-laddoo",
-      "name": "Motichoor Laddoo",
-      "category": "classic-mithai",
-      "price": 480,
+      "name": "Motichoor Ladoo",
+      "category": "ladoo",
+      "price": 26,
       "image": "assets/images/photos/motichoor-laddoo.jpg",
       "illustration": "assets/images/products/motichoor-laddoo.svg",
-      "short": "Tiny gram-flour pearls fried in desi ghee, bound in saffron syrup.",
-      "description": "Made every morning in small batches in our Chandni Chowk-style kitchen. We use A2 cow ghee, unbleached sugar and no preservatives — so we pack to order and ship the same day.",
+      "short": "Tiny boondi pearls fried in ghee and bound into soft, melt-in-the-mouth ladoos.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
       "shelfLife": "7 days",
-      "badge": "Bestseller",
-      "rating": 4.9,
-      "reviews": 312,
+      "badge": null,
       "featured": true,
+      "perKg": 26,
       "options": {
         "label": "Weight",
         "values": [
           {
             "label": "250 g",
-            "price": 260
+            "price": 6.5
           },
           {
             "label": "500 g",
-            "price": 480
+            "price": 13
           },
           {
             "label": "1 kg",
-            "price": 910
+            "price": 26
+          }
+        ]
+      }
+    },
+    {
+      "id": "boondi-laddoo",
+      "name": "Boondi Ladoo",
+      "category": "ladoo",
+      "price": 26,
+      "image": "assets/images/products/boondi-laddoo.svg",
+      "illustration": "assets/images/products/boondi-laddoo.svg",
+      "short": "Larger boondi pearls soaked in syrup and rolled by hand.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "7 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 26,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 6.5
+          },
+          {
+            "label": "500 g",
+            "price": 13
+          },
+          {
+            "label": "1 kg",
+            "price": 26
           }
         ]
       }
     },
     {
       "id": "besan-laddoo",
-      "name": "Besan Laddoo",
-      "category": "classic-mithai",
-      "price": 440,
-      "image": "assets/images/photos/besan-laddoo.jpg",
+      "name": "Besan Ladoo",
+      "category": "ladoo",
+      "price": 35,
+      "image": "assets/images/products/besan-laddoo.svg",
       "illustration": "assets/images/products/besan-laddoo.svg",
-      "short": "Slow-roasted gram flour, ghee and cardamom — nutty, melt-in-mouth.",
-      "description": "Made every morning in small batches in our Chandni Chowk-style kitchen. We use A2 cow ghee, unbleached sugar and no preservatives — so we pack to order and ship the same day.",
+      "short": "Gram flour roasted in ghee with cardamom: nutty, rich and crumbly.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
       "shelfLife": "7 days",
       "badge": null,
-      "rating": 4.8,
-      "reviews": 204,
-      "featured": true,
-      "options": {
-        "label": "Weight",
-        "values": [
-          {
-            "label": "250 g",
-            "price": 240
-          },
-          {
-            "label": "500 g",
-            "price": 440
-          },
-          {
-            "label": "1 kg",
-            "price": 840
-          }
-        ]
-      }
-    },
-    {
-      "id": "mathura-peda",
-      "name": "Mathura Peda",
-      "category": "classic-mithai",
-      "price": 460,
-      "image": "assets/images/photos/mathura-peda.jpg",
-      "illustration": "assets/images/products/mathura-peda.svg",
-      "short": "Caramelised khoya pressed by hand, finished with a saffron dot.",
-      "description": "Made every morning in small batches in our Chandni Chowk-style kitchen. We use A2 cow ghee, unbleached sugar and no preservatives — so we pack to order and ship the same day.",
-      "shelfLife": "7 days",
-      "badge": null,
-      "rating": 4.7,
-      "reviews": 146,
       "featured": false,
+      "perKg": 35,
       "options": {
         "label": "Weight",
         "values": [
           {
             "label": "250 g",
-            "price": 250
+            "price": 8.75
           },
           {
             "label": "500 g",
-            "price": 460
+            "price": 17.5
           },
           {
             "label": "1 kg",
-            "price": 870
+            "price": 35
           }
         ]
       }
     },
     {
-      "id": "kesari-jalebi",
-      "name": "Kesari Jalebi",
-      "category": "classic-mithai",
-      "price": 320,
-      "image": "assets/images/photos/kesari-jalebi.jpg",
-      "illustration": "assets/images/products/kesari-jalebi.svg",
-      "short": "Crisp spirals soaked in saffron syrup. Best enjoyed warm.",
-      "description": "Made every morning in small batches in our Chandni Chowk-style kitchen. We use A2 cow ghee, unbleached sugar and no preservatives — so we pack to order and ship the same day.",
+      "id": "panjiri-laddoo",
+      "name": "Panjiri Ladoo",
+      "category": "ladoo",
+      "price": 35,
+      "image": "assets/images/products/panjiri-laddoo.svg",
+      "illustration": "assets/images/products/panjiri-laddoo.svg",
+      "short": "Wholewheat flour roasted in ghee with nuts, a Punjabi winter favourite.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
       "shelfLife": "7 days",
-      "badge": "Weekends",
-      "rating": 4.8,
-      "reviews": 98,
+      "badge": null,
       "featured": false,
+      "perKg": 35,
       "options": {
         "label": "Weight",
         "values": [
           {
             "label": "250 g",
-            "price": 180
+            "price": 8.75
           },
           {
             "label": "500 g",
-            "price": 320
+            "price": 17.5
           },
           {
             "label": "1 kg",
-            "price": 610
+            "price": 35
           }
         ]
       }
     },
     {
-      "id": "mysore-pak",
-      "name": "Ghee Mysore Pak",
-      "category": "classic-mithai",
-      "price": 520,
-      "image": "assets/images/photos/mysore-pak.jpg",
-      "illustration": "assets/images/products/mysore-pak.svg",
-      "short": "Porous, golden and generous with ghee — a southern classic.",
-      "description": "Made every morning in small batches in our Chandni Chowk-style kitchen. We use A2 cow ghee, unbleached sugar and no preservatives — so we pack to order and ship the same day.",
+      "id": "panjiri-laddoo-dry-fruit",
+      "name": "Panjiri Ladoo with Dry Fruit & Khoya",
+      "category": "ladoo",
+      "price": 40,
+      "image": "assets/images/products/panjiri-laddoo-dry-fruit.svg",
+      "illustration": "assets/images/products/panjiri-laddoo-dry-fruit.svg",
+      "short": "Our panjiri ladoo made richer with dry fruit and khoya.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
       "shelfLife": "7 days",
       "badge": null,
-      "rating": 4.6,
-      "reviews": 77,
-      "featured": true,
-      "options": {
-        "label": "Weight",
-        "values": [
-          {
-            "label": "250 g",
-            "price": 290
-          },
-          {
-            "label": "500 g",
-            "price": 520
-          },
-          {
-            "label": "1 kg",
-            "price": 990
-          }
-        ]
-      }
-    },
-    {
-      "id": "soan-papdi",
-      "name": "Pista Soan Papdi",
-      "category": "classic-mithai",
-      "price": 290,
-      "image": "assets/images/photos/soan-papdi.jpg",
-      "illustration": "assets/images/products/soan-papdi.svg",
-      "short": "Flaky, airy layers pulled by hand and dusted with pistachio.",
-      "description": "Made every morning in small batches in our Chandni Chowk-style kitchen. We use A2 cow ghee, unbleached sugar and no preservatives — so we pack to order and ship the same day.",
-      "shelfLife": "7 days",
-      "badge": null,
-      "rating": 4.5,
-      "reviews": 63,
       "featured": false,
+      "perKg": 40,
       "options": {
         "label": "Weight",
         "values": [
           {
             "label": "250 g",
-            "price": 160
+            "price": 10
           },
           {
             "label": "500 g",
-            "price": 290
+            "price": 20
           },
           {
             "label": "1 kg",
-            "price": 550
+            "price": 40
           }
         ]
       }
     },
     {
-      "id": "kaju-katli",
-      "name": "Kesar Kaju Katli",
-      "category": "dry-fruit",
-      "price": 850,
-      "image": "assets/images/photos/kaju-katli.jpg",
-      "illustration": "assets/images/products/kaju-katli.svg",
-      "short": "Cashew fudge kissed with saffron and finished in silver vark.",
-      "description": "Our dry-fruit sweets are ground on stone and cooked over a low flame until they leave the kadhai clean. Nuts are sourced whole and roasted in-house.",
-      "shelfLife": "15 days",
-      "badge": "Bestseller",
-      "rating": 4.9,
-      "reviews": 421,
-      "featured": true,
-      "options": {
-        "label": "Weight",
-        "values": [
-          {
-            "label": "250 g",
-            "price": 470
-          },
-          {
-            "label": "500 g",
-            "price": 850
-          },
-          {
-            "label": "1 kg",
-            "price": 1620
-          }
-        ]
-      }
-    },
-    {
-      "id": "pista-barfi",
-      "name": "Pista Barfi",
-      "category": "dry-fruit",
-      "price": 920,
-      "image": "assets/images/photos/pista-barfi.jpg",
-      "illustration": "assets/images/products/pista-barfi.svg",
-      "short": "Iranian pistachios ground with khoya — rich, green, glorious.",
-      "description": "Our dry-fruit sweets are ground on stone and cooked over a low flame until they leave the kadhai clean. Nuts are sourced whole and roasted in-house.",
-      "shelfLife": "15 days",
+      "id": "alsi-laddoo",
+      "name": "Alsi Ladoo",
+      "category": "ladoo",
+      "price": 35,
+      "image": "assets/images/products/alsi-laddoo.svg",
+      "illustration": "assets/images/products/alsi-laddoo.svg",
+      "short": "Flaxseed (alsi) ladoo with ghee and nuts.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "7 days",
       "badge": null,
-      "rating": 4.8,
-      "reviews": 132,
-      "featured": true,
+      "featured": false,
+      "perKg": 35,
       "options": {
         "label": "Weight",
         "values": [
           {
             "label": "250 g",
-            "price": 510
+            "price": 8.75
           },
           {
             "label": "500 g",
-            "price": 920
+            "price": 17.5
           },
           {
             "label": "1 kg",
-            "price": 1750
+            "price": 35
           }
         ]
       }
     },
     {
-      "id": "kalakand",
-      "name": "Kalakand",
+      "id": "milk-cake",
+      "name": "Milk Cake",
+      "category": "barfi",
+      "price": 40,
+      "image": "assets/images/products/milk-cake.svg",
+      "illustration": "assets/images/products/milk-cake.svg",
+      "short": "Milk cooked down slowly and set into grainy slabs with a caramelised centre.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "5 days, refrigerated",
+      "badge": null,
+      "featured": false,
+      "perKg": 40,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 10
+          },
+          {
+            "label": "500 g",
+            "price": 20
+          },
+          {
+            "label": "1 kg",
+            "price": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "white-kalakand",
+      "name": "White Kalakand",
+      "category": "barfi",
+      "price": 40,
+      "image": "assets/images/products/white-kalakand.svg",
+      "illustration": "assets/images/products/white-kalakand.svg",
+      "short": "Soft, moist kalakand made from reduced NZ milk.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "5 days, refrigerated",
+      "badge": null,
+      "featured": false,
+      "perKg": 40,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 10
+          },
+          {
+            "label": "500 g",
+            "price": 20
+          },
+          {
+            "label": "1 kg",
+            "price": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "kesar-kalakand",
+      "name": "Kesar Kalakand",
+      "category": "barfi",
+      "price": 40,
+      "image": "assets/images/products/kesar-kalakand.svg",
+      "illustration": "assets/images/products/kesar-kalakand.svg",
+      "short": "Kalakand flavoured with saffron.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "5 days, refrigerated",
+      "badge": null,
+      "featured": false,
+      "perKg": 40,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 10
+          },
+          {
+            "label": "500 g",
+            "price": 20
+          },
+          {
+            "label": "1 kg",
+            "price": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "anjeer-kalakand",
+      "name": "Anjeer Kalakand",
+      "category": "barfi",
+      "price": 40,
+      "image": "assets/images/products/anjeer-kalakand.svg",
+      "illustration": "assets/images/products/anjeer-kalakand.svg",
+      "short": "Kalakand with figs (anjeer) folded through.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "5 days, refrigerated",
+      "badge": null,
+      "featured": false,
+      "perKg": 40,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 10
+          },
+          {
+            "label": "500 g",
+            "price": 20
+          },
+          {
+            "label": "1 kg",
+            "price": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "bikaneri-barfi",
+      "name": "Bikaneri Barfi",
+      "category": "barfi",
+      "price": 40,
+      "image": "assets/images/products/bikaneri-barfi.svg",
+      "illustration": "assets/images/products/bikaneri-barfi.svg",
+      "short": "Milk barfi in the style of Bikaner, Rajasthan.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "5 days, refrigerated",
+      "badge": null,
+      "featured": false,
+      "perKg": 40,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 10
+          },
+          {
+            "label": "500 g",
+            "price": 20
+          },
+          {
+            "label": "1 kg",
+            "price": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "gajrela-barfi",
+      "name": "Gajrela Barfi",
+      "category": "barfi",
+      "price": 40,
+      "image": "assets/images/products/gajrela-barfi.svg",
+      "illustration": "assets/images/products/gajrela-barfi.svg",
+      "short": "Carrot halwa (gajrela) set into barfi.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "5 days, refrigerated",
+      "badge": null,
+      "featured": false,
+      "perKg": 40,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 10
+          },
+          {
+            "label": "500 g",
+            "price": 20
+          },
+          {
+            "label": "1 kg",
+            "price": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "coconut-barfi",
+      "name": "Coconut Barfi",
+      "category": "barfi",
+      "price": 40,
+      "image": "assets/images/products/coconut-barfi.svg",
+      "illustration": "assets/images/products/coconut-barfi.svg",
+      "short": "Coconut and milk barfi, soft and fragrant.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "5 days, refrigerated",
+      "badge": null,
+      "featured": false,
+      "perKg": 40,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 10
+          },
+          {
+            "label": "500 g",
+            "price": 20
+          },
+          {
+            "label": "1 kg",
+            "price": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "besan-barfi",
+      "name": "Besan Barfi",
+      "category": "barfi",
+      "price": 35,
+      "image": "assets/images/products/besan-barfi.svg",
+      "illustration": "assets/images/products/besan-barfi.svg",
+      "short": "Gram flour roasted in ghee and set into barfi.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "5 days, refrigerated",
+      "badge": null,
+      "featured": false,
+      "perKg": 35,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 8.75
+          },
+          {
+            "label": "500 g",
+            "price": 17.5
+          },
+          {
+            "label": "1 kg",
+            "price": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "gulab-jamun",
+      "name": "Gulab Jamun in Syrup",
       "category": "bengali",
-      "price": 540,
-      "image": "assets/images/photos/kalakand.jpg",
-      "illustration": "assets/images/products/kalakand.svg",
-      "short": "Grainy, moist milk cake set overnight, topped with pistachio.",
-      "description": "Chhena is split fresh every dawn from full-cream milk. Packed in sealed tins with syrup so they reach you as soft as they left us.",
+      "price": 30,
+      "image": "assets/images/photos/gulab-jamun.jpg",
+      "illustration": "assets/images/products/gulab-jamun.svg",
+      "short": "Soft khoya dumplings soaked in syrup.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
       "shelfLife": "4 days, refrigerated",
       "badge": null,
-      "rating": 4.7,
-      "reviews": 118,
       "featured": true,
+      "perKg": 30,
       "options": {
         "label": "Weight",
         "values": [
           {
             "label": "250 g",
-            "price": 300
+            "price": 7.5
           },
           {
             "label": "500 g",
-            "price": 540
+            "price": 15
           },
           {
             "label": "1 kg",
-            "price": 1030
+            "price": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "gulab-jamun-dry",
+      "name": "Gulab Jamun (Dry)",
+      "category": "bengali",
+      "price": 35,
+      "image": "assets/images/products/gulab-jamun-dry.svg",
+      "illustration": "assets/images/products/gulab-jamun-dry.svg",
+      "short": "Gulab jamun drained of syrup, easy to pack and share.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "4 days, refrigerated",
+      "badge": null,
+      "featured": false,
+      "perKg": 35,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 8.75
+          },
+          {
+            "label": "500 g",
+            "price": 17.5
+          },
+          {
+            "label": "1 kg",
+            "price": 35
           }
         ]
       }
     },
     {
       "id": "rasgulla",
-      "name": "Spongy Rasgulla (12 pc)",
+      "name": "Rasgulla in Syrup",
       "category": "bengali",
-      "price": 380,
+      "price": 30,
       "image": "assets/images/photos/rasgulla.jpg",
       "illustration": "assets/images/products/rasgulla.svg",
-      "short": "Cloud-soft chhena balls in light sugar syrup.",
-      "description": "Chhena is split fresh every dawn from full-cream milk. Packed in sealed tins with syrup so they reach you as soft as they left us.",
+      "short": "Spongy chhena balls in light syrup.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
       "shelfLife": "4 days, refrigerated",
       "badge": null,
-      "rating": 4.6,
-      "reviews": 190,
-      "featured": false,
-      "options": null
+      "featured": true,
+      "perKg": 30,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 7.5
+          },
+          {
+            "label": "500 g",
+            "price": 15
+          },
+          {
+            "label": "1 kg",
+            "price": 30
+          }
+        ]
+      }
     },
     {
-      "id": "gulab-jamun",
-      "name": "Gulab Jamun (12 pc)",
+      "id": "rasgulla-dry",
+      "name": "Rasgulla (Dry)",
       "category": "bengali",
-      "price": 360,
-      "image": "assets/images/photos/gulab-jamun.jpg",
-      "illustration": "assets/images/products/gulab-jamun.svg",
-      "short": "Khoya dumplings fried low and slow, soaked in rose-cardamom syrup.",
-      "description": "Chhena is split fresh every dawn from full-cream milk. Packed in sealed tins with syrup so they reach you as soft as they left us.",
+      "price": 35,
+      "image": "assets/images/products/rasgulla-dry.svg",
+      "illustration": "assets/images/products/rasgulla-dry.svg",
+      "short": "Rasgulla drained of syrup.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
       "shelfLife": "4 days, refrigerated",
-      "badge": "Hot pick",
-      "rating": 4.8,
-      "reviews": 256,
+      "badge": null,
+      "featured": false,
+      "perKg": 35,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 8.75
+          },
+          {
+            "label": "500 g",
+            "price": 17.5
+          },
+          {
+            "label": "1 kg",
+            "price": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "cham-cham",
+      "name": "Cham-Cham",
+      "category": "bengali",
+      "price": 32,
+      "image": "assets/images/products/cham-cham.svg",
+      "illustration": "assets/images/products/cham-cham.svg",
+      "short": "Oval chhena sweets, soft and lightly sweet.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "4 days, refrigerated",
+      "badge": null,
+      "featured": false,
+      "perKg": 32,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 8
+          },
+          {
+            "label": "500 g",
+            "price": 16
+          },
+          {
+            "label": "1 kg",
+            "price": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "cham-cham-khoya",
+      "name": "Cham-Cham with Khoya",
+      "category": "bengali",
+      "price": 40,
+      "image": "assets/images/products/cham-cham-khoya.svg",
+      "illustration": "assets/images/products/cham-cham-khoya.svg",
+      "short": "Cham-cham finished with khoya.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "4 days, refrigerated",
+      "badge": null,
+      "featured": false,
+      "perKg": 40,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 10
+          },
+          {
+            "label": "500 g",
+            "price": 20
+          },
+          {
+            "label": "1 kg",
+            "price": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "jalebi",
+      "name": "Jalebi",
+      "category": "bengali",
+      "price": 25,
+      "image": "assets/images/photos/jalebi.jpg",
+      "illustration": "assets/images/products/jalebi.svg",
+      "short": "Crisp spirals soaked in syrup.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "4 days, refrigerated",
+      "badge": null,
       "featured": true,
-      "options": null
+      "perKg": 25,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 6.25
+          },
+          {
+            "label": "500 g",
+            "price": 12.5
+          },
+          {
+            "label": "1 kg",
+            "price": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "balusahi",
+      "name": "Balusahi",
+      "category": "bengali",
+      "price": 45,
+      "image": "assets/images/products/balusahi.svg",
+      "illustration": "assets/images/products/balusahi.svg",
+      "short": "Flaky, glazed balusahi.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "4 days, refrigerated",
+      "badge": null,
+      "featured": false,
+      "perKg": 45,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 11.25
+          },
+          {
+            "label": "500 g",
+            "price": 22.5
+          },
+          {
+            "label": "1 kg",
+            "price": 45
+          }
+        ]
+      }
+    },
+    {
+      "id": "kaju-barfi",
+      "name": "Kaju Barfi",
+      "category": "dry-fruit",
+      "price": 45,
+      "image": "assets/images/photos/kaju-barfi.jpg",
+      "illustration": "assets/images/products/kaju-barfi.svg",
+      "short": "Smooth cashew barfi (kaju katli), cut into diamonds.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "15 days",
+      "badge": null,
+      "featured": true,
+      "perKg": 45,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 11.25
+          },
+          {
+            "label": "500 g",
+            "price": 22.5
+          },
+          {
+            "label": "1 kg",
+            "price": 45
+          }
+        ]
+      }
+    },
+    {
+      "id": "kaju-kesar-barfi",
+      "name": "Kaju Kesar Barfi",
+      "category": "dry-fruit",
+      "price": 50,
+      "image": "assets/images/products/kaju-kesar-barfi.svg",
+      "illustration": "assets/images/products/kaju-kesar-barfi.svg",
+      "short": "Cashew barfi flavoured with saffron.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "15 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 50,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 12.5
+          },
+          {
+            "label": "500 g",
+            "price": 25
+          },
+          {
+            "label": "1 kg",
+            "price": 50
+          }
+        ]
+      }
+    },
+    {
+      "id": "kaju-roll",
+      "name": "Kaju Roll",
+      "category": "dry-fruit",
+      "price": 50,
+      "image": "assets/images/products/kaju-roll.svg",
+      "illustration": "assets/images/products/kaju-roll.svg",
+      "short": "Rolled cashew sweet.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "15 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 50,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 12.5
+          },
+          {
+            "label": "500 g",
+            "price": 25
+          },
+          {
+            "label": "1 kg",
+            "price": 50
+          }
+        ]
+      }
+    },
+    {
+      "id": "watermelon-kaju",
+      "name": "Watermelon Kaju",
+      "category": "dry-fruit",
+      "price": 50,
+      "image": "assets/images/photos/watermelon-kaju.jpg",
+      "illustration": "assets/images/products/watermelon-kaju.svg",
+      "short": "Cashew sweet shaped and coloured like little watermelon slices.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "15 days",
+      "badge": null,
+      "featured": true,
+      "perKg": 50,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 12.5
+          },
+          {
+            "label": "500 g",
+            "price": 25
+          },
+          {
+            "label": "1 kg",
+            "price": 50
+          }
+        ]
+      }
+    },
+    {
+      "id": "badam-roll",
+      "name": "Badam Roll",
+      "category": "dry-fruit",
+      "price": 50,
+      "image": "assets/images/products/badam-roll.svg",
+      "illustration": "assets/images/products/badam-roll.svg",
+      "short": "Rolled almond sweet.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "15 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 50,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 12.5
+          },
+          {
+            "label": "500 g",
+            "price": 25
+          },
+          {
+            "label": "1 kg",
+            "price": 50
+          }
+        ]
+      }
+    },
+    {
+      "id": "badam-barfi",
+      "name": "Badam Barfi",
+      "category": "dry-fruit",
+      "price": 50,
+      "image": "assets/images/products/badam-barfi.svg",
+      "illustration": "assets/images/products/badam-barfi.svg",
+      "short": "Almond barfi.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "15 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 50,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 12.5
+          },
+          {
+            "label": "500 g",
+            "price": 25
+          },
+          {
+            "label": "1 kg",
+            "price": 50
+          }
+        ]
+      }
     },
     {
       "id": "anjeer-barfi",
-      "name": "Sugar-Free Anjeer Barfi",
-      "category": "sugar-free",
-      "price": 980,
-      "image": "assets/images/photos/anjeer-barfi.jpg",
+      "name": "Anjeer Barfi",
+      "category": "dry-fruit",
+      "price": 50,
+      "image": "assets/images/products/anjeer-barfi.svg",
       "illustration": "assets/images/products/anjeer-barfi.svg",
-      "short": "Figs, dates and nuts — no added sugar, all indulgence.",
-      "description": "Naturally sweetened with dates, figs and a touch of jaggery. No refined sugar, no artificial sweeteners — suitable for mindful indulgence.",
-      "shelfLife": "20 days",
+      "short": "Rich fig barfi.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "15 days",
       "badge": null,
-      "rating": 4.7,
-      "reviews": 84,
       "featured": false,
+      "perKg": 50,
       "options": {
         "label": "Weight",
         "values": [
           {
             "label": "250 g",
-            "price": 540
+            "price": 12.5
           },
           {
             "label": "500 g",
-            "price": 980
+            "price": 25
           },
           {
             "label": "1 kg",
-            "price": 1860
+            "price": 50
           }
         ]
       }
     },
     {
-      "id": "dates-laddoo",
-      "name": "Dates & Nut Laddoo",
-      "category": "sugar-free",
-      "price": 760,
-      "image": "assets/images/photos/dates-laddoo.jpg",
-      "illustration": "assets/images/products/dates-laddoo.svg",
-      "short": "Medjool dates rolled with almonds, cashews and toasted sesame.",
-      "description": "Naturally sweetened with dates, figs and a touch of jaggery. No refined sugar, no artificial sweeteners — suitable for mindful indulgence.",
-      "shelfLife": "20 days",
-      "badge": "No sugar",
-      "rating": 4.6,
-      "reviews": 71,
-      "featured": false,
-      "options": {
-        "label": "Weight",
-        "values": [
-          {
-            "label": "250 g",
-            "price": 420
-          },
-          {
-            "label": "500 g",
-            "price": 760
-          },
-          {
-            "label": "1 kg",
-            "price": 1440
-          }
-        ]
-      }
-    },
-    {
-      "id": "bikaneri-bhujia",
-      "name": "Bikaneri Bhujia",
-      "category": "namkeen",
-      "price": 220,
-      "image": "assets/images/photos/bikaneri-bhujia.jpg",
-      "illustration": "assets/images/products/bikaneri-bhujia.svg",
-      "short": "Thin moth-bean sev, peppery and impossibly crunchy.",
-      "description": "Fried in cold-pressed groundnut oil and seasoned with spices we grind ourselves. Sealed in nitrogen-flushed pouches for lasting crunch.",
-      "shelfLife": "45 days",
+      "id": "white-peda",
+      "name": "White Peda",
+      "category": "peda-halwa",
+      "price": 40,
+      "image": "assets/images/products/white-peda.svg",
+      "illustration": "assets/images/products/white-peda.svg",
+      "short": "Classic milk peda, soft and lightly sweet.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "7 days",
       "badge": null,
-      "rating": 4.7,
-      "reviews": 143,
       "featured": false,
+      "perKg": 40,
       "options": {
         "label": "Weight",
         "values": [
           {
             "label": "250 g",
-            "price": 120
+            "price": 10
           },
           {
             "label": "500 g",
-            "price": 220
+            "price": 20
           },
           {
             "label": "1 kg",
-            "price": 420
+            "price": 40
           }
         ]
       }
     },
     {
-      "id": "masala-kaju",
-      "name": "Masala Kaju",
-      "category": "namkeen",
-      "price": 640,
-      "image": "assets/images/photos/masala-kaju.jpg",
-      "illustration": "assets/images/products/masala-kaju.svg",
-      "short": "Whole cashews roasted with chaat masala and black pepper.",
-      "description": "Fried in cold-pressed groundnut oil and seasoned with spices we grind ourselves. Sealed in nitrogen-flushed pouches for lasting crunch.",
-      "shelfLife": "45 days",
+      "id": "kesar-peda",
+      "name": "Kesar Peda",
+      "category": "peda-halwa",
+      "price": 40,
+      "image": "assets/images/products/kesar-peda.svg",
+      "illustration": "assets/images/products/kesar-peda.svg",
+      "short": "Milk peda flavoured with saffron.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "7 days",
       "badge": null,
-      "rating": 4.8,
-      "reviews": 95,
       "featured": false,
+      "perKg": 40,
       "options": {
         "label": "Weight",
         "values": [
           {
             "label": "250 g",
-            "price": 350
+            "price": 10
           },
           {
             "label": "500 g",
-            "price": 640
+            "price": 20
           },
           {
             "label": "1 kg",
-            "price": 1220
+            "price": 40
           }
         ]
       }
     },
     {
-      "id": "royal-diwali-hamper",
-      "name": "Royal Diwali Hamper",
-      "category": "gift-hampers",
-      "price": 2499,
-      "image": "assets/images/photos/royal-diwali-hamper.jpg",
-      "illustration": "assets/images/products/royal-diwali-hamper.svg",
-      "short": "Kaju katli, motichoor, pista barfi, masala kaju & a brass diya.",
-      "description": "Hand-assembled in reusable keepsake boxes. Add a personal note at checkout — we write it by hand.",
-      "shelfLife": "See individual items",
-      "badge": "Festive",
-      "rating": 4.9,
-      "reviews": 58,
+      "id": "sohan-halwa",
+      "name": "Sohan Halwa",
+      "category": "peda-halwa",
+      "price": 35,
+      "image": "assets/images/products/sohan-halwa.svg",
+      "illustration": "assets/images/products/sohan-halwa.svg",
+      "short": "Dense, chewy sohan halwa with nuts.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "7 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 35,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 8.75
+          },
+          {
+            "label": "500 g",
+            "price": 17.5
+          },
+          {
+            "label": "1 kg",
+            "price": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "karachi-halwa",
+      "name": "Karachi Halwa",
+      "category": "peda-halwa",
+      "price": 35,
+      "image": "assets/images/products/karachi-halwa.svg",
+      "illustration": "assets/images/products/karachi-halwa.svg",
+      "short": "Glossy, chewy Karachi halwa with nuts.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "7 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 35,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 8.75
+          },
+          {
+            "label": "500 g",
+            "price": 17.5
+          },
+          {
+            "label": "1 kg",
+            "price": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "patisa",
+      "name": "Patisa",
+      "category": "peda-halwa",
+      "price": 35,
+      "image": "assets/images/products/patisa.svg",
+      "illustration": "assets/images/products/patisa.svg",
+      "short": "Flaky, layered patisa that melts on the tongue.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "7 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 35,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 8.75
+          },
+          {
+            "label": "500 g",
+            "price": 17.5
+          },
+          {
+            "label": "1 kg",
+            "price": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "petha",
+      "name": "Petha",
+      "category": "peda-halwa",
+      "price": 30,
+      "image": "assets/images/photos/petha.jpg",
+      "illustration": "assets/images/products/petha.svg",
+      "short": "Translucent ash-gourd petha.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "7 days",
+      "badge": null,
       "featured": true,
+      "perKg": 30,
       "options": {
-        "label": "Size",
+        "label": "Weight",
         "values": [
           {
-            "label": "Classic",
-            "price": 2500
+            "label": "250 g",
+            "price": 7.5
           },
           {
-            "label": "Grand",
-            "price": 4000
+            "label": "500 g",
+            "price": 15
+          },
+          {
+            "label": "1 kg",
+            "price": 30
           }
         ]
       }
     },
     {
-      "id": "shagun-wedding-box",
-      "name": "Shagun Wedding Box",
-      "category": "gift-hampers",
-      "price": 1850,
-      "image": "assets/images/photos/shagun-wedding-box.jpg",
-      "illustration": "assets/images/products/shagun-wedding-box.svg",
-      "short": "Gilded box of six signature sweets — made for baraat & bidaai.",
-      "description": "Hand-assembled in reusable keepsake boxes. Add a personal note at checkout — we write it by hand.",
-      "shelfLife": "See individual items",
+      "id": "gujia",
+      "name": "Gujia",
+      "category": "peda-halwa",
+      "price": 45,
+      "image": "assets/images/products/gujia.svg",
+      "illustration": "assets/images/products/gujia.svg",
+      "short": "Crisp pastry filled with sweet khoya and nuts.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.",
+      "shelfLife": "7 days",
       "badge": null,
-      "rating": 4.8,
-      "reviews": 41,
       "featured": false,
+      "perKg": 45,
       "options": {
-        "label": "Size",
+        "label": "Weight",
         "values": [
           {
-            "label": "9 pc",
-            "price": 1850
+            "label": "250 g",
+            "price": 11.25
           },
           {
-            "label": "16 pc",
-            "price": 3150
+            "label": "500 g",
+            "price": 22.5
+          },
+          {
+            "label": "1 kg",
+            "price": 45
           }
         ]
       }
     },
     {
-      "id": "rakhi-treat-box",
-      "name": "Rakhi Treat Box",
-      "category": "gift-hampers",
-      "price": 1299,
-      "image": "assets/images/photos/rakhi-treat-box.jpg",
-      "illustration": "assets/images/products/rakhi-treat-box.svg",
-      "short": "Handmade rakhi, roli-chawal and an assortment of mithai.",
-      "description": "Hand-assembled in reusable keepsake boxes. Add a personal note at checkout — we write it by hand.",
-      "shelfLife": "See individual items",
+      "id": "nz-namkeen-pack",
+      "name": "NZ-Made Namkeen Pack",
+      "category": "namkeen",
+      "price": 9.99,
+      "image": "assets/images/photos/nz-namkeen-pack.jpg",
+      "illustration": "assets/images/products/nz-namkeen-pack.svg",
+      "short": "Our New Zealand-made namkeen, packed fresh. $9.99 a pack or 3 for $19.99. Add your favourite varieties in the order note.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": "3 for $19.99",
+      "featured": true,
+      "perKg": null,
+      "options": {
+        "label": "Pack",
+        "values": [
+          {
+            "label": "1 pack",
+            "price": 9.99
+          },
+          {
+            "label": "3 packs",
+            "price": 19.99
+          }
+        ]
+      }
+    },
+    {
+      "id": "masala-para",
+      "name": "Masala Para",
+      "category": "namkeen",
+      "price": 25,
+      "image": "assets/images/products/masala-para.svg",
+      "illustration": "assets/images/products/masala-para.svg",
+      "short": "Crisp, spiced flour paras.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
       "badge": null,
-      "rating": 4.7,
-      "reviews": 36,
       "featured": false,
-      "options": null
+      "perKg": 25,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 6.25
+          },
+          {
+            "label": "500 g",
+            "price": 12.5
+          },
+          {
+            "label": "1 kg",
+            "price": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "gud-para",
+      "name": "Gud Para",
+      "category": "namkeen",
+      "price": 25,
+      "image": "assets/images/products/gud-para.svg",
+      "illustration": "assets/images/products/gud-para.svg",
+      "short": "Crisp paras coated in jaggery (gud).",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 25,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 6.25
+          },
+          {
+            "label": "500 g",
+            "price": 12.5
+          },
+          {
+            "label": "1 kg",
+            "price": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "shakar-para",
+      "name": "Shakar Para",
+      "category": "namkeen",
+      "price": 25,
+      "image": "assets/images/products/shakar-para.svg",
+      "illustration": "assets/images/products/shakar-para.svg",
+      "short": "Crisp, sugar-coated paras.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 25,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 6.25
+          },
+          {
+            "label": "500 g",
+            "price": 12.5
+          },
+          {
+            "label": "1 kg",
+            "price": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "methi-mathri",
+      "name": "Methi Mathri",
+      "category": "namkeen",
+      "price": 25,
+      "image": "assets/images/products/methi-mathri.svg",
+      "illustration": "assets/images/products/methi-mathri.svg",
+      "short": "Flaky mathri with fenugreek (methi).",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 25,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 6.25
+          },
+          {
+            "label": "500 g",
+            "price": 12.5
+          },
+          {
+            "label": "1 kg",
+            "price": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "palak-mathri",
+      "name": "Palak Mathri",
+      "category": "namkeen",
+      "price": 25,
+      "image": "assets/images/products/palak-mathri.svg",
+      "illustration": "assets/images/products/palak-mathri.svg",
+      "short": "Flaky mathri made with spinach (palak).",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 25,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 6.25
+          },
+          {
+            "label": "500 g",
+            "price": 12.5
+          },
+          {
+            "label": "1 kg",
+            "price": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "gol-mathri",
+      "name": "Gol Mathri",
+      "category": "namkeen",
+      "price": 25,
+      "image": "assets/images/products/gol-mathri.svg",
+      "illustration": "assets/images/products/gol-mathri.svg",
+      "short": "Classic round mathri.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 25,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 6.25
+          },
+          {
+            "label": "500 g",
+            "price": 12.5
+          },
+          {
+            "label": "1 kg",
+            "price": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "tikoni-mathri",
+      "name": "Tikoni Mathri",
+      "category": "namkeen",
+      "price": 25,
+      "image": "assets/images/products/tikoni-mathri.svg",
+      "illustration": "assets/images/products/tikoni-mathri.svg",
+      "short": "Triangle (tikoni) mathri.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 25,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 6.25
+          },
+          {
+            "label": "500 g",
+            "price": 12.5
+          },
+          {
+            "label": "1 kg",
+            "price": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "karela-mathri",
+      "name": "Karela Mathri",
+      "category": "namkeen",
+      "price": 25,
+      "image": "assets/images/products/karela-mathri.svg",
+      "illustration": "assets/images/products/karela-mathri.svg",
+      "short": "Mathri twisted into karela shapes.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 25,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 6.25
+          },
+          {
+            "label": "500 g",
+            "price": 12.5
+          },
+          {
+            "label": "1 kg",
+            "price": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "mini-samosa",
+      "name": "Mini Samosa",
+      "category": "namkeen",
+      "price": 20,
+      "image": "assets/images/products/mini-samosa.svg",
+      "illustration": "assets/images/products/mini-samosa.svg",
+      "short": "Bite-size crisp samosas for snacking.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 20,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 5
+          },
+          {
+            "label": "500 g",
+            "price": 10
+          },
+          {
+            "label": "1 kg",
+            "price": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "mini-kachori",
+      "name": "Mini Kachori",
+      "category": "namkeen",
+      "price": 20,
+      "image": "assets/images/products/mini-kachori.svg",
+      "illustration": "assets/images/products/mini-kachori.svg",
+      "short": "Bite-size crisp kachoris.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 20,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 5
+          },
+          {
+            "label": "500 g",
+            "price": 10
+          },
+          {
+            "label": "1 kg",
+            "price": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "bhakar-badi",
+      "name": "Bhakar Badi",
+      "category": "namkeen",
+      "price": 20,
+      "image": "assets/images/products/bhakar-badi.svg",
+      "illustration": "assets/images/products/bhakar-badi.svg",
+      "short": "Spiced, rolled bhakarwadi.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 20,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 5
+          },
+          {
+            "label": "500 g",
+            "price": 10
+          },
+          {
+            "label": "1 kg",
+            "price": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "masala-peas",
+      "name": "Masala Green Peas",
+      "category": "namkeen",
+      "price": 20,
+      "image": "assets/images/photos/masala-peas.jpg",
+      "illustration": "assets/images/products/masala-peas.svg",
+      "short": "Crunchy roasted green peas with spices.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 20,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 5
+          },
+          {
+            "label": "500 g",
+            "price": 10
+          },
+          {
+            "label": "1 kg",
+            "price": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "peanuts-salted",
+      "name": "Salted Peanuts",
+      "category": "namkeen",
+      "price": 20,
+      "image": "assets/images/products/peanuts-salted.svg",
+      "illustration": "assets/images/products/peanuts-salted.svg",
+      "short": "Roasted, salted peanuts.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 20,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 5
+          },
+          {
+            "label": "500 g",
+            "price": 10
+          },
+          {
+            "label": "1 kg",
+            "price": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "masala-peanuts",
+      "name": "Masala Peanuts",
+      "category": "namkeen",
+      "price": 20,
+      "image": "assets/images/photos/masala-peanuts.jpg",
+      "illustration": "assets/images/products/masala-peanuts.svg",
+      "short": "Spice-coated, crunchy peanuts.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 20,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 5
+          },
+          {
+            "label": "500 g",
+            "price": 10
+          },
+          {
+            "label": "1 kg",
+            "price": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "almonds-masala",
+      "name": "Masala Almonds",
+      "category": "namkeen",
+      "price": 35,
+      "image": "assets/images/products/almonds-masala.svg",
+      "illustration": "assets/images/products/almonds-masala.svg",
+      "short": "Roasted almonds tossed in masala.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 35,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 8.75
+          },
+          {
+            "label": "500 g",
+            "price": 17.5
+          },
+          {
+            "label": "1 kg",
+            "price": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "cashews-salted",
+      "name": "Salted Cashews",
+      "category": "namkeen",
+      "price": 35,
+      "image": "assets/images/photos/cashews-salted.jpg",
+      "illustration": "assets/images/products/cashews-salted.svg",
+      "short": "Roasted, salted whole cashews.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": false,
+      "perKg": 35,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 8.75
+          },
+          {
+            "label": "500 g",
+            "price": 17.5
+          },
+          {
+            "label": "1 kg",
+            "price": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "cashews-masala",
+      "name": "Masala Cashews",
+      "category": "namkeen",
+      "price": 35,
+      "image": "assets/images/photos/cashews-masala.jpg",
+      "illustration": "assets/images/products/cashews-masala.svg",
+      "short": "Whole cashews roasted with masala.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": null,
+      "featured": true,
+      "perKg": 35,
+      "options": {
+        "label": "Weight",
+        "values": [
+          {
+            "label": "250 g",
+            "price": 8.75
+          },
+          {
+            "label": "500 g",
+            "price": 17.5
+          },
+          {
+            "label": "1 kg",
+            "price": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "malai-kulfi",
+      "name": "Malai Kulfi",
+      "category": "kulfi",
+      "price": 4,
+      "image": "assets/images/products/malai-kulfi.svg",
+      "illustration": "assets/images/products/malai-kulfi.svg",
+      "short": "Creamy, classic kulfi made with NZ milk.",
+      "description": "Made with NZ milk and kept frozen. 100% vegetarian.",
+      "shelfLife": "Keep frozen",
+      "badge": null,
+      "featured": false,
+      "perKg": null,
+      "options": {
+        "label": "Pack",
+        "values": [
+          {
+            "label": "4 pack",
+            "price": 16
+          },
+          {
+            "label": "8 pack",
+            "price": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "kesar-pista-kulfi",
+      "name": "Kesar Pista Kulfi",
+      "category": "kulfi",
+      "price": 4,
+      "image": "assets/images/products/kesar-pista-kulfi.svg",
+      "illustration": "assets/images/products/kesar-pista-kulfi.svg",
+      "short": "Saffron kulfi with pistachio, made with NZ milk.",
+      "description": "Made with NZ milk and kept frozen. 100% vegetarian.",
+      "shelfLife": "Keep frozen",
+      "badge": null,
+      "featured": false,
+      "perKg": null,
+      "options": {
+        "label": "Pack",
+        "values": [
+          {
+            "label": "4 pack",
+            "price": 16
+          },
+          {
+            "label": "8 pack",
+            "price": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "mithai-gift-box",
+      "name": "Mithai Gift Box",
+      "category": "gift-boxes",
+      "price": 30,
+      "image": "assets/images/photos/mithai-gift-box.jpg",
+      "illustration": "assets/images/products/mithai-gift-box.svg",
+      "short": "Assorted sweets packed in a Mithaiwala gift box. Tell us your favourites in the order note.",
+      "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian. For bulk or corporate gifting, contact us for a quote.",
+      "shelfLife": "See individual sweets",
+      "badge": null,
+      "featured": true,
+      "perKg": null,
+      "options": {
+        "label": "Size",
+        "values": [
+          {
+            "label": "Medium",
+            "price": 30
+          },
+          {
+            "label": "Large",
+            "price": 50
+          }
+        ]
+      }
     }
   ]
 };

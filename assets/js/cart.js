@@ -42,7 +42,7 @@ document.addEventListener('mw:ready', () => {
             <div class="coupon"><input type="text" placeholder="Coupon code" aria-label="Coupon code" data-coupon-input><button type="button" data-apply-coupon>Apply</button></div>
             <a href="shop.html" class="link-arrow">Continue shopping ${icon('arrow')}</a>
           </div>
-          <p class="form-note">Try <b>MITHAI10</b> for 10% off, or <b>FESTIVE200</b> on orders above ₹1,500.</p>
+          <p class="form-note">Try <b>MITHAI10</b> for 10% off, or <b>FESTIVE20</b> for $20 off orders above $150.</p>
         </form>
         <div class="cart-collaterals"><div class="cart_totals">
           <h2>Cart totals</h2>
@@ -118,7 +118,7 @@ document.addEventListener('mw:ready', () => {
   num.setCustomValidity('Please enter a valid card number.'); exp.setCustomValidity('Please enter a valid expiry date.');
   form.addEventListener('input', e => { const f = e.target.closest('.field.invalid'); if (f && e.target.checkValidity()) f.classList.remove('invalid'); });
 
-  const PM_LABEL = { upi: 'UPI', card: 'Card', cod: 'Cash on delivery' };
+  const PM_LABEL = { card: 'Card', wallet: 'Apple Pay / Google Pay', bank: 'Bank transfer' };
   form.addEventListener('submit', e => {
     e.preventDefault();
     let ok = true;
@@ -131,10 +131,9 @@ document.addEventListener('mw:ready', () => {
     if (!form.elements.terms.checked) { toast('Please accept the terms to continue'); return; }
     const pm = form.elements.payment_method.value;
     const t = Cart.totals();
-    if (pm === 'cod' && t.total > 5000) { toast('Cash on delivery is available up to ₹5,000'); return; }
 
     const data = Object.fromEntries(new FormData(form));
-    ['terms', 'payment_method', 'upi_id', 'card_number', 'card_exp', 'card_cvv'].forEach(k => delete data[k]);
+    ['terms', 'payment_method', 'card_number', 'card_exp', 'card_cvv'].forEach(k => delete data[k]);
     localStorage.setItem(SAVED, JSON.stringify(data));
 
     // Front-end preview only: on WordPress this form posts to WooCommerce, which creates the order and takes payment.
@@ -146,11 +145,11 @@ document.addEventListener('mw:ready', () => {
       payment: PM_LABEL[pm], totals: t, deliveryDate: data.delivery_date || null, note: data.note || '',
       items: lines.map(l => ({ id: l.id, name: l.product.name, image: l.product.image, option: l.option, qty: l.qty, price: l.price })),
     };
-    const when = order.deliveryDate ? new Date(order.deliveryDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' }) : '1–3 days';
+    const when = order.deliveryDate ? new Date(order.deliveryDate).toLocaleDateString('en-NZ', { day: 'numeric', month: 'long' }) : '1–3 days';
 
     const btn = form.querySelector('[data-place-order]');
     btn.disabled = true; btn.classList.add('is-loading');
-    btn.querySelector('span').textContent = pm === 'upi' ? 'Waiting for UPI approval…' : pm === 'card' ? 'Authorising payment…' : 'Placing order…';
+    btn.querySelector('span').textContent = pm === 'wallet' ? 'Confirm on your phone…' : pm === 'card' ? 'Authorising payment…' : 'Placing order…';
 
     setTimeout(() => {
       Account.addOrder(order);
@@ -162,7 +161,7 @@ document.addEventListener('mw:ready', () => {
           <div class="seal">${icon('check')}</div>
           <span class="hindi" style="font-size:1.2rem">धन्यवाद!</span>
           <h2>Thank you, ${esc(data.first_name)}. Your order is confirmed.</h2>
-          <p style="color:var(--muted)">We’ve sent a confirmation to <b>${esc(data.email)}</b> and will WhatsApp you on <b>${esc(data.phone)}</b> when it ships.</p>
+          <p style="color:var(--muted)">We’ve sent a confirmation to <b>${esc(data.email)}</b> and will text you on <b>${esc(data.phone)}</b> when it ships.${pm === 'bank' ? ' Our bank details are in the email: we start your order as soon as the payment arrives.' : ''}</p>
           <ul class="order-overview woocommerce-order-overview">
             <li>Order number<strong>${order.no}</strong></li>
             <li>Total<strong>${inr(t.total)}</strong></li>
@@ -176,6 +175,6 @@ document.addEventListener('mw:ready', () => {
           </div>
         </div>`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, pm === 'cod' ? 700 : 1800);
+    }, pm === 'bank' ? 700 : 1800);
   });
 });

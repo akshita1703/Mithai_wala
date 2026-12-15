@@ -5,7 +5,7 @@ document.addEventListener('mw:ready', () => {
   const root = document.querySelector('[data-account-page]');
   const title = document.querySelector('[data-account-title]');
   const params = new URLSearchParams(location.search);
-  const fmtDate = ts => new Date(ts).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  const fmtDate = ts => new Date(ts).toLocaleDateString('en-NZ', { day: 'numeric', month: 'short', year: 'numeric' });
 
   /* ---------- Shared bits ---------- */
   function timeline(o) {
@@ -98,9 +98,10 @@ document.addEventListener('mw:ready', () => {
     const f = root.querySelector('[data-track-form]'); if (!f) return;
     f.addEventListener('submit', e => {
       e.preventDefault();
+      const norm = p => String(p || '').replace(/[\s-]/g, '').replace(/^\+?64/, '0');
       const no = f.no.value.trim().toUpperCase().replace(/^#/, ''), c = f.contact.value.trim().toLowerCase().replace(/\s/g, '');
       if (!no || !c) { toast('Enter your order number and email or mobile'); return; }
-      showTracked(Account.orders().find(o => o.no === no && (o.email === c || o.phone === c.replace(/^\+?91/, ''))));
+      showTracked(Account.orders().find(o => o.no === no && (o.email === c || norm(o.phone) === norm(c))));
     });
   }
 
@@ -135,10 +136,10 @@ document.addEventListener('mw:ready', () => {
       return `<h2>Delivery address</h2><p class="muted">Used to fill in checkout automatically.</p>
         <form data-address novalidate class="panel-form">
           <div class="form-row">${f('first_name', 'First name', 'required')}${f('last_name', 'Last name', 'required')}</div>
-          <div class="form-row">${f('phone', 'Mobile number', 'required pattern="[6-9][0-9]{9}" inputmode="numeric"')}${f('email', 'Email', 'type="email" required')}</div>
-          ${f('address', 'House / flat, street', 'required')}${f('landmark', 'Landmark (optional)')}
-          <div class="form-row">${f('city', 'Town / city', 'required')}${f('postcode', 'Pincode', 'required pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6"')}</div>
-          ${f('state', 'State', 'required')}
+          <div class="form-row">${f('phone', 'Phone number', 'required pattern="(\\+64|0)[0-9 ]{7,12}" type="tel"')}${f('email', 'Email', 'type="email" required')}</div>
+          ${f('address', 'House / flat, street', 'required')}${f('landmark', 'Suburb')}
+          <div class="form-row">${f('city', 'Town / city', 'required')}${f('postcode', 'Postcode', 'required pattern="[0-9]{4}" inputmode="numeric" maxlength="4"')}</div>
+          ${f('state', 'Region', 'required')}
           <button class="btn" type="submit">Save address</button>
         </form>`;
     }

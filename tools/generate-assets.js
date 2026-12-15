@@ -7,15 +7,15 @@
  *
  * Run:  node tools/generate-assets.js
  *
- * All artwork is drawn from code — swap any file in
- * assets/images/ with a real photo of the same name/size later.
+ * Illustrations are drawn from code and only used where there is no
+ * real shop photo in assets/images/photos/ (see README there).
  */
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const IMG = path.join(ROOT, 'assets', 'images');
-['products', 'categories', 'moments', 'banners'].forEach(d =>
+['products', 'categories'].forEach(d =>
   fs.mkdirSync(path.join(IMG, d), { recursive: true }));
 ['data', 'js', 'css', 'fonts'].forEach(d => fs.mkdirSync(path.join(ROOT, 'assets', d), { recursive: true }));
 
@@ -343,6 +343,15 @@ function productScene(kind, bg, seed) {
       bowlFront(d, cx, by, 260, 88);
       break;
     }
+    case 'kulfi-malai': case 'kulfi-kesar': case 'kulfi-mango': case 'kulfi-pista': {
+      plate(d, cx, cy, 320, 122);
+      const col = { 'kulfi-malai': ['#F7EBD0', '#DCC79C'], 'kulfi-kesar': ['#F6D98C', '#D9AE52'], 'kulfi-mango': ['#F6B54A', '#D88A20'], 'kulfi-pista': ['#D3DE9A', '#A9BA62'] }[kind];
+      [[-150, -10, -22], [150, -10, 22], [0, -40, 0]].forEach(([x, y, rot]) => {
+        const nuts = Array.from({ length: 10 }, () => `<ellipse cx="${d.rand(-32, 32).toFixed(1)}" cy="${d.rand(-80, -10).toFixed(1)}" rx="7" ry="2.6" fill="${d.pick(['#8FB24A', '#6E9636', '#E9D9A6'])}" transform="rotate(${d.rand(0, 180).toFixed(0)})"/>`).join('');
+        d.add(`<g transform="translate(${cx + x} ${cy + y - 120}) rotate(${rot}) scale(1.35)"><rect x="-6" y="50" width="12" height="80" rx="5" fill="#D9B27A"/><path d="M-48 -84 Q0 -112 48 -84 L22 60 Q0 72 -22 60 Z" fill="${col[0]}" stroke="${col[1]}" stroke-width="3"/><path d="M-30 -74 Q0 -92 30 -74" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>${nuts}</g>`);
+      });
+      break;
+    }
     case 'hamper-maroon': hamper(d, cx, cy + 40, 330, { top: '#7A1F2B', left: '#5B1520', right: '#46101A' }, '#D9B25A'); break;
     case 'hamper-gold': hamper(d, cx, cy + 40, 330, { top: '#E6C676', left: '#C9A24A', right: '#AD8634' }, '#7A1F2B'); break;
     case 'hamper-pink': hamper(d, cx, cy + 40, 330, { top: '#E9A2A6', left: '#D07B83', right: '#B8636C' }, '#C49A3C'); break;
@@ -350,135 +359,6 @@ function productScene(kind, bg, seed) {
   if (kind.startsWith('hamper')) { marigold(d, 150, 690, 46); marigold(d, 660, 700, 38); }
   return d.toString();
 }
-
-/* ---------- celebration scenes ---------- */
-function diya(doc, cx, cy, s) {
-  const glow = doc.def('glow', `<radialGradient id="glow"><stop offset="0" stop-color="#FFD36B" stop-opacity=".75"/><stop offset="1" stop-color="#FFB13B" stop-opacity="0"/></radialGradient>`);
-  const fl = doc.def('flame', `<linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E5481B"/><stop offset=".45" stop-color="#FFB12E"/><stop offset="1" stop-color="#FFF4C2"/></linearGradient>`);
-  doc.add(`<circle cx="${cx}" cy="${cy - s * .9}" r="${s * 1.8}" fill="${glow}"/>`);
-  shadow(doc, cx, cy + s * .55, s * 1.1, s * .2, .35);
-  doc.add(`<path d="M${cx - s} ${cy - s * .1} Q${cx - s * .9} ${cy + s * .6} ${cx} ${cy + s * .6} Q${cx + s * .9} ${cy + s * .6} ${cx + s * 1.25} ${cy - s * .32} L${cx + s * .8} ${cy - s * .1}Z" fill="${linear(doc, '#C8623A', '#7E3014')}"/>`);
-  doc.add(`<ellipse cx="${cx}" cy="${cy - s * .1}" rx="${s}" ry="${s * .22}" fill="#5A220E"/>`);
-  doc.add(`<ellipse cx="${cx}" cy="${cy - s * .06}" rx="${s * .8}" ry="${s * .14}" fill="#E8B04A"/>`);
-  for (let i = 0; i < 7; i++) doc.add(`<circle cx="${f(cx - s * .6 + i * s * .2)}" cy="${f(cy + s * .25)}" r="${f(s * .05)}" fill="#F3D27A" opacity=".8"/>`);
-  doc.add(`<path d="M${cx + s * .95} ${cy - s * .3} q${-s * .3} ${-s * .4} 0 ${-s * 1.15} q${s * .3} ${s * .75} 0 ${s * 1.15}Z" fill="${fl}"/>`);
-}
-function kalash(doc, cx, cy, s) {
-  shadow(doc, cx, cy + s * .9, s * .9, s * .18, .35);
-  for (let i = 0; i < 7; i++) {
-    const a = -Math.PI / 2 + (i - 3) * .42, x = cx + Math.cos(a) * s * .55, y = cy - s * 1.15 + Math.sin(a) * s * .3;
-    doc.add(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(s * .16)}" ry="${f(s * .5)}" fill="${i % 2 ? '#4E7A2E' : '#6A9A3A'}" transform="rotate(${f((i - 3) * 24)} ${f(x)} ${f(y + s * .3)})"/>`);
-  }
-  doc.add(`<ellipse cx="${cx}" cy="${cy - s * 1.25}" rx="${s * .36}" ry="${s * .44}" fill="${radial(doc, '#B07A44', '#7B4A22', '#4A2A10')}"/>`);
-  doc.add(`<circle cx="${cx}" cy="${cy}" r="${s * .82}" fill="${radial(doc, '#FCE3A0', '#D8A845', '#8E621C')}"/>`);
-  doc.add(`<rect x="${cx - s * .36}" y="${cy - s * 1.02}" width="${s * .72}" height="${s * .4}" fill="${linear(doc, '#E7BE62', '#A27426', false)}"/>`);
-  doc.add(`<ellipse cx="${cx}" cy="${cy - s * 1.02}" rx="${s * .5}" ry="${s * .12}" fill="#F3D27E" stroke="#9E7224" stroke-width="2"/>`);
-  doc.add(`<path d="M${cx - s * .4} ${cy - s * .62} Q${cx} ${cy - s * .5} ${cx + s * .4} ${cy - s * .62}" stroke="#C3261B" stroke-width="${s * .07}" fill="none"/>`);
-  doc.add(`<circle cx="${cx}" cy="${cy}" r="${s * .55}" fill="none" stroke="#9E7224" stroke-width="2" stroke-dasharray="2 8"/>`);
-  doc.add(`<circle cx="${cx}" cy="${cy}" r="${s * .2}" fill="#C3261B"/>`);
-  doc.add(`<circle cx="${cx}" cy="${cy}" r="${s * .1}" fill="#F6D27A"/>`);
-}
-function toran(doc, w, n, depth) {
-  doc.add(`<rect width="${w}" height="16" fill="#4E7A2E"/>`);
-  for (let i = 0; i < n; i++) {
-    const x = (i + .5) * w / n, len = depth * (i % 2 ? .65 : 1);
-    for (let y = 22; y < len; y += 22) doc.add(`<circle cx="${f(x)}" cy="${y}" r="12" fill="${(y / 22) % 2 ? '#F09A22' : '#F7C23C'}"/>`);
-    doc.add(`<ellipse cx="${f(x)}" cy="${f(len + 16)}" rx="9" ry="22" fill="#6A9A3A"/>`);
-  }
-}
-function rakhi(doc, cx, cy, s) {
-  doc.add(`<path d="M0 ${cy + 40} C${cx * .5} ${cy - 40} ${cx * .7} ${cy + 30} ${cx} ${cy} S${cx * 1.6} ${cy - 50} ${doc.w} ${cy + 20}" stroke="#C3261B" stroke-width="12" fill="none"/>`);
-  doc.add(`<path d="M0 ${cy + 40} C${cx * .5} ${cy - 40} ${cx * .7} ${cy + 30} ${cx} ${cy} S${cx * 1.6} ${cy - 50} ${doc.w} ${cy + 20}" stroke="#F3C55A" stroke-width="3" fill="none" stroke-dasharray="10 8"/>`);
-  shadow(doc, cx, cy + s * 1.05, s * 1.1, s * .2, .2);
-  for (let i = 0; i < 16; i++) {
-    const a = i / 16 * Math.PI * 2;
-    doc.add(`<ellipse cx="${f(cx + Math.cos(a) * s * .72)}" cy="${f(cy + Math.sin(a) * s * .72)}" rx="${f(s * .32)}" ry="${f(s * .14)}" fill="${i % 2 ? '#E5701C' : '#C3261B'}" transform="rotate(${f(a * 180 / Math.PI)} ${f(cx + Math.cos(a) * s * .72)} ${f(cy + Math.sin(a) * s * .72)})"/>`);
-  }
-  doc.add(`<circle cx="${cx}" cy="${cy}" r="${s * .58}" fill="${radial(doc, '#FCE3A0', '#D8A845', '#8E621C')}"/>`);
-  for (let i = 0; i < 20; i++) {
-    const a = i / 20 * Math.PI * 2;
-    doc.add(`<circle cx="${f(cx + Math.cos(a) * s * .45)}" cy="${f(cy + Math.sin(a) * s * .45)}" r="${f(s * .045)}" fill="#FFF8E6"/>`);
-  }
-  doc.add(`<circle cx="${cx}" cy="${cy}" r="${s * .26}" fill="${radial(doc, '#7FD3B8', '#1E8C6E', '#0B4A3A')}"/>`);
-}
-function kadhai(doc, cx, cy, s) {
-  for (let i = 0; i < 4; i++) {
-    const x = cx - s * .45 + i * s * .3;
-    doc.add(`<path d="M${f(x)} ${f(cy - s * .4)} q${-s * .12} ${-s * .2} 0 ${-s * .4} t0 ${-s * .4}" stroke="#fff" stroke-width="8" fill="none" opacity=".18" stroke-linecap="round"/>`);
-  }
-  shadow(doc, cx, cy + s * .62, s * 1.1, s * .16, .4);
-  doc.add(`<circle cx="${cx - s * 1.08}" cy="${cy - s * .02}" r="${s * .14}" fill="none" stroke="#2B2522" stroke-width="${s * .06}"/>`);
-  doc.add(`<circle cx="${cx + s * 1.08}" cy="${cy - s * .02}" r="${s * .14}" fill="none" stroke="#2B2522" stroke-width="${s * .06}"/>`);
-  doc.add(`<path d="M${cx - s} ${cy} Q${cx - s * .9} ${cy + s * .62} ${cx} ${cy + s * .62} Q${cx + s * .9} ${cy + s * .62} ${cx + s} ${cy}Z" fill="${linear(doc, '#3E3632', '#151110')}"/>`);
-  doc.add(`<ellipse cx="${cx}" cy="${cy}" rx="${s}" ry="${s * .3}" fill="#221C19"/>`);
-  doc.add(`<ellipse cx="${cx}" cy="${cy + s * .03}" rx="${s * .9}" ry="${s * .25}" fill="${radial(doc, '#FFE7A0', '#EDB443', '#B67718', '50%', '45%')}"/>`);
-  for (let i = 0; i < 46; i++) {
-    const a = doc.rand(0, Math.PI * 2), r = Math.sqrt(doc.r()) * .82;
-    doc.add(`<circle cx="${f(cx + Math.cos(a) * s * .9 * r)}" cy="${f(cy + s * .03 + Math.sin(a) * s * .25 * r)}" r="${f(doc.rand(3, 9))}" fill="none" stroke="#FFF3C8" stroke-width="1.6" opacity=".7"/>`);
-  }
-  doc.add(`<line x1="${cx + s * .1}" y1="${cy + s * .05}" x2="${cx + s * 1.2}" y2="${cy - s * .9}" stroke="#6E4A2A" stroke-width="${s * .05}" stroke-linecap="round"/>`);
-  doc.add(`<ellipse cx="${cx + s * .05}" cy="${cy + s * .06}" rx="${s * .2}" ry="${s * .06}" fill="#7C7470"/>`);
-}
-
-function scene(name, w, h, seed, fn) { const d = new Doc(w, h, seed); fn(d); return d.toString(); }
-const moments = {
-  'diwali': scene('diwali', 1200, 900, 11, d => {
-    background(d, '#3E0C14', '#E4C77E');
-    for (let i = 0; i < 40; i++) d.add(`<circle cx="${f(d.rand(0, 1200))}" cy="${f(d.rand(0, 500))}" r="${f(d.rand(1, 3))}" fill="#F7D98A" opacity="${f(d.rand(.3, .9))}"/>`);
-    const rg = [[1, '#C3261B'], [.78, '#F09A22'], [.56, '#F7F0DE'], [.34, '#1E8C6E'], [.15, '#F7C23C']];
-    rg.forEach(([k, c]) => d.add(`<ellipse cx="600" cy="720" rx="${460 * k}" ry="${150 * k}" fill="${c}" opacity=".9"/>`));
-    [[330, 640, 70], [600, 610, 90], [870, 640, 70], [180, 760, 55], [1020, 760, 55]].forEach(([x, y, s]) => diya(d, x, y, s));
-    petals(d, 30, [60, 780, 1140, 890]);
-  }),
-  'wedding': scene('wedding', 1200, 900, 12, d => {
-    background(d, '#6E1422', '#E4C77E');
-    toran(d, 1200, 18, 220);
-    kalash(d, 600, 600, 170);
-    marigold(d, 260, 770, 60); marigold(d, 940, 770, 60); marigold(d, 380, 820, 40); marigold(d, 820, 820, 40);
-    petals(d, 40, [40, 700, 1160, 890]);
-  }),
-  'rakhi': scene('rakhi', 1200, 900, 13, d => {
-    background(d, '#F3D9C9', '#B5532E');
-    rakhi(d, 600, 440, 190);
-    for (let i = 0; i < 70; i++) { const x = d.rand(40, 1160), y = d.rand(650, 870); d.add(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="5" ry="2.2" fill="#FFF8EA" transform="rotate(${f(d.rand(0, 180))} ${f(x)} ${f(y)})"/>`); }
-    petals(d, 26, [40, 620, 1160, 880]);
-    laddoo(d, 200, 760, 60, C.motichoor, { boondi: true });
-    laddoo(d, 1000, 760, 60, C.besan, { grain: true });
-  }),
-  'corporate': scene('corporate', 1200, 900, 14, d => {
-    background(d, '#1F3B36', '#E4C77E');
-    hamper(d, 430, 760, 300, { top: '#7A1F2B', left: '#5B1520', right: '#46101A' }, '#D9B25A');
-    hamper(d, 800, 790, 250, { top: '#E6C676', left: '#C9A24A', right: '#AD8634' }, '#7A1F2B');
-    hamper(d, 620, 470, 200, { top: '#F3E6CC', left: '#E1CDA6', right: '#CDB688' }, '#1F3B36');
-  }),
-};
-
-const hero = scene('hero', 1000, 1200, 21, d => {
-  background(d, '#F3E2C4', '#B5532E');
-  petals(d, 30, [40, 900, 960, 1180]);
-  plate(d, 500, 760, 420, 160);
-  const pl = PL(500, 760);
-  const r = 96;
-  [[-210, -80], [0, -120], [210, -80], [-110, 80], [110, 80]].map(([x, y]) => pl(x, y)).sort((a, b) => a[1] - b[1])
-    .forEach(p => laddoo(d, p[0], p[1] - r * .7, r, C.motichoor, { boondi: true, top: 'silver' }));
-  laddoo(d, 400, 590, r, C.motichoor, { boondi: true, top: 'pista' });
-  laddoo(d, 600, 590, r, C.motichoor, { boondi: true, top: 'silver' });
-  laddoo(d, 500, 460, r, C.motichoor, { boondi: true, top: 'pista' });
-  marigold(d, 130, 1010, 60); marigold(d, 870, 1040, 54);
-  diya(d, 850, 330, 70);
-});
-const story = scene('story', 1000, 1100, 22, d => {
-  background(d, '#8E3A1E', '#F3C98A');
-  kadhai(d, 500, 640, 360);
-  petals(d, 20, [40, 980, 960, 1080]);
-});
-const hamperBanner = scene('hamper', 1600, 900, 23, d => {
-  background(d, '#5B1520', '#E4C77E');
-  hamper(d, 1050, 720, 380, { top: '#E6C676', left: '#C9A24A', right: '#AD8634' }, '#7A1F2B');
-  hamper(d, 1380, 780, 240, { top: '#F3E6CC', left: '#E1CDA6', right: '#CDB688' }, '#5B1520');
-  marigold(d, 760, 820, 60); marigold(d, 1530, 860, 46);
-  petals(d, 30, [600, 800, 1580, 890]);
-});
 
 /* ---------- brand marks ---------- */
 const mark = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140">
@@ -493,52 +373,108 @@ const mark = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" widt
 const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 140" width="540" height="140">
 ${mark.replace(/<\/?svg[^>]*>/g, '')}
 <text x="134" y="78" font-family="'Cormorant Garamond', Georgia, serif" font-size="52" font-weight="600" fill="#5B1520" letter-spacing="1">Mithaiwala</text>
-<text x="136" y="108" font-family="Jost, 'Segoe UI', sans-serif" font-size="13" letter-spacing="5" fill="#9A7424">EST. 1987 · PURE GHEE SWEETS</text>
+<text x="136" y="108" font-family="Jost, 'Segoe UI', sans-serif" font-size="13" letter-spacing="5" fill="#9A7424">MADE IN NEW ZEALAND</text>
 </svg>`;
 const divider = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 24" width="240" height="24"><g fill="none" stroke="#C49A3C" stroke-width="1.4"><path d="M0 12h92M148 12h92"/><path d="M120 2c6 5 10 7 16 10-6 3-10 5-16 10-6-5-10-7-16-10 6-3 10-5 16-10z"/></g><g fill="#C49A3C"><circle cx="98" cy="12" r="2.4"/><circle cx="142" cy="12" r="2.4"/><circle cx="120" cy="12" r="2.6"/></g></svg>`;
 const jaali = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><g fill="none" stroke="#C49A3C" stroke-width="1"><path d="M32 6c6 10 16 16 26 26-10 10-20 16-26 26-6-10-16-16-26-26C16 22 26 16 32 6z"/><circle cx="32" cy="32" r="5"/><circle cx="0" cy="0" r="3"/><circle cx="64" cy="0" r="3"/><circle cx="0" cy="64" r="3"/><circle cx="64" cy="64" r="3"/></g></svg>`;
 
-/* ---------- catalogue ---------- */
+/* ---------- catalogue ----------
+ * Products and per-kg prices are taken from the shop's own price board
+ * (assets/images/shop/menus/price-board-sweets-namkeen.jpg).
+ * price = per kg. Weight options are 250 g / 500 g / 1 kg of that.
+ * prices: [[label, price]] sets fixed prices instead (packs, boxes).
+ * A real photo at assets/images/photos/<id>.jpg is used when present,
+ * otherwise the drawn illustration.
+ */
 const categories = [
-  { slug: 'classic-mithai', name: 'Classic Mithai', blurb: 'Laddoos, pedas & jalebi the way Dadi made them', art: 'motichoor', bg: '#F4E0C2' },
-  { slug: 'dry-fruit', name: 'Dry Fruit Sweets', blurb: 'Kaju, pista & badam — rich and royal', art: 'katli', bg: '#EFE6D2' },
-  { slug: 'bengali', name: 'Bengali & Milk Sweets', blurb: 'Soft chhena, syrup-soaked & festive', art: 'rasgulla', bg: '#E9E0CF' },
-  { slug: 'sugar-free', name: 'Sugar-Free', blurb: 'Sweetened with dates, figs & jaggery', art: 'dates', bg: '#E8E4CF' },
-  { slug: 'namkeen', name: 'Namkeen', blurb: 'Crunchy companions for chai time', art: 'bhujia', bg: '#F3E3C4' },
-  { slug: 'gift-hampers', name: 'Gift Hampers', blurb: 'Boxed for weddings, festivals & teams', art: 'hamper-maroon', bg: '#F2DCCF' },
+  { slug: 'ladoo', name: 'Ladoos', blurb: 'Motichoor, boondi, besan, panjiri & alsi', art: 'motichoor', bg: '#F4E0C2' },
+  { slug: 'barfi', name: 'Barfi & Kalakand', blurb: 'Milk cake, kalakand & classic barfis', art: 'kalakand', bg: '#EEE6D3' },
+  { slug: 'bengali', name: 'Syrup & Bengali Sweets', blurb: 'Gulab jamun, rasgulla, cham-cham & jalebi', art: 'rasgulla', bg: '#E9E0CF' },
+  { slug: 'dry-fruit', name: 'Kaju & Dry Fruit', blurb: 'Kaju barfi, rolls, badam & anjeer', art: 'katli', bg: '#EFE6D2' },
+  { slug: 'peda-halwa', name: 'Peda, Halwa & More', blurb: 'Pedas, halwas, patisa, petha & gujia', art: 'peda', bg: '#F2E2CA' },
+  { slug: 'namkeen', name: 'Namkeen', blurb: 'Mathris, paras, masala nuts & NZ-made packs', art: 'bhujia', bg: '#F3E3C4' },
+  { slug: 'kulfi', name: 'Kulfi', blurb: 'Malai and kesar pista, made with NZ milk', art: 'kulfi-kesar', bg: '#F4E6C8' },
+  { slug: 'gift-boxes', name: 'Gift Boxes', blurb: 'Mithai boxes for gifting & bulk orders', art: 'hamper-maroon', bg: '#F2DCCF' },
 ];
 
-const P = (id, name, cat, price, art, bg, short, extra = {}) => ({ id, name, cat, price, art, bg, short, ...extra });
+const P = (id, name, cat, price, art, short, extra = {}) => ({ id, name, cat, price, art, bg: (categories.find(c => c.slug === cat) || {}).bg, short, ...extra });
 const products = [
-  P('motichoor-laddoo', 'Motichoor Laddoo', 'classic-mithai', 480, 'motichoor', '#F4E0C2', 'Tiny gram-flour pearls fried in desi ghee, bound in saffron syrup.', { badge: 'Bestseller', rating: 4.9, reviews: 312, featured: true }),
-  P('besan-laddoo', 'Besan Laddoo', 'classic-mithai', 440, 'besan', '#F1E4CC', 'Slow-roasted gram flour, ghee and cardamom — nutty, melt-in-mouth.', { rating: 4.8, reviews: 204, featured: true }),
-  P('mathura-peda', 'Mathura Peda', 'classic-mithai', 460, 'peda', '#F2E2CA', 'Caramelised khoya pressed by hand, finished with a saffron dot.', { rating: 4.7, reviews: 146 }),
-  P('kesari-jalebi', 'Kesari Jalebi', 'classic-mithai', 320, 'jalebi', '#F6E4C6', 'Crisp spirals soaked in saffron syrup. Best enjoyed warm.', { badge: 'Weekends', rating: 4.8, reviews: 98 }),
-  P('mysore-pak', 'Ghee Mysore Pak', 'classic-mithai', 520, 'mysore', '#F3E1C0', 'Porous, golden and generous with ghee — a southern classic.', { rating: 4.6, reviews: 77, featured: true }),
-  P('soan-papdi', 'Pista Soan Papdi', 'classic-mithai', 290, 'soan', '#F2E6CF', 'Flaky, airy layers pulled by hand and dusted with pistachio.', { rating: 4.5, reviews: 63 }),
-  P('kaju-katli', 'Kesar Kaju Katli', 'dry-fruit', 850, 'katli', '#EFE6D2', 'Cashew fudge kissed with saffron and finished in silver vark.', { badge: 'Bestseller', rating: 4.9, reviews: 421, featured: true }),
-  P('pista-barfi', 'Pista Barfi', 'dry-fruit', 920, 'pista', '#E9E7D2', 'Iranian pistachios ground with khoya — rich, green, glorious.', { rating: 4.8, reviews: 132, featured: true }),
-  P('kalakand', 'Kalakand', 'bengali', 540, 'kalakand', '#EEE6D3', 'Grainy, moist milk cake set overnight, topped with pistachio.', { rating: 4.7, reviews: 118, featured: true }),
-  P('rasgulla', 'Spongy Rasgulla (12 pc)', 'bengali', 380, 'rasgulla', '#E9E0CF', 'Cloud-soft chhena balls in light sugar syrup.', { rating: 4.6, reviews: 190, weights: false }),
-  P('gulab-jamun', 'Gulab Jamun (12 pc)', 'bengali', 360, 'jamun', '#F1DFC9', 'Khoya dumplings fried low and slow, soaked in rose-cardamom syrup.', { badge: 'Hot pick', rating: 4.8, reviews: 256, weights: false, featured: true }),
-  P('anjeer-barfi', 'Sugar-Free Anjeer Barfi', 'sugar-free', 980, 'anjeer', '#E8E4CF', 'Figs, dates and nuts — no added sugar, all indulgence.', { rating: 4.7, reviews: 84 }),
-  P('dates-laddoo', 'Dates & Nut Laddoo', 'sugar-free', 760, 'dates', '#ECE3CF', 'Medjool dates rolled with almonds, cashews and toasted sesame.', { badge: 'No sugar', rating: 4.6, reviews: 71 }),
-  P('bikaneri-bhujia', 'Bikaneri Bhujia', 'namkeen', 220, 'bhujia', '#F3E3C4', 'Thin moth-bean sev, peppery and impossibly crunchy.', { rating: 4.7, reviews: 143 }),
-  P('masala-kaju', 'Masala Kaju', 'namkeen', 640, 'kaju', '#F2E1C8', 'Whole cashews roasted with chaat masala and black pepper.', { rating: 4.8, reviews: 95 }),
-  P('royal-diwali-hamper', 'Royal Diwali Hamper', 'gift-hampers', 2499, 'hamper-maroon', '#F2DCCF', 'Kaju katli, motichoor, pista barfi, masala kaju & a brass diya.', { badge: 'Festive', rating: 4.9, reviews: 58, weights: false, featured: true, sizes: [['Classic', 1], ['Grand', 1.6]] }),
-  P('shagun-wedding-box', 'Shagun Wedding Box', 'gift-hampers', 1850, 'hamper-gold', '#F1E2C8', 'Gilded box of six signature sweets — made for baraat & bidaai.', { rating: 4.8, reviews: 41, weights: false, sizes: [['9 pc', 1], ['16 pc', 1.7]] }),
-  P('rakhi-treat-box', 'Rakhi Treat Box', 'gift-hampers', 1299, 'hamper-pink', '#F3DAD3', 'Handmade rakhi, roli-chawal and an assortment of mithai.', { rating: 4.7, reviews: 36, weights: false }),
+  // Ladoos
+  P('motichoor-laddoo', 'Motichoor Ladoo', 'ladoo', 26, 'motichoor', 'Tiny boondi pearls fried in ghee and bound into soft, melt-in-the-mouth ladoos.', { featured: true }),
+  P('boondi-laddoo', 'Boondi Ladoo', 'ladoo', 26, 'motichoor', 'Larger boondi pearls soaked in syrup and rolled by hand.'),
+  P('besan-laddoo', 'Besan Ladoo', 'ladoo', 35, 'besan', 'Gram flour roasted in ghee with cardamom: nutty, rich and crumbly.'),
+  P('panjiri-laddoo', 'Panjiri Ladoo', 'ladoo', 35, 'dates', 'Wholewheat flour roasted in ghee with nuts, a Punjabi winter favourite.'),
+  P('panjiri-laddoo-dry-fruit', 'Panjiri Ladoo with Dry Fruit & Khoya', 'ladoo', 40, 'dates', 'Our panjiri ladoo made richer with dry fruit and khoya.'),
+  P('alsi-laddoo', 'Alsi Ladoo', 'ladoo', 35, 'dates', 'Flaxseed (alsi) ladoo with ghee and nuts.'),
+  // Barfi & kalakand
+  P('milk-cake', 'Milk Cake', 'barfi', 40, 'kalakand', 'Milk cooked down slowly and set into grainy slabs with a caramelised centre.'),
+  P('white-kalakand', 'White Kalakand', 'barfi', 40, 'kalakand', 'Soft, moist kalakand made from reduced NZ milk.'),
+  P('kesar-kalakand', 'Kesar Kalakand', 'barfi', 40, 'kalakand', 'Kalakand flavoured with saffron.'),
+  P('anjeer-kalakand', 'Anjeer Kalakand', 'barfi', 40, 'anjeer', 'Kalakand with figs (anjeer) folded through.'),
+  P('bikaneri-barfi', 'Bikaneri Barfi', 'barfi', 40, 'pista', 'Milk barfi in the style of Bikaner, Rajasthan.'),
+  P('gajrela-barfi', 'Gajrela Barfi', 'barfi', 40, 'mysore', 'Carrot halwa (gajrela) set into barfi.'),
+  P('coconut-barfi', 'Coconut Barfi', 'barfi', 40, 'soan', 'Coconut and milk barfi, soft and fragrant.'),
+  P('besan-barfi', 'Besan Barfi', 'barfi', 35, 'mysore', 'Gram flour roasted in ghee and set into barfi.'),
+  // Syrup & Bengali sweets
+  P('gulab-jamun', 'Gulab Jamun in Syrup', 'bengali', 30, 'jamun', 'Soft khoya dumplings soaked in syrup.', { featured: true }),
+  P('gulab-jamun-dry', 'Gulab Jamun (Dry)', 'bengali', 35, 'jamun', 'Gulab jamun drained of syrup, easy to pack and share.'),
+  P('rasgulla', 'Rasgulla in Syrup', 'bengali', 30, 'rasgulla', 'Spongy chhena balls in light syrup.', { featured: true }),
+  P('rasgulla-dry', 'Rasgulla (Dry)', 'bengali', 35, 'rasgulla', 'Rasgulla drained of syrup.'),
+  P('cham-cham', 'Cham-Cham', 'bengali', 32, 'rasgulla', 'Oval chhena sweets, soft and lightly sweet.'),
+  P('cham-cham-khoya', 'Cham-Cham with Khoya', 'bengali', 40, 'rasgulla', 'Cham-cham finished with khoya.'),
+  P('jalebi', 'Jalebi', 'bengali', 25, 'jalebi', 'Crisp spirals soaked in syrup.', { featured: true }),
+  P('balusahi', 'Balusahi', 'bengali', 45, 'peda', 'Flaky, glazed balusahi.'),
+  // Kaju & dry fruit
+  P('kaju-barfi', 'Kaju Barfi', 'dry-fruit', 45, 'katli', 'Smooth cashew barfi (kaju katli), cut into diamonds.', { featured: true }),
+  P('kaju-kesar-barfi', 'Kaju Kesar Barfi', 'dry-fruit', 50, 'katli', 'Cashew barfi flavoured with saffron.'),
+  P('kaju-roll', 'Kaju Roll', 'dry-fruit', 50, 'katli', 'Rolled cashew sweet.'),
+  P('watermelon-kaju', 'Watermelon Kaju', 'dry-fruit', 50, 'katli', 'Cashew sweet shaped and coloured like little watermelon slices.', { featured: true }),
+  P('badam-roll', 'Badam Roll', 'dry-fruit', 50, 'katli', 'Rolled almond sweet.'),
+  P('badam-barfi', 'Badam Barfi', 'dry-fruit', 50, 'katli', 'Almond barfi.'),
+  P('anjeer-barfi', 'Anjeer Barfi', 'dry-fruit', 50, 'anjeer', 'Rich fig barfi.'),
+  // Peda, halwa & more
+  P('white-peda', 'White Peda', 'peda-halwa', 40, 'peda', 'Classic milk peda, soft and lightly sweet.'),
+  P('kesar-peda', 'Kesar Peda', 'peda-halwa', 40, 'peda', 'Milk peda flavoured with saffron.'),
+  P('sohan-halwa', 'Sohan Halwa', 'peda-halwa', 35, 'mysore', 'Dense, chewy sohan halwa with nuts.'),
+  P('karachi-halwa', 'Karachi Halwa', 'peda-halwa', 35, 'kalakand', 'Glossy, chewy Karachi halwa with nuts.'),
+  P('patisa', 'Patisa', 'peda-halwa', 35, 'soan', 'Flaky, layered patisa that melts on the tongue.'),
+  P('petha', 'Petha', 'peda-halwa', 30, 'kalakand', 'Translucent ash-gourd petha.', { featured: true }),
+  P('gujia', 'Gujia', 'peda-halwa', 45, 'peda', 'Crisp pastry filled with sweet khoya and nuts.'),
+  // Namkeen
+  P('nz-namkeen-pack', 'NZ-Made Namkeen Pack', 'namkeen', 9.99, 'bhujia', 'Our New Zealand-made namkeen, packed fresh. $9.99 a pack or 3 for $19.99. Add your favourite varieties in the order note.', { featured: true, badge: '3 for $19.99', prices: [['1 pack', 9.99], ['3 packs', 19.99]] }),
+  P('masala-para', 'Masala Para', 'namkeen', 25, 'bhujia', 'Crisp, spiced flour paras.'),
+  P('gud-para', 'Gud Para', 'namkeen', 25, 'bhujia', 'Crisp paras coated in jaggery (gud).'),
+  P('shakar-para', 'Shakar Para', 'namkeen', 25, 'bhujia', 'Crisp, sugar-coated paras.'),
+  P('methi-mathri', 'Methi Mathri', 'namkeen', 25, 'bhujia', 'Flaky mathri with fenugreek (methi).'),
+  P('palak-mathri', 'Palak Mathri', 'namkeen', 25, 'bhujia', 'Flaky mathri made with spinach (palak).'),
+  P('gol-mathri', 'Gol Mathri', 'namkeen', 25, 'bhujia', 'Classic round mathri.'),
+  P('tikoni-mathri', 'Tikoni Mathri', 'namkeen', 25, 'bhujia', 'Triangle (tikoni) mathri.'),
+  P('karela-mathri', 'Karela Mathri', 'namkeen', 25, 'bhujia', 'Mathri twisted into karela shapes.'),
+  P('mini-samosa', 'Mini Samosa', 'namkeen', 20, 'bhujia', 'Bite-size crisp samosas for snacking.'),
+  P('mini-kachori', 'Mini Kachori', 'namkeen', 20, 'bhujia', 'Bite-size crisp kachoris.'),
+  P('bhakar-badi', 'Bhakar Badi', 'namkeen', 20, 'bhujia', 'Spiced, rolled bhakarwadi.'),
+  P('masala-peas', 'Masala Green Peas', 'namkeen', 20, 'kaju', 'Crunchy roasted green peas with spices.'),
+  P('peanuts-salted', 'Salted Peanuts', 'namkeen', 20, 'kaju', 'Roasted, salted peanuts.'),
+  P('masala-peanuts', 'Masala Peanuts', 'namkeen', 20, 'kaju', 'Spice-coated, crunchy peanuts.'),
+  P('almonds-masala', 'Masala Almonds', 'namkeen', 35, 'kaju', 'Roasted almonds tossed in masala.'),
+  P('cashews-salted', 'Salted Cashews', 'namkeen', 35, 'kaju', 'Roasted, salted whole cashews.'),
+  P('cashews-masala', 'Masala Cashews', 'namkeen', 35, 'kaju', 'Whole cashews roasted with masala.', { featured: true }),
+  // Kulfi (menu price $4 each)
+  P('malai-kulfi', 'Malai Kulfi', 'kulfi', 4, 'kulfi-malai', 'Creamy, classic kulfi made with NZ milk.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
+  P('kesar-pista-kulfi', 'Kesar Pista Kulfi', 'kulfi', 4, 'kulfi-kesar', 'Saffron kulfi with pistachio, made with NZ milk.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
+  // Gift boxes
+  P('mithai-gift-box', 'Mithai Gift Box', 'gift-boxes', 30, 'hamper-maroon', 'Assorted sweets packed in a Mithaiwala gift box. Tell us your favourites in the order note.', { featured: true, prices: [['Medium', 30], ['Large', 50]] }),
 ];
-const WEIGHTS = [['250 g', .55], ['500 g', 1], ['1 kg', 1.9]];
+const WEIGHTS = [['250 g', .25], ['500 g', .5], ['1 kg', 1]];
+const BASE = 'Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.';
 const DESC = {
-  'classic-mithai': 'Made every morning in small batches in our Chandni Chowk-style kitchen. We use A2 cow ghee, unbleached sugar and no preservatives — so we pack to order and ship the same day.',
-  'dry-fruit': 'Our dry-fruit sweets are ground on stone and cooked over a low flame until they leave the kadhai clean. Nuts are sourced whole and roasted in-house.',
-  'bengali': 'Chhena is split fresh every dawn from full-cream milk. Packed in sealed tins with syrup so they reach you as soft as they left us.',
-  'sugar-free': 'Naturally sweetened with dates, figs and a touch of jaggery. No refined sugar, no artificial sweeteners — suitable for mindful indulgence.',
-  'namkeen': 'Fried in cold-pressed groundnut oil and seasoned with spices we grind ourselves. Sealed in nitrogen-flushed pouches for lasting crunch.',
-  'gift-hampers': 'Hand-assembled in reusable keepsake boxes. Add a personal note at checkout — we write it by hand.',
+  'namkeen': 'Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.',
+  'kulfi': 'Made with NZ milk and kept frozen. 100% vegetarian.',
+  'gift-boxes': BASE + ' For bulk or corporate gifting, contact us for a quote.',
 };
-const SHELF = { 'classic-mithai': '7 days', 'dry-fruit': '15 days', 'bengali': '4 days, refrigerated', 'sugar-free': '20 days', 'namkeen': '45 days', 'gift-hampers': 'See individual items' };
+// Shelf life is a guide only. Confirm with the kitchen before launch.
+const SHELF = { 'ladoo': '7 days', 'barfi': '5 days, refrigerated', 'bengali': '4 days, refrigerated', 'dry-fruit': '15 days', 'peda-halwa': '7 days', 'namkeen': '30 days', 'kulfi': 'Keep frozen', 'gift-boxes': 'See individual sweets' };
+const money = n => Math.round(n * 100) / 100;
 
 /* ---------- write files ---------- */
 const write = (rel, s) => { fs.writeFileSync(path.join(ROOT, rel), s); console.log('  ✓', rel); };
@@ -548,10 +484,6 @@ write('assets/images/logo-mark.svg', mark);
 write('assets/images/favicon.svg', mark);
 write('assets/images/divider.svg', divider);
 write('assets/images/pattern-jaali.svg', jaali);
-write('assets/images/banners/hero-laddoo.svg', hero);
-write('assets/images/banners/story-kadhai.svg', story);
-write('assets/images/banners/hamper-banner.svg', hamperBanner);
-Object.entries(moments).forEach(([k, s]) => write(`assets/images/moments/${k}.svg`, s));
 categories.forEach((c, i) => write(`assets/images/categories/${c.slug}.svg`, productScene(c.art, c.bg, 100 + i)));
 products.forEach((p, i) => write(`assets/images/products/${p.id}.svg`, productScene(p.art, p.bg, 200 + i)));
 
@@ -560,11 +492,10 @@ const shopData = {
   categories: categories.map(({ slug, name, blurb }) => ({ slug, name, blurb, image: photo('cat-' + slug, `assets/images/categories/${slug}.svg`), illustration: `assets/images/categories/${slug}.svg` })),
   products: products.map(p => ({
     id: p.id, name: p.name, category: p.cat, price: p.price, image: photo(p.id, `assets/images/products/${p.id}.svg`), illustration: `assets/images/products/${p.id}.svg`,
-    short: p.short, description: DESC[p.cat], shelfLife: SHELF[p.cat],
-    badge: p.badge || null, rating: p.rating, reviews: p.reviews, featured: !!p.featured,
-    options: p.sizes ? { label: 'Size', values: p.sizes.map(([l, m]) => ({ label: l, price: Math.round(p.price * m / 10) * 10 })) }
-      : p.weights === false ? null
-        : { label: 'Weight', values: WEIGHTS.map(([l, m]) => ({ label: l, price: Math.round(p.price * m / 10) * 10 })) },
+    short: p.short, description: DESC[p.cat] || BASE, shelfLife: SHELF[p.cat],
+    badge: p.badge || null, featured: !!p.featured, perKg: p.prices ? null : p.price,
+    options: p.prices ? { label: p.cat === 'gift-boxes' ? 'Size' : 'Pack', values: p.prices.map(([l, v]) => ({ label: l, price: v })) }
+      : { label: 'Weight', values: WEIGHTS.map(([l, m]) => ({ label: l, price: money(p.price * m) })) },
   })),
 };
 write('assets/js/products.js', `/* Auto-generated by tools/generate-assets.js — edit the product list there and re-run. */\nwindow.MW_DATA = ${JSON.stringify(shopData, null, 2)};\n`);
