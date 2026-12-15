@@ -904,9 +904,9 @@ li.product:hover .quick-view, .quick-view:focus-visible { opacity: 1; transform:
 }
 
 /* 19. Shop gallery (full photos, no cropping) + lightbox ------------------- */
-.shop-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; grid-auto-flow: dense; }
-.shop-gallery__item { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--sand); box-shadow: 0 16px 34px -22px rgba(91,21,32,.5); }
-.shop-gallery__item--tall { grid-row: span 3; aspect-ratio: auto; }
+.shop-gallery { display: grid; gap: 16px; }
+.shop-gallery__row { display: flex; gap: 16px; }
+.shop-gallery__item { position: relative; display: block; flex: var(--a) 1 0; min-width: 0; aspect-ratio: var(--a); border-radius: var(--radius); overflow: hidden; background: var(--sand); box-shadow: 0 16px 34px -22px rgba(91,21,32,.5); }
 .shop-gallery__item img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .shop-gallery__item:hover img { transform: scale(1.04); }
 .shop-gallery__item span { position: absolute; left: 10px; bottom: 10px; padding: 5px 12px; border-radius: 99px; background: rgba(255,249,238,.94); color: var(--maroon); font: 500 11px/1.4 var(--f-body); letter-spacing: .14em; text-transform: uppercase; }
@@ -920,5 +920,77 @@ li.product:hover .quick-view, .quick-view:focus-visible { opacity: 1; transform:
 .lightbox__close { top: 20px; right: 20px; }
 .lightbox__prev { left: 20px; top: 50%; translate: 0 -50%; }
 .lightbox__next { right: 20px; top: 50%; translate: 0 -50%; }
-@media (max-width: 920px) and (min-width: 601px) { .shop-gallery { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 600px) { .shop-gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; } .shop-gallery__item span { font-size: 9px; left: 6px; bottom: 6px; padding: 3px 8px; } .lightbox__prev, .lightbox__next { top: auto; bottom: 20px; translate: none; } }
+@media (max-width: 600px) { .shop-gallery { display: block; columns: 2; column-gap: 10px; } .shop-gallery__row { display: contents; } .shop-gallery__item { margin-bottom: 10px; break-inside: avoid; } .shop-gallery__item span { font-size: 9px; left: 6px; bottom: 6px; padding: 3px 8px; } .lightbox__prev, .lightbox__next { top: auto; bottom: 20px; translate: none; } }
+
+/* 18. Kitchen reels (Facebook) --------------------------------------------- */
+.section--dark { background: var(--maroon-deep); color: var(--cream); position: relative; overflow: hidden; }
+.section--dark::before { content: ""; position: absolute; inset: 0; background: url(../images/pattern-jaali.svg) repeat; background-size: 72px; opacity: .07; pointer-events: none; }
+.section--dark > * { position: relative; }
+.section--dark h2 { color: var(--cream); }
+.section--dark .section-head p, .section--dark .section-head--split p { color: rgba(251, 244, 230, .72); }
+.section--dark .eyebrow, .section--dark .link-arrow { color: var(--gold-light); }
+.reels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+.reel { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 120px 120px var(--radius) var(--radius); overflow: hidden; isolation: isolate; color: var(--cream); box-shadow: 0 0 0 1px rgba(228, 199, 126, .35), 0 24px 40px -24px #000; transition-delay: var(--d, 0ms); }
+.reel:nth-child(even) { margin-top: 48px; }
+.reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s var(--ease); }
+.reel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(30, 6, 10, .92), rgba(30, 6, 10, 0) 55%); }
+.reel:hover img { transform: scale(1.07); }
+.reel__play { position: absolute; left: 50%; top: 42%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 251, 243, .9); animation: reelPulse 2.6s var(--ease) infinite; }
+.reel__play svg { width: 22px; height: 22px; fill: var(--maroon); margin-left: 3px; }
+.reel:hover .reel__play { background: var(--gold-light); }
+@keyframes reelPulse { 0% { box-shadow: 0 0 0 0 rgba(228, 199, 126, .55); } 70%, 100% { box-shadow: 0 0 0 18px rgba(228, 199, 126, 0); } }
+.reel__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px; }
+.reel__cap small { display: block; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-light); }
+.reel__cap h3 { color: var(--cream); font-size: 1.05rem; margin: 4px 0 6px; }
+.reel__cap span { font-size: 12px; opacity: .75; }
+@media (max-width: 1100px) { .reels { grid-template-columns: repeat(3, 1fr); } .reel:nth-child(even) { margin-top: 0; } }
+@media (max-width: 640px) { .reels { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; } .reel { scroll-snap-align: start; } }
+
+/* 19. Taste of Rajasthan, key points, Warli band, Gujarati pattern ------- */
+.royal { position: relative; min-height: clamp(520px, 46vw, 660px); display: flex; align-items: center; overflow: hidden; isolation: isolate; background: #F3D9A4; }
+.royal__art { position: absolute; inset: -8% 0 -8% 30%; z-index: -2; will-change: transform; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%); mask-image: linear-gradient(90deg, transparent 0, #000 18%); }
+.royal__art img { width: 100%; height: 100%; object-fit: cover; object-position: 88% 40%; }
+.royal { background: linear-gradient(90deg, #FBEFD3, #F6E2B8); }
+.royal__inner { align-self: center; }
+.royal__copy { max-width: 470px; padding: 40px 0; }
+.royal__copy h2 { font-size: clamp(2.1rem, 4vw, 3.3rem); }
+.royal__copy h2 em { color: var(--terracotta); }
+.royal__copy p { color: var(--ink); }
+.royal__points { list-style: none; padding: 0; margin: 28px 0 0; display: flex; gap: 26px; flex-wrap: wrap; }
+.royal__points li { border-left: 2px solid var(--gold); padding-left: 12px; }
+.royal__points b { display: block; font: 500 1.7rem/1 var(--f-display); color: var(--maroon); }
+.royal__points span { font-size: 13px; color: var(--muted); }
+@media (max-width: 760px) {
+  .royal { flex-direction: column; align-items: stretch; min-height: 0; }
+  .royal__art { position: relative; inset: auto; aspect-ratio: 3 / 2; -webkit-mask-image: none; mask-image: none; }
+  .royal::before { display: none; }
+  .royal__copy { max-width: none; padding: 32px 0 48px; }
+}
+
+.why { background: var(--ivory); }
+.counters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 56px; border-block: 1px solid var(--line); }
+.counter { padding: 30px 18px; text-align: center; }
+.counter + .counter { border-left: 1px solid var(--line); }
+.counter b { display: block; font: 500 clamp(2.6rem, 5vw, 3.8rem)/1 var(--f-display); color: var(--maroon); font-variant-numeric: tabular-nums; }
+.counter span { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
+.why__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.why__grid li { position: relative; padding: 30px 24px 26px; background: var(--cream); border: 1px solid var(--line); border-radius: 90px 90px var(--radius) var(--radius); text-align: center; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.why__grid li::before { content: ""; display: block; width: 46px; height: 46px; margin: 0 auto 14px; background: var(--gold); -webkit-mask: url(../images/divider.svg) center / 220px no-repeat; mask: url(../images/divider.svg) center / 220px no-repeat; }
+.why__grid li:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.why__grid h3 { font-size: 1.3rem; margin: 0 0 8px; }
+.why__grid p { margin: 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 960px) { .counters, .why__grid { grid-template-columns: 1fr 1fr; } .counter:nth-child(3) { border-left: 0; } }
+@media (max-width: 520px) { .why__grid { grid-template-columns: 1fr; } }
+
+/* Warli band: white-on-transparent art used as a mask, so its colour comes from CSS. Scrolls slowly. */
+.warli-band { background: var(--terracotta); padding: 18px 0; overflow: hidden; }
+.warli-band__track { height: clamp(110px, 14vw, 170px); background: var(--cream); -webkit-mask: url(../images/art/warli-diwali-band.png) 0 50% / auto 100% repeat-x; mask: url(../images/art/warli-diwali-band.png) 0 50% / auto 100% repeat-x; animation: warli 60s linear infinite; width: 200%; }
+@keyframes warli { to { transform: translateX(-50%); } }
+
+/* Gujarati bandhani / Kutch mirror-work pattern on the dark kitchen section */
+.section--dark { background: var(--maroon-deep) url(../images/art/gujarati-bandhani-tile.jpg) repeat; background-size: 320px; }
+.section--dark::before { background: linear-gradient(180deg, rgba(62, 12, 20, .9), rgba(62, 12, 20, .82)); opacity: 1; }
+
+/* Slowly turning gold rangoli behind the hero arch */
+.hero__visual::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 46%; width: 132%; aspect-ratio: 1; translate: -50% -50%; background: url(../images/rangoli.svg) center / contain no-repeat; opacity: .55; animation: spin 140s linear infinite; }
+.hero__visual { isolation: isolate; }

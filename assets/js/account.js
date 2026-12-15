@@ -139,7 +139,7 @@ document.addEventListener('mw:ready', () => {
           <div class="form-row">${f('phone', 'Phone number', 'required pattern="(\\+64|0)[0-9 ]{7,12}" type="tel"')}${f('email', 'Email', 'type="email" required')}</div>
           ${f('address', 'House / flat, street', 'required')}${f('landmark', 'Suburb')}
           <div class="form-row">${f('city', 'Town / city', 'required')}${f('postcode', 'Postcode', 'required pattern="[0-9]{4}" inputmode="numeric" maxlength="4"')}</div>
-          ${f('state', 'Region', 'required')}
+          <div class="form-row"><div class="field"><label for="ad_state">Region</label><select id="ad_state" name="state" required class="select"><option value="">Select a region…</option>${['Auckland','Bay of Plenty','Canterbury','Gisborne','Hawke’s Bay','Manawatū-Whanganui','Marlborough','Nelson','Northland','Otago','Southland','Taranaki','Tasman','Waikato','Wellington','West Coast'].map(r => `<option${a.state === r ? ' selected' : ''}>${r}</option>`).join('')}</select></div><div class="field"><label for="ad_country">Country</label><input id="ad_country" value="New Zealand" readonly></div></div>
           <button class="btn" type="submit">Save address</button>
         </form>`;
     }

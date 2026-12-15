@@ -13,8 +13,12 @@
     phone: '+64 9 000 0000',
     whatsapp: '6490000000',
     email: 'orders@mithaiwala.co.nz',
-    facebook: '#',
-    address: '10 restaurants · Auckland, Hamilton & Tauranga',
+    facebook: 'https://www.facebook.com/mithainewzealand',
+    facebookHamilton: 'https://www.facebook.com/Mithaiwalanz',
+    instagram: 'https://www.instagram.com/mithaiwalanz/',
+    priceRange: '$$',
+    address: '10 restaurants · Auckland, Hamilton & Tauranga, New Zealand',
+    country: 'New Zealand',
     hours: 'Open daily · 9:00 AM – 9:00 PM',
     restaurants: [{ city: 'Auckland', count: 7 }, { city: 'Hamilton', count: 2 }, { city: 'Tauranga', count: 1 }],
     freeShipAt: 80,
@@ -245,7 +249,7 @@
           <a href="index.html" class="brand"><img class="brand__logo" src="assets/images/brand/mithaiwala-logo.svg" alt="${SHOP.name}, fine art confectionery" width="186" height="80"></a>
           <p>Three generations of halwais and the flavours of royal Rajasthan, made fresh in New Zealand with NZ milk and NZ ghee for 25 years.</p>
           <div class="socials">
-            <a href="#" aria-label="Instagram">${icon('instagram')}</a><a href="${SHOP.facebook}" aria-label="Facebook">${icon('facebook')}</a>
+            <a href="${SHOP.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icon('instagram')}</a><a href="${SHOP.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icon('facebook')}</a>
             <a href="https://wa.me/${SHOP.whatsapp}" aria-label="WhatsApp">${icon('whatsapp')}</a><a href="#" aria-label="YouTube">${icon('youtube')}</a>
           </div>
         </div>
@@ -255,7 +259,8 @@
           <li><a href="about.html#contact">Contact us</a></li><li><a href="catering.html">Catering &amp; private parties</a></li><li><a href="catering.html#enquire">Bulk &amp; gift orders</a></li>
           <li><a href="policies.html#shipping">Shipping &amp; delivery</a></li><li><a href="policies.html#refunds">Refunds &amp; returns</a></li><li><a href="policies.html#privacy">Privacy policy</a></li><li><a href="policies.html#terms">Terms of service</a></li></ul></div>
         <div><h4>Our restaurants</h4><ul>
-          <li style="display:flex;gap:10px">${icon('pin')}<span>${SHOP.restaurants.map(r => `${r.city} (${r.count})`).join(' · ')}</span></li>
+          <li style="display:flex;gap:10px">${icon('pin')}<span>${SHOP.restaurants.map(r => `${r.city} (${r.count})`).join(' · ')}, New Zealand</span></li>
+          <li style="display:flex;gap:10px">${icon('star')}<span>Price range <b>${SHOP.priceRange}</b></span></li>
           <li style="display:flex;gap:10px">${icon('clock')}<span>${SHOP.hours}</span></li>
           <li style="display:flex;gap:10px">${icon('phone')}<a href="tel:${SHOP.phone.replace(/\s/g, '')}">${SHOP.phone}</a></li>
           <li style="display:flex;gap:10px">${icon('mail')}<a href="mailto:${SHOP.email}">${SHOP.email}</a></li></ul></div>
@@ -571,6 +576,29 @@
     if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('is-in')); return; }
     const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
     els.forEach(el => io.observe(el));
+    motion();
+  }
+
+  /* Count-up numbers and a gentle parallax on the Rajasthan illustration */
+  function motion() {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nums = document.querySelectorAll('[data-countup]');
+    if (nums.length && !still && 'IntersectionObserver' in window) {
+      const run = el => {
+        const end = +el.dataset.countup, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1600;
+        const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e) + suf; if (k < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      };
+      const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } }), { threshold: .6 });
+      nums.forEach(el => { el.textContent = '0' + (el.dataset.suffix || ''); io.observe(el); });
+    }
+    const par = document.querySelector('[data-parallax]');
+    if (par && !still) {
+      let ticking = false;
+      const update = () => { const r = par.parentElement.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; par.style.transform = `translate3d(0, ${(p * -40).toFixed(1)}px, 0)`; ticking = false; };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+    }
   }
 
   /* ---------- Home page widgets ---------- */

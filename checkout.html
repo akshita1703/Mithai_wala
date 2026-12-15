@@ -49,11 +49,14 @@
                 <div class="field"><label for="billing_city">Town / city <abbr title="required">*</abbr></label><input id="billing_city" name="city" required autocomplete="address-level2"></div>
                 <div class="field"><label for="billing_postcode">Postcode <abbr title="required">*</abbr></label><input id="billing_postcode" name="postcode" required pattern="[0-9]{4}" inputmode="numeric" maxlength="4" autocomplete="postal-code"></div>
               </div>
+              <div class="form-row">
               <div class="field"><label for="billing_state">Region <abbr title="required">*</abbr></label>
                 <select id="billing_state" name="state" required class="select">
                   <option value="">Select a region…</option>
                   <option>Auckland</option><option>Bay of Plenty</option><option>Canterbury</option><option>Gisborne</option><option>Hawke’s Bay</option><option>Manawatū-Whanganui</option><option>Marlborough</option><option>Nelson</option><option>Northland</option><option>Otago</option><option>Southland</option><option>Taranaki</option><option>Tasman</option><option>Waikato</option><option>Wellington</option><option>West Coast</option>
                 </select>
+              </div>
+              <div class="field"><label for="billing_country">Country</label><input id="billing_country" name="country" value="New Zealand" readonly autocomplete="country-name"></div>
               </div>
             </div>
             <div class="woocommerce-additional-fields" style="margin-top:20px">

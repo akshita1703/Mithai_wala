@@ -232,9 +232,24 @@ ID,Type,SKU,Name,Parent,Published,Is featured?,Visibility in catalog,Short descr
 ,variable,MW-MALAI-KULFI,Malai Kulfi,,1,0,visible,"Creamy, classic kulfi made with NZ milk.",Made with NZ milk and kept frozen. 100% vegetarian.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/malai-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
 ,variation,MW-MALAI-KULFI-4PACK,Malai Kulfi - 4 pack,MW-MALAI-KULFI,1,0,visible,,,1,16,,,,Pack,4 pack,,0,
 ,variation,MW-MALAI-KULFI-8PACK,Malai Kulfi - 8 pack,MW-MALAI-KULFI,1,0,visible,,,1,32,,,,Pack,8 pack,,0,
+,variable,MW-BADAM-PISTA-KULFI,Badam Pista Kulfi,,1,0,visible,"Rich kulfi with almonds (badam) and pistachios, made with NZ milk.",Made with NZ milk and kept frozen. 100% vegetarian.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/badam-pista-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
+,variation,MW-BADAM-PISTA-KULFI-4PACK,Badam Pista Kulfi - 4 pack,MW-BADAM-PISTA-KULFI,1,0,visible,,,1,22,,,,Pack,4 pack,,0,
+,variation,MW-BADAM-PISTA-KULFI-8PACK,Badam Pista Kulfi - 8 pack,MW-BADAM-PISTA-KULFI,1,0,visible,,,1,44,,,,Pack,8 pack,,0,
 ,variable,MW-KESAR-PISTA-KULFI,Kesar Pista Kulfi,,1,0,visible,"Saffron kulfi with pistachio, made with NZ milk.",Made with NZ milk and kept frozen. 100% vegetarian.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/kesar-pista-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
 ,variation,MW-KESAR-PISTA-KULFI-4PACK,Kesar Pista Kulfi - 4 pack,MW-KESAR-PISTA-KULFI,1,0,visible,,,1,16,,,,Pack,4 pack,,0,
 ,variation,MW-KESAR-PISTA-KULFI-8PACK,Kesar Pista Kulfi - 8 pack,MW-KESAR-PISTA-KULFI,1,0,visible,,,1,32,,,,Pack,8 pack,,0,
-,variable,MW-MITHAI-GIFT-BOX,Mithai Gift Box,,1,1,visible,Assorted sweets packed in a Mithaiwala gift box. Tell us your favourites in the order note.,"Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian. For bulk or corporate gifting, contact us for a quote.",1,,Gift Boxes,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/mithai-gift-box.jpg,Size,"Medium, Large",1,0,Large
-,variation,MW-MITHAI-GIFT-BOX-MEDIUM,Mithai Gift Box - Medium,MW-MITHAI-GIFT-BOX,1,0,visible,,,1,30,,,,Size,Medium,,0,
-,variation,MW-MITHAI-GIFT-BOX-LARGE,Mithai Gift Box - Large,MW-MITHAI-GIFT-BOX,1,0,visible,,,1,50,,,,Size,Large,,0,
+,variable,MW-MITHAI-GIFT-BOX,Assorted Sweets Gift Box,,1,1,visible,A Mithaiwala gift box filled with an assortment of our sweets. Tell us your favourites in the order note.,"Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian. For bulk or corporate gifting, contact us for a quote.",1,,Gift Boxes,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/mithai-gift-box.jpg,Size,"Medium, Large",1,0,Large
+,variation,MW-MITHAI-GIFT-BOX-MEDIUM,Assorted Sweets Gift Box - Medium,MW-MITHAI-GIFT-BOX,1,0,visible,,,1,30,,,,Size,Medium,,0,
+,variation,MW-MITHAI-GIFT-BOX-LARGE,Assorted Sweets Gift Box - Large,MW-MITHAI-GIFT-BOX,1,0,visible,,,1,50,,,,Size,Large,,0,
+,variable,MW-KAJU-BARFI-GIFT-BOX,Kaju Barfi Gift Box,,1,0,visible,"Our kaju barfi, packed in a Mithaiwala gift box.","Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian. For bulk or corporate gifting, contact us for a quote.",1,,Gift Boxes,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/kaju-barfi-gift-box.jpg,Size,"Medium, Large",1,0,Large
+,variation,MW-KAJU-BARFI-GIFT-BOX-MEDIUM,Kaju Barfi Gift Box - Medium,MW-KAJU-BARFI-GIFT-BOX,1,0,visible,,,1,25,,,,Size,Medium,,0,
+,variation,MW-KAJU-BARFI-GIFT-BOX-LARGE,Kaju Barfi Gift Box - Large,MW-KAJU-BARFI-GIFT-BOX,1,0,visible,,,1,50,,,,Size,Large,,0,
+,variable,MW-DRY-FRUIT-JAR-BOX,Dry Fruit Jar Gift Box,,1,0,visible,"Dry fruits in glass jars, set in a gift box. Choose 2, 3, 4 or 6 jars.","Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian. For bulk or corporate gifting, contact us for a quote.",1,,Gift Boxes,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/dry-fruit-jar-box.jpg,Size,"2 jars, 3 jars, 4 jars, 6 jars",1,0,3 jars
+,variation,MW-DRY-FRUIT-JAR-BOX-2JARS,Dry Fruit Jar Gift Box - 2 jars,MW-DRY-FRUIT-JAR-BOX,1,0,visible,,,1,25,,,,Size,2 jars,,0,
+,variation,MW-DRY-FRUIT-JAR-BOX-3JARS,Dry Fruit Jar Gift Box - 3 jars,MW-DRY-FRUIT-JAR-BOX,1,0,visible,,,1,30,,,,Size,3 jars,,0,
+,variation,MW-DRY-FRUIT-JAR-BOX-4JARS,Dry Fruit Jar Gift Box - 4 jars,MW-DRY-FRUIT-JAR-BOX,1,0,visible,,,1,45,,,,Size,4 jars,,0,
+,variation,MW-DRY-FRUIT-JAR-BOX-6JARS,Dry Fruit Jar Gift Box - 6 jars,MW-DRY-FRUIT-JAR-BOX,1,0,visible,,,1,60,,,,Size,6 jars,,0,
+,variable,MW-DRY-FRUIT-BOX,Dry Fruit Gift Box,,1,0,visible,"A dry fruit gift box in three sizes: 4 square, 6 square or jumbo.","Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian. For bulk or corporate gifting, contact us for a quote.",1,,Gift Boxes,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/dry-fruit-box.jpg,Size,"4 square, 6 square, Jumbo",1,0,6 square
+,variation,MW-DRY-FRUIT-BOX-4SQUARE,Dry Fruit Gift Box - 4 square,MW-DRY-FRUIT-BOX,1,0,visible,,,1,35,,,,Size,4 square,,0,
+,variation,MW-DRY-FRUIT-BOX-6SQUARE,Dry Fruit Gift Box - 6 square,MW-DRY-FRUIT-BOX,1,0,visible,,,1,40,,,,Size,6 square,,0,
+,variation,MW-DRY-FRUIT-BOX-JUMBO,Dry Fruit Gift Box - Jumbo,MW-DRY-FRUIT-BOX,1,0,visible,,,1,50,,,,Size,Jumbo,,0,

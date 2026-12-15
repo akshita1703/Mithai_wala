@@ -454,9 +454,16 @@ const products = [
   P('cashews-masala', 'Masala Cashews', 'namkeen', 35, 'kaju', 'Whole cashews roasted with masala.', { featured: true }),
   // Kulfi (menu price $4 each)
   P('malai-kulfi', 'Malai Kulfi', 'kulfi', 4, 'kulfi-malai', 'Creamy, classic kulfi made with NZ milk.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
+  // Badam Pista Kulfi is on the Henderson ordering menu (appstation.co.nz/mithiawala-henderson): $5.80 there, which carries the app's 5% mark-up.
+  P('badam-pista-kulfi', 'Badam Pista Kulfi', 'kulfi', 5.5, 'kulfi-pista', 'Rich kulfi with almonds (badam) and pistachios, made with NZ milk.', { prices: [['4 pack', 22], ['8 pack', 44]] }),
   P('kesar-pista-kulfi', 'Kesar Pista Kulfi', 'kulfi', 4, 'kulfi-kesar', 'Saffron kulfi with pistachio, made with NZ milk.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
   // Gift boxes
-  P('mithai-gift-box', 'Mithai Gift Box', 'gift-boxes', 30, 'hamper-maroon', 'Assorted sweets packed in a Mithaiwala gift box. Tell us your favourites in the order note.', { featured: true, prices: [['Medium', 30], ['Large', 50]] }),
+  // Gift boxes: sizes and prices from the "Mithai Boxes" menu on the Henderson ordering site, less its 5% app mark-up
+  // (Assorted $31.50/$52.50, Kaju Barfi $26.30/$52.50, Dry Fruit Jars $26.30-$63, Dry Fruit Boxes $36.80-$52.50).
+  P('mithai-gift-box', 'Assorted Sweets Gift Box', 'gift-boxes', 30, 'hamper-maroon', 'A Mithaiwala gift box filled with an assortment of our sweets. Tell us your favourites in the order note.', { featured: true, prices: [['Medium', 30], ['Large', 50]] }),
+  P('kaju-barfi-gift-box', 'Kaju Barfi Gift Box', 'gift-boxes', 25, 'hamper-gold', 'Our kaju barfi, packed in a Mithaiwala gift box.', { prices: [['Medium', 25], ['Large', 50]] }),
+  P('dry-fruit-jar-box', 'Dry Fruit Jar Gift Box', 'gift-boxes', 25, 'hamper-pink', 'Dry fruits in glass jars, set in a gift box. Choose 2, 3, 4 or 6 jars.', { prices: [['2 jars', 25], ['3 jars', 30], ['4 jars', 45], ['6 jars', 60]] }),
+  P('dry-fruit-box', 'Dry Fruit Gift Box', 'gift-boxes', 35, 'hamper-gold', 'A dry fruit gift box in three sizes: 4 square, 6 square or jumbo.', { prices: [['4 square', 35], ['6 square', 40], ['Jumbo', 50]] }),
 ];
 const WEIGHTS = [['250 g', .25], ['500 g', .5], ['1 kg', 1]];
 const BASE = 'Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.';

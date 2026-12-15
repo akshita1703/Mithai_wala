@@ -48,7 +48,10 @@ Sweets and namkeen sell by weight: 250 g, 500 g and 1 kg are worked out from the
 See `assets/images/client/README.txt` for the file names of the kitchen-video covers and community photos, and where to add the Facebook links.
 
 ## Images
-Every photo on the site is a real Mithaiwala photo supplied by the client. No stock photos.
+Shop, shelf and counter photos are real Mithaiwala photos supplied by the client. The single-product photos (one sweet on a brass plate) and the decorative art were generated with ChatGPT in December 2026 to match the real products; replace any of them with real photos when the client has them.
+- **Generated product photos** (`assets/images/photos/<id>.jpg`, 800×800): cropped from 3×3 ChatGPT grids. Kaju barfi, jalebi, gulab jamun, rasgulla, motichoor ladoo, petha, the namkeen packs, masala nuts and the assorted gift box are still the client's real photos.
+- **Art** (`assets/images/art/`): `rajasthan-royal-court.jpg` (Taste of Rajasthan section), `warli-diwali-band.png` (white-on-transparent Warli band, coloured with a CSS mask), `gujarati-bandhani-tile.jpg` (pattern behind the kitchen reels), `diwali-festival-auckland.jpg` (illustration in the community section until real Diwali Mela photos arrive). `assets/images/rangoli.svg` is drawn in code.
+- **Facebook reels** (`assets/images/client/reel-*.jpg`): covers of reels on the Mithaiwala Hamilton page. Facebook blocks embedding these reels (licensed music), so each card opens the reel on Facebook.
 - **Originals** (`assets/images/shop/`): sorted into `sweets/`, `namkeen/`, `gift-boxes/`, `restaurant/`, `restaurant-food/` and `menus/`.
 - **Plated product photos**: each product photo in `assets/images/photos/<id>.jpg` is a tight round crop of the real product set in a brass-rimmed plate on a cream backdrop, so the shop shelf behind it disappears. The plain crops are kept in `assets/images/catalogue/`.
 - **Shop gallery** (home page, "A look around our shop"): full, uncropped photos straight from `assets/images/shop/`; click to enlarge. Portrait photos (9:16) take three rows, landscape (16:9) one.
