@@ -29,7 +29,9 @@ assets/
   images/shop/      The client's original shop photos, sorted by subject
   images/photos/    Web-sized crops of those photos used on the site
   images/client/    Facebook video covers and community photos (see README.txt there)
-  images/           logo, favicon, products/ and categories/ (drawn fallbacks)
+  images/brand/     Mithaiwala logo: vector SVG (traced from the client PNG), HD PNG, original, app icons
+  images/catalogue/ One enhanced 1200×1200 image per product, by category
+  images/           favicon, products/ and categories/ (drawn fallbacks)
   data/woocommerce-products.csv   Ready-to-import WooCommerce products
 tools/generate-assets.js          Rebuilds images, products.js and CSV
 ```
@@ -48,10 +50,16 @@ See `assets/images/client/README.txt` for the file names of the kitchen-video co
 ## Images
 Every photo on the site is a real Mithaiwala photo supplied by the client. No stock photos.
 - **Originals** (`assets/images/shop/`): sorted into `sweets/`, `namkeen/`, `gift-boxes/`, `restaurant/`, `restaurant-food/` and `menus/`.
+- **Plated product photos**: each product photo in `assets/images/photos/<id>.jpg` is a tight round crop of the real product set in a brass-rimmed plate on a cream backdrop, so the shop shelf behind it disappears. The plain crops are kept in `assets/images/catalogue/`.
+- **Shop gallery** (home page, "A look around our shop"): full, uncropped photos straight from `assets/images/shop/`; click to enlarge. Portrait photos (9:16) take three rows, landscape (16:9) one.
 - **Web crops** (`assets/images/photos/`): cropped from the originals. Product photos are named after the product id
   (for example `kaju-barfi.jpg`, square, about 800-1000 px) and category photos are `cat-<slug>.jpg` (4:5 portrait).
 - **Products without a photo** show a drawn illustration from `assets/images/products/`. To add a photo, save it as
   `assets/images/photos/<product-id>.jpg` and run `node tools/generate-assets.js`.
+- **Logo** (`assets/images/brand/mithaiwala-logo.svg`): used in the header, footer and Our Story page. The favicon is the
+  "M" from the same logo. These files are not generated, so the generator never overwrites them.
+- **Product catalogue** (`deliverables/product-catalogue/`): HTML, PDF and CSV listing every product found in the photos,
+  its source photo, and whether its name still needs the client's confirmation.
 
 ## Fonts
 Gambetta (headings) and Switzer (body) from Fontshare, free for commercial use. Hindi lines use Tiro Devanagari Hindi (Google Fonts).

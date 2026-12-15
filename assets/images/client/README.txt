@@ -13,10 +13,10 @@ Home page, "Straight from our kitchen" (Facebook videos)
   assets/js/main.js.
 
 Home page, "Part of the community" (Diwali Mela and community photos)
-  community-1.jpg   large arched photo (portrait, about 900 x 1200 px)
-  community-2.jpg   small photo (about 900 x 700 px)
-  community-3.jpg   small photo
-  community-4.jpg   small photo
+  community-1.jpg   wide photo across the top (landscape 16:9, about 1600 x 900 px)
+  community-2.jpg   smaller photo (landscape 16:9)
+  community-3.jpg   smaller photo (landscape 16:9)
+  Use 16:9 landscape photos so nothing gets cropped. Until these exist, the restaurant murals are shown.
 
 Product photos
   These go in assets/images/photos/ instead, named after the product id,

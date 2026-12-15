@@ -361,20 +361,7 @@ function productScene(kind, bg, seed) {
 }
 
 /* ---------- brand marks ---------- */
-const mark = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140">
-<path d="M8 136V58C8 28 32 6 60 6s52 22 52 52v78z" fill="#5B1520"/>
-<path d="M16 130V60c0-26 20-46 44-46s44 20 44 46v70z" fill="none" stroke="#D4AE5A" stroke-width="2.5"/>
-<path d="M24 124V62c0-22 16-38 36-38s36 16 36 38v62" fill="none" stroke="#D4AE5A" stroke-width="1" stroke-dasharray="2 4"/>
-<circle cx="44" cy="96" r="14" fill="#E9A23B"/><circle cx="76" cy="96" r="14" fill="#E9A23B"/><circle cx="60" cy="74" r="14" fill="#F0B24A"/>
-<g fill="#FFE2A6" opacity=".7"><circle cx="40" cy="91" r="2"/><circle cx="72" cy="91" r="2"/><circle cx="56" cy="69" r="2"/><circle cx="48" cy="100" r="1.5"/><circle cx="80" cy="100" r="1.5"/><circle cx="64" cy="78" r="1.5"/></g>
-<path d="M60 42c4 6 4 12 0 18-4-6-4-12 0-18z" fill="#D4AE5A"/>
-<path d="M30 116h60" stroke="#D4AE5A" stroke-width="2"/>
-</svg>`;
-const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 140" width="540" height="140">
-${mark.replace(/<\/?svg[^>]*>/g, '')}
-<text x="134" y="78" font-family="'Cormorant Garamond', Georgia, serif" font-size="52" font-weight="600" fill="#5B1520" letter-spacing="1">Mithaiwala</text>
-<text x="136" y="108" font-family="Jost, 'Segoe UI', sans-serif" font-size="13" letter-spacing="5" fill="#9A7424">MADE IN NEW ZEALAND</text>
-</svg>`;
+// Brand logo and favicon are the client's real logo, traced to vector: see assets/images/brand/ (not generated).
 const divider = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 24" width="240" height="24"><g fill="none" stroke="#C49A3C" stroke-width="1.4"><path d="M0 12h92M148 12h92"/><path d="M120 2c6 5 10 7 16 10-6 3-10 5-16 10-6-5-10-7-16-10 6-3 10-5 16-10z"/></g><g fill="#C49A3C"><circle cx="98" cy="12" r="2.4"/><circle cx="142" cy="12" r="2.4"/><circle cx="120" cy="12" r="2.6"/></g></svg>`;
 const jaali = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><g fill="none" stroke="#C49A3C" stroke-width="1"><path d="M32 6c6 10 16 16 26 26-10 10-20 16-26 26-6-10-16-16-26-26C16 22 26 16 32 6z"/><circle cx="32" cy="32" r="5"/><circle cx="0" cy="0" r="3"/><circle cx="64" cy="0" r="3"/><circle cx="0" cy="64" r="3"/><circle cx="64" cy="64" r="3"/></g></svg>`;
 
@@ -442,6 +429,12 @@ const products = [
   P('gujia', 'Gujia', 'peda-halwa', 45, 'peda', 'Crisp pastry filled with sweet khoya and nuts.'),
   // Namkeen
   P('nz-namkeen-pack', 'NZ-Made Namkeen Pack', 'namkeen', 9.99, 'bhujia', 'Our New Zealand-made namkeen, packed fresh. $9.99 a pack or 3 for $19.99. Add your favourite varieties in the order note.', { featured: true, badge: '3 for $19.99', prices: [['1 pack', 9.99], ['3 packs', 19.99]] }),
+  // Bagged namkeen confirmed from the pack labels in the shop photos (see deliverables/product-catalogue). Pack price to be confirmed by the client.
+  P('bhujia-hot', 'Bhujia (Hot)', 'namkeen', 9.99, 'bhujia', 'Spicy chickpea-flour bhujia, made by Mithaiwala in New Zealand. Ingredients (from the pack label): chick pea flour, vegetable oil (canola), salt, red chilli powder. May contain traces of peanuts.', { badge: '3 for $19.99', prices: [['1 pack', 9.99], ['3 packs', 19.99]] }),
+  P('besan-ganthiya', 'Besan Ganthiya', 'namkeen', 9.99, 'bhujia', 'Crunchy besan ganthiya, made by Mithaiwala in New Zealand.', { badge: '3 for $19.99', prices: [['1 pack', 9.99], ['3 packs', 19.99]] }),
+  P('besan-papri', 'Besan Papri', 'namkeen', 9.99, 'bhujia', 'Crisp besan papri, made by Mithaiwala in New Zealand.', { badge: '3 for $19.99', prices: [['1 pack', 9.99], ['3 packs', 19.99]] }),
+  P('masala-boondi', 'Masala Boondi', 'namkeen', 9.99, 'bhujia', 'Crunchy spiced boondi, made by Mithaiwala in New Zealand.', { badge: '3 for $19.99', prices: [['1 pack', 9.99], ['3 packs', 19.99]] }),
+  P('moong-dal', 'Moong Dal', 'namkeen', 9.99, 'bhujia', 'Crisp fried moong dal, made by Mithaiwala in New Zealand.', { badge: '3 for $19.99', prices: [['1 pack', 9.99], ['3 packs', 19.99]] }),
   P('masala-para', 'Masala Para', 'namkeen', 25, 'bhujia', 'Crisp, spiced flour paras.'),
   P('gud-para', 'Gud Para', 'namkeen', 25, 'bhujia', 'Crisp paras coated in jaggery (gud).'),
   P('shakar-para', 'Shakar Para', 'namkeen', 25, 'bhujia', 'Crisp, sugar-coated paras.'),
@@ -479,9 +472,6 @@ const money = n => Math.round(n * 100) / 100;
 /* ---------- write files ---------- */
 const write = (rel, s) => { fs.writeFileSync(path.join(ROOT, rel), s); console.log('  ✓', rel); };
 console.log('Generating assets…');
-write('assets/images/logo.svg', logo);
-write('assets/images/logo-mark.svg', mark);
-write('assets/images/favicon.svg', mark);
 write('assets/images/divider.svg', divider);
 write('assets/images/pattern-jaali.svg', jaali);
 categories.forEach((c, i) => write(`assets/images/categories/${c.slug}.svg`, productScene(c.art, c.bg, 100 + i)));

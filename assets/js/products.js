@@ -1203,6 +1203,141 @@ window.MW_DATA = {
       }
     },
     {
+      "id": "bhujia-hot",
+      "name": "Bhujia (Hot)",
+      "category": "namkeen",
+      "price": 9.99,
+      "image": "assets/images/photos/bhujia-hot.jpg",
+      "illustration": "assets/images/products/bhujia-hot.svg",
+      "short": "Spicy chickpea-flour bhujia, made by Mithaiwala in New Zealand. Ingredients (from the pack label): chick pea flour, vegetable oil (canola), salt, red chilli powder. May contain traces of peanuts.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": "3 for $19.99",
+      "featured": false,
+      "perKg": null,
+      "options": {
+        "label": "Pack",
+        "values": [
+          {
+            "label": "1 pack",
+            "price": 9.99
+          },
+          {
+            "label": "3 packs",
+            "price": 19.99
+          }
+        ]
+      }
+    },
+    {
+      "id": "besan-ganthiya",
+      "name": "Besan Ganthiya",
+      "category": "namkeen",
+      "price": 9.99,
+      "image": "assets/images/photos/besan-ganthiya.jpg",
+      "illustration": "assets/images/products/besan-ganthiya.svg",
+      "short": "Crunchy besan ganthiya, made by Mithaiwala in New Zealand.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": "3 for $19.99",
+      "featured": false,
+      "perKg": null,
+      "options": {
+        "label": "Pack",
+        "values": [
+          {
+            "label": "1 pack",
+            "price": 9.99
+          },
+          {
+            "label": "3 packs",
+            "price": 19.99
+          }
+        ]
+      }
+    },
+    {
+      "id": "besan-papri",
+      "name": "Besan Papri",
+      "category": "namkeen",
+      "price": 9.99,
+      "image": "assets/images/photos/besan-papri.jpg",
+      "illustration": "assets/images/products/besan-papri.svg",
+      "short": "Crisp besan papri, made by Mithaiwala in New Zealand.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": "3 for $19.99",
+      "featured": false,
+      "perKg": null,
+      "options": {
+        "label": "Pack",
+        "values": [
+          {
+            "label": "1 pack",
+            "price": 9.99
+          },
+          {
+            "label": "3 packs",
+            "price": 19.99
+          }
+        ]
+      }
+    },
+    {
+      "id": "masala-boondi",
+      "name": "Masala Boondi",
+      "category": "namkeen",
+      "price": 9.99,
+      "image": "assets/images/photos/masala-boondi.jpg",
+      "illustration": "assets/images/products/masala-boondi.svg",
+      "short": "Crunchy spiced boondi, made by Mithaiwala in New Zealand.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": "3 for $19.99",
+      "featured": false,
+      "perKg": null,
+      "options": {
+        "label": "Pack",
+        "values": [
+          {
+            "label": "1 pack",
+            "price": 9.99
+          },
+          {
+            "label": "3 packs",
+            "price": 19.99
+          }
+        ]
+      }
+    },
+    {
+      "id": "moong-dal",
+      "name": "Moong Dal",
+      "category": "namkeen",
+      "price": 9.99,
+      "image": "assets/images/photos/moong-dal.jpg",
+      "illustration": "assets/images/products/moong-dal.svg",
+      "short": "Crisp fried moong dal, made by Mithaiwala in New Zealand.",
+      "description": "Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",
+      "shelfLife": "30 days",
+      "badge": "3 for $19.99",
+      "featured": false,
+      "perKg": null,
+      "options": {
+        "label": "Pack",
+        "values": [
+          {
+            "label": "1 pack",
+            "price": 9.99
+          },
+          {
+            "label": "3 packs",
+            "price": 19.99
+          }
+        ]
+      }
+    },
+    {
       "id": "masala-para",
       "name": "Masala Para",
       "category": "namkeen",

@@ -212,8 +212,8 @@
           <nav class="main-nav" aria-label="Main"><ul>${left}</ul></nav>
         </div>
         <a href="index.html" class="brand" aria-label="${SHOP.name} home">
-          <img src="assets/images/logo-mark.svg" alt="" width="46" height="54">
-          <span><span class="brand__name">${SHOP.name}</span><span class="brand__tag">MADE IN NEW ZEALAND</span></span>
+          <img class="brand__logo" src="assets/images/brand/mithaiwala-logo.svg" alt="${SHOP.name}, fine art confectionery" width="144" height="62">
+          <span class="brand__tag">MADE IN<br>NEW ZEALAND</span>
         </a>
         <div class="header-actions">
           <nav class="main-nav main-nav--right" aria-label="Secondary" style="margin-right:8px"><ul>${right}</ul></nav>
@@ -242,7 +242,7 @@
     <footer class="site-footer">
       <div class="wrap footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="brand"><img src="assets/images/logo-mark.svg" alt="" width="46" height="54"><span><span class="brand__name">${SHOP.name}</span><span class="brand__tag">MADE IN NEW ZEALAND</span></span></a>
+          <a href="index.html" class="brand"><img class="brand__logo" src="assets/images/brand/mithaiwala-logo.svg" alt="${SHOP.name}, fine art confectionery" width="186" height="80"></a>
           <p>Three generations of halwais and the flavours of royal Rajasthan, made fresh in New Zealand with NZ milk and NZ ghee for 25 years.</p>
           <div class="socials">
             <a href="#" aria-label="Instagram">${icon('instagram')}</a><a href="${SHOP.facebook}" aria-label="Facebook">${icon('facebook')}</a>
@@ -598,13 +598,37 @@
     }
   }
 
+  /* ---------- Lightbox for [data-lightbox] links (shop gallery) ---------- */
+  function lightbox() {
+    const links = [...document.querySelectorAll('[data-lightbox]')];
+    if (!links.length) return;
+    const box = document.createElement('div');
+    box.className = 'lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Photo');
+    box.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure><button class="lightbox__close" aria-label="Close">×</button><button class="lightbox__prev" aria-label="Previous photo">‹</button><button class="lightbox__next" aria-label="Next photo">›</button>';
+    document.body.appendChild(box);
+    const img = box.querySelector('img'), cap = box.querySelector('figcaption');
+    let at = 0, opener = null;
+    const show = i => { at = (i + links.length) % links.length; const a = links[at]; img.src = a.href; img.alt = a.querySelector('img')?.alt || ''; cap.textContent = a.dataset.caption || ''; };
+    const close = () => { box.classList.remove('is-open'); document.body.style.overflow = ''; opener?.focus(); };
+    links.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); opener = a; show(i); box.classList.add('is-open'); document.body.style.overflow = 'hidden'; box.querySelector('.lightbox__close').focus(); }));
+    box.querySelector('.lightbox__close').addEventListener('click', close);
+    box.querySelector('.lightbox__prev').addEventListener('click', () => show(at - 1));
+    box.querySelector('.lightbox__next').addEventListener('click', () => show(at + 1));
+    box.addEventListener('click', e => { if (e.target === box) close(); });
+    document.addEventListener('keydown', e => {
+      if (!box.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(at - 1); else if (e.key === 'ArrowRight') show(at + 1);
+    });
+  }
+
   /* ---------- Boot ---------- */
-  window.MW = { DATA, SHOP, Cart, Wish, Account, inr, byId, catOf, fromPrice, defaultOpt, priceFor, stars, esc, icon, productCard, toast, openPanel, closePanels, openQuickView, reveal, bumpCount };
+  window.MW ={ DATA, SHOP, Cart, Wish, Account, inr, byId, catOf, fromPrice, defaultOpt, priceFor, stars, esc, icon, productCard, toast, openPanel, closePanels, openQuickView, reveal, bumpCount };
   document.addEventListener('DOMContentLoaded', () => {
     injectSprite();
     mountLayout();
     bind();
     homeWidgets();
+    lightbox();
     renderMiniCart();
     syncWish();
     document.dispatchEvent(new CustomEvent('mw:ready'));

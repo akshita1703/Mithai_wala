@@ -146,6 +146,21 @@ ID,Type,SKU,Name,Parent,Published,Is featured?,Visibility in catalog,Short descr
 ,variable,MW-NZ-NAMKEEN-PACK,NZ-Made Namkeen Pack,,1,1,visible,"Our New Zealand-made namkeen, packed fresh. $9.99 a pack or 3 for $19.99. Add your favourite varieties in the order note.","Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,3 for $19.99,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/nz-namkeen-pack.jpg,Pack,"1 pack, 3 packs",1,0,3 packs
 ,variation,MW-NZ-NAMKEEN-PACK-1PACK,NZ-Made Namkeen Pack - 1 pack,MW-NZ-NAMKEEN-PACK,1,0,visible,,,1,9.99,,,,Pack,1 pack,,0,
 ,variation,MW-NZ-NAMKEEN-PACK-3PACKS,NZ-Made Namkeen Pack - 3 packs,MW-NZ-NAMKEEN-PACK,1,0,visible,,,1,19.99,,,,Pack,3 packs,,0,
+,variable,MW-BHUJIA-HOT,Bhujia (Hot),,1,0,visible,"Spicy chickpea-flour bhujia, made by Mithaiwala in New Zealand. Ingredients (from the pack label): chick pea flour, vegetable oil (canola), salt, red chilli powder. May contain traces of peanuts.","Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,3 for $19.99,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/bhujia-hot.jpg,Pack,"1 pack, 3 packs",1,0,3 packs
+,variation,MW-BHUJIA-HOT-1PACK,Bhujia (Hot) - 1 pack,MW-BHUJIA-HOT,1,0,visible,,,1,9.99,,,,Pack,1 pack,,0,
+,variation,MW-BHUJIA-HOT-3PACKS,Bhujia (Hot) - 3 packs,MW-BHUJIA-HOT,1,0,visible,,,1,19.99,,,,Pack,3 packs,,0,
+,variable,MW-BESAN-GANTHIYA,Besan Ganthiya,,1,0,visible,"Crunchy besan ganthiya, made by Mithaiwala in New Zealand.","Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,3 for $19.99,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/besan-ganthiya.jpg,Pack,"1 pack, 3 packs",1,0,3 packs
+,variation,MW-BESAN-GANTHIYA-1PACK,Besan Ganthiya - 1 pack,MW-BESAN-GANTHIYA,1,0,visible,,,1,9.99,,,,Pack,1 pack,,0,
+,variation,MW-BESAN-GANTHIYA-3PACKS,Besan Ganthiya - 3 packs,MW-BESAN-GANTHIYA,1,0,visible,,,1,19.99,,,,Pack,3 packs,,0,
+,variable,MW-BESAN-PAPRI,Besan Papri,,1,0,visible,"Crisp besan papri, made by Mithaiwala in New Zealand.","Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,3 for $19.99,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/besan-papri.jpg,Pack,"1 pack, 3 packs",1,0,3 packs
+,variation,MW-BESAN-PAPRI-1PACK,Besan Papri - 1 pack,MW-BESAN-PAPRI,1,0,visible,,,1,9.99,,,,Pack,1 pack,,0,
+,variation,MW-BESAN-PAPRI-3PACKS,Besan Papri - 3 packs,MW-BESAN-PAPRI,1,0,visible,,,1,19.99,,,,Pack,3 packs,,0,
+,variable,MW-MASALA-BOONDI,Masala Boondi,,1,0,visible,"Crunchy spiced boondi, made by Mithaiwala in New Zealand.","Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,3 for $19.99,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/masala-boondi.jpg,Pack,"1 pack, 3 packs",1,0,3 packs
+,variation,MW-MASALA-BOONDI-1PACK,Masala Boondi - 1 pack,MW-MASALA-BOONDI,1,0,visible,,,1,9.99,,,,Pack,1 pack,,0,
+,variation,MW-MASALA-BOONDI-3PACKS,Masala Boondi - 3 packs,MW-MASALA-BOONDI,1,0,visible,,,1,19.99,,,,Pack,3 packs,,0,
+,variable,MW-MOONG-DAL,Moong Dal,,1,0,visible,"Crisp fried moong dal, made by Mithaiwala in New Zealand.","Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,3 for $19.99,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/moong-dal.jpg,Pack,"1 pack, 3 packs",1,0,3 packs
+,variation,MW-MOONG-DAL-1PACK,Moong Dal - 1 pack,MW-MOONG-DAL,1,0,visible,,,1,9.99,,,,Pack,1 pack,,0,
+,variation,MW-MOONG-DAL-3PACKS,Moong Dal - 3 packs,MW-MOONG-DAL,1,0,visible,,,1,19.99,,,,Pack,3 packs,,0,
 ,variable,MW-MASALA-PARA,Masala Para,,1,0,visible,"Crisp, spiced flour paras.","Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/masala-para.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
 ,variation,MW-MASALA-PARA-250G,Masala Para - 250 g,MW-MASALA-PARA,1,0,visible,,,1,6.25,,,,Weight,250 g,,0,
 ,variation,MW-MASALA-PARA-500G,Masala Para - 500 g,MW-MASALA-PARA,1,0,visible,,,1,12.5,,,,Weight,500 g,,0,
