@@ -193,7 +193,7 @@
   /* ---------- Layout ---------- */
   const NAV = [
     ['index.html', 'Home'], ['shop.html', 'Shop Sweets'], ['shop.html?cat=namkeen', 'Namkeen'],
-    ['catering.html', 'Catering'], ['about.html', 'Our Story'], ['about.html#contact', 'Contact'],
+    ['catering.html', 'Catering'], ['restaurants.html', 'Restaurants'], ['restaurant-menu.html', 'Our Menu'], ['about.html', 'Our Story'],
   ];
   function header() {
     const here = location.pathname.split('/').pop() || 'index.html';
@@ -213,7 +213,16 @@
       <div class="wrap site-header__inner">
         <div style="display:flex;align-items:center;gap:10px">
           <button class="icon-btn menu-toggle" aria-label="Open menu" data-open-nav>${icon('menu')}</button>
-          <nav class="main-nav" aria-label="Main"><ul>${left}</ul></nav>
+          <nav class="main-nav" aria-label="Main">
+            <div class="main-nav__head"><img src="assets/images/brand/mithaiwala-logo.svg" alt="" width="112" height="48"><button class="icon-btn" aria-label="Close menu" data-close-panel>${icon('close')}</button></div>
+            <ul>${left}</ul>
+            <div class="main-nav__foot">
+              <p class="main-nav__kicker">Visit us</p>
+              <p>10 restaurants across Auckland, Hamilton &amp; Tauranga</p>
+              <a class="btn btn--block" href="restaurants.html">Find a restaurant</a>
+              <div class="main-nav__social"><a href="${SHOP.facebook}" target="_blank" rel="noopener">Facebook</a><a href="${SHOP.instagram}" target="_blank" rel="noopener">Instagram</a></div>
+            </div>
+          </nav>
         </div>
         <a href="index.html" class="brand" aria-label="${SHOP.name} home">
           <img class="brand__logo" src="assets/images/brand/mithaiwala-logo.svg" alt="${SHOP.name}, fine art confectionery" width="144" height="62">
@@ -247,7 +256,7 @@
       <div class="wrap footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="brand"><img class="brand__logo" src="assets/images/brand/mithaiwala-logo.svg" alt="${SHOP.name}, fine art confectionery" width="186" height="80"></a>
-          <p>Three generations of halwais and the flavours of royal Rajasthan, made fresh in New Zealand with NZ milk and NZ ghee for 25 years.</p>
+          <p>Three generations of halwais and the flavours of royal Rajasthan, made fresh in New Zealand for 25 years.</p>
           <div class="socials">
             <a href="${SHOP.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icon('instagram')}</a><a href="${SHOP.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icon('facebook')}</a>
             <a href="https://wa.me/${SHOP.whatsapp}" aria-label="WhatsApp">${icon('whatsapp')}</a><a href="#" aria-label="YouTube">${icon('youtube')}</a>
@@ -256,7 +265,7 @@
         <div><h4>Shop</h4><ul>${cats}<li><a href="shop.html">All products</a></li></ul></div>
         <div><h4>Help</h4><ul>
           <li><a href="account.html">My account</a></li><li><a href="account.html#track">Track your order</a></li><li><a href="wishlist.html">Wishlist</a></li>
-          <li><a href="about.html#contact">Contact us</a></li><li><a href="catering.html">Catering &amp; private parties</a></li><li><a href="catering.html#enquire">Bulk &amp; gift orders</a></li>
+          <li><a href="restaurants.html">Our restaurants</a></li><li><a href="restaurant-menu.html">Restaurant menu</a></li><li><a href="about.html#contact">Contact us</a></li><li><a href="catering.html">Catering &amp; private parties</a></li><li><a href="catering.html#enquire">Bulk &amp; gift orders</a></li>
           <li><a href="policies.html#shipping">Shipping &amp; delivery</a></li><li><a href="policies.html#refunds">Refunds &amp; returns</a></li><li><a href="policies.html#privacy">Privacy policy</a></li><li><a href="policies.html#terms">Terms of service</a></li></ul></div>
         <div><h4>Our restaurants</h4><ul>
           <li style="display:flex;gap:10px">${icon('pin')}<span>${SHOP.restaurants.map(r => `${r.city} (${r.count})`).join(' · ')}, New Zealand</span></li>

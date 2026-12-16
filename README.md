@@ -18,6 +18,8 @@ wishlist.html       Saved items
 policies.html       Shipping, refunds, privacy, terms (template text: review before launch)
 about.html          Our story + contact (#contact)
 catering.html       Catering, bulk & gift orders, private parties + enquiry form
+restaurants.html    All 10 restaurants: live Google Maps, phone numbers, Google ratings and reviews
+restaurant-menu.html In-restaurant menu by category (no prices: they vary by store)
 assets/
   css/style.css     All styles (WooCommerce class names)
   js/main.js        Header/footer, cart store, mini-cart, product cards
@@ -63,6 +65,11 @@ Shop, shelf and counter photos are real Mithaiwala photos supplied by the client
   "M" from the same logo. These files are not generated, so the generator never overwrites them.
 - **Product catalogue** (`deliverables/product-catalogue/`): HTML, PDF and CSV listing every product found in the photos,
   its source photo, and whether its name still needs the client's confirmation.
+
+## Restaurants, maps and Google reviews
+Store details live in `assets/js/restaurants.js`. Addresses, phone numbers, ratings and review counts were read from each store's Google Business Profile on 16 Dec 2026; refresh them before launch, or set `SHOW_RATINGS = false` to hide the stars. Testimonials are short, unedited excerpts of real 5-star Google reviews, credited by first name and initial and linked to the store's reviews. Maps are keyless Google Maps embeds.
+
+The restaurant menu lives in `assets/js/restaurant-menu.js` (items from the Henderson menu and the in-store boards). Dish photos in `assets/images/menu/` are AI-generated with ChatGPT, like the product photos.
 
 ## Fonts
 Gambetta (headings) and Switzer (body) from Fontshare, free for commercial use. Hindi lines use Tiro Devanagari Hindi (Google Fonts).

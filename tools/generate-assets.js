@@ -380,7 +380,7 @@ const categories = [
   { slug: 'dry-fruit', name: 'Kaju & Dry Fruit', blurb: 'Kaju barfi, rolls, badam & anjeer', art: 'katli', bg: '#EFE6D2' },
   { slug: 'peda-halwa', name: 'Peda, Halwa & More', blurb: 'Pedas, halwas, patisa, petha & gujia', art: 'peda', bg: '#F2E2CA' },
   { slug: 'namkeen', name: 'Namkeen', blurb: 'Mathris, paras, masala nuts & NZ-made packs', art: 'bhujia', bg: '#F3E3C4' },
-  { slug: 'kulfi', name: 'Kulfi', blurb: 'Malai and kesar pista, made with NZ milk', art: 'kulfi-kesar', bg: '#F4E6C8' },
+  { slug: 'kulfi', name: 'Kulfi', blurb: 'Malai, kesar pista, badam pista and mango, all on a stick', art: 'kulfi-kesar', bg: '#F4E6C8' },
   { slug: 'gift-boxes', name: 'Gift Boxes', blurb: 'Mithai boxes for gifting & bulk orders', art: 'hamper-maroon', bg: '#F2DCCF' },
 ];
 
@@ -453,10 +453,12 @@ const products = [
   P('cashews-salted', 'Salted Cashews', 'namkeen', 35, 'kaju', 'Roasted, salted whole cashews.'),
   P('cashews-masala', 'Masala Cashews', 'namkeen', 35, 'kaju', 'Whole cashews roasted with masala.', { featured: true }),
   // Kulfi (menu price $4 each)
-  P('malai-kulfi', 'Malai Kulfi', 'kulfi', 4, 'kulfi-malai', 'Creamy, classic kulfi made with NZ milk.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
+  P('malai-kulfi', 'Malai Kulfi', 'kulfi', 4, 'kulfi-malai', 'Creamy, classic kulfi made with NZ milk and set on a stick.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
   // Badam Pista Kulfi is on the Henderson ordering menu (appstation.co.nz/mithiawala-henderson): $5.80 there, which carries the app's 5% mark-up.
-  P('badam-pista-kulfi', 'Badam Pista Kulfi', 'kulfi', 5.5, 'kulfi-pista', 'Rich kulfi with almonds (badam) and pistachios, made with NZ milk.', { prices: [['4 pack', 22], ['8 pack', 44]] }),
-  P('kesar-pista-kulfi', 'Kesar Pista Kulfi', 'kulfi', 4, 'kulfi-kesar', 'Saffron kulfi with pistachio, made with NZ milk.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
+  P('badam-pista-kulfi', 'Badam Pista Kulfi', 'kulfi', 5.5, 'kulfi-pista', 'Rich kulfi with almonds (badam) and pistachios, made with NZ milk and set on a stick.', { prices: [['4 pack', 22], ['8 pack', 44]] }),
+  P('kesar-pista-kulfi', 'Kesar Pista Kulfi', 'kulfi', 4, 'kulfi-kesar', 'Saffron kulfi with pistachio, made with NZ milk and set on a stick.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
+  // Mango Kulfi added at the client's request (round 2). Price assumed the same as malai kulfi: confirm with the client.
+  P('mango-kulfi', 'Mango Kulfi', 'kulfi', 4, 'kulfi-mango', 'Creamy kulfi with ripe mango pulp, made with NZ milk and set on a stick.', { badge: 'New', prices: [['4 pack', 16], ['8 pack', 32]] }),
   // Gift boxes
   // Gift boxes: sizes and prices from the "Mithai Boxes" menu on the Henderson ordering site, less its 5% app mark-up
   // (Assorted $31.50/$52.50, Kaju Barfi $26.30/$52.50, Dry Fruit Jars $26.30-$63, Dry Fruit Boxes $36.80-$52.50).
@@ -468,7 +470,7 @@ const products = [
 const WEIGHTS = [['250 g', .25], ['500 g', .5], ['1 kg', 1]];
 const BASE = 'Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.';
 const DESC = {
-  'namkeen': 'Made in New Zealand and packed fresh, so it travels well to any town in the country. 100% vegetarian.',
+  'namkeen': 'Made fresh in New Zealand using ingredients bought here in New Zealand, then packed fresh so it travels well to any town in the country. 100% vegetarian.',
   'kulfi': 'Made with NZ milk and kept frozen. 100% vegetarian.',
   'gift-boxes': BASE + ' For bulk or corporate gifting, contact us for a quote.',
 };

@@ -20,6 +20,16 @@ document.addEventListener('mw:ready', () => {
     }).join('');
   }
 
+  const NOTES = {
+    'gift-boxes': '<strong>More gift options and boxes are available in store.</strong> Contact us for more options, or for bulk and corporate gifting.<br><a class="btn btn--ghost" href="about.html#contact">Contact us</a>',
+    'namkeen': '<strong>Made fresh in New Zealand, using ingredients bought in New Zealand.</strong> Packed fresh so it travels well to any town in the country.',
+    'kulfi': '<strong>Every kulfi comes on a stick.</strong> Made with NZ milk and kept frozen, then packed with ice packs for delivery.',
+  };
+  function catNote() {
+    const el = $('[data-cat-note]'); if (!el) return;
+    const n = !state.q && NOTES[state.cat];
+    el.hidden = !n; el.innerHTML = n ? '<span class="cat-note__mark" aria-hidden="true">✦</span><p>' + n + '</p>' : '';
+  }
   function heading() {
     const c = state.cat !== 'all' ? catOf(state.cat) : null;
     $('[data-shop-title]').textContent = state.q ? `Results for “${state.q}”` : c ? c.name : 'The Mithai Counter';
@@ -59,7 +69,7 @@ document.addEventListener('mw:ready', () => {
     grid.innerHTML = list.map(productCard).join('');
     $('[data-empty]').hidden = list.length > 0;
     $('[data-count]').textContent = list.length ? `Showing ${list.length === 1 ? 'the single result' : `all ${list.length} results`}` : 'No results';
-    chips(); heading(); renderCats();
+    chips(); heading(); renderCats(); catNote();
   }
 
   function pushUrl() {

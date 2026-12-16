@@ -74,16 +74,17 @@ document.addEventListener('mw:ready', () => {
     msg.textContent = `✓ We deliver to ${v}. Estimated arrival ${d.toLocaleDateString('en-NZ', { weekday: 'short', day: 'numeric', month: 'short' })}.`;
   });
 
+  if (p.category === 'namkeen') { const perk = document.querySelector('.product-perks div'); if (perk) perk.lastChild.textContent = 'Made fresh in NZ'; }
   $('[data-meta]').innerHTML = `<span><b>SKU:</b> MW-${p.id.toUpperCase()}</span><span><b>Category:</b> <a href="shop.html?cat=${cat.slug}">${esc(cat.name)}</a></span><span><b>Shelf life:</b> ${esc(p.shelfLife)}</span>`;
 
   // Tabs
-  $('[data-tab-panel=desc]').innerHTML = `<p style="font-size:1.1rem">${esc(p.short)}</p><p>${esc(p.description)}</p><p>Packed with care to travel anywhere in New Zealand, so you can enjoy Mithaiwala even if there is no restaurant near you.</p>`;
+  $('[data-tab-panel=desc]').innerHTML = `<p style="font-size:1.1rem">${esc(p.short)}</p><p>${esc(p.description)}</p>${p.category === 'gift-boxes' ? '<p class="gift-more"><strong>More gift options and boxes are available in store.</strong> <a href="about.html#contact">Contact us</a> for more options.</p>' : ''}<p>Packed with care to travel anywhere in New Zealand, so you can enjoy Mithaiwala even if there is no restaurant near you.</p>`;
   $('[data-tab-panel=info]').innerHTML = `<table class="spec-table">
     <tr><th>Made with</th><td>${{ 'ladoo': 'Gram flour / boondi / wholewheat, NZ ghee, sugar, nuts', 'barfi': 'NZ milk / khoya, sugar, NZ ghee, nuts', 'bengali': 'NZ milk (chhena / khoya), flour, sugar', 'dry-fruit': 'Cashews / almonds / figs, sugar, NZ ghee', 'peda-halwa': 'NZ milk / khoya, sugar, NZ ghee, nuts', 'namkeen': 'Flours, pulses or nuts, oil, spices', 'kulfi': 'NZ milk, sugar, cardamom, saffron, pistachio', 'gift-boxes': 'Assorted sweets' }[p.category]} <small style="display:block;color:var(--muted)">Ask us for full ingredients and allergens.</small></td></tr>
     <tr><th>Shelf life</th><td>${esc(p.shelfLife)}</td></tr>
     <tr><th>Storage</th><td>${p.category === 'kulfi' ? 'Keep frozen. Rest for 2–3 minutes before serving.' : p.category === 'bengali' ? 'Keep refrigerated. Bring to room temperature before serving.' : 'Store in a cool, dry place in an airtight box.'}</td></tr>
     <tr><th>Dietary</th><td>100% vegetarian · made in a kitchen that uses dairy, nuts and gluten</td></tr>
-    <tr><th>Packed in</th><td>${p.category === 'kulfi' ? 'Sealed moulds in an insulated box with ice packs' : 'Sealed food-grade packaging'}</td></tr></table>`;
+    <tr><th>Packed in</th><td>${p.category === 'kulfi' ? 'Individually wrapped kulfi sticks in an insulated box with ice packs' : 'Sealed food-grade packaging'}</td></tr></table>`;
   $('[data-reviews-label]').textContent = p.reviews ? `Reviews (${p.reviews})` : 'Reviews';
   $('[data-tab-panel=reviews]').innerHTML = `<p style="font:500 1.5rem/1.2 var(--f-display);color:var(--maroon)">No reviews yet</p><p>Tried our ${esc(p.name)}? We would love to hear what you think. Message us on <a href="${window.MW.SHOP.facebook}" style="border-bottom:1px dotted var(--gold)">Facebook</a> or email <a href="mailto:${window.MW.SHOP.email}" style="border-bottom:1px dotted var(--gold)">${window.MW.SHOP.email}</a>.</p>`;
   document.querySelectorAll('[data-tab-btn]').forEach(b => b.addEventListener('click', () => {
