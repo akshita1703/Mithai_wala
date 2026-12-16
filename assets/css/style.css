@@ -1158,3 +1158,14 @@ li.product:hover .quick-view, .quick-view:focus-visible { opacity: 1; transform:
   .menu-cat__img { max-width: 220px; }
   .menu-cat--plain .menu-items { grid-template-columns: 1fr 1fr; }
 }
+
+/* 24. Delivery banner with the styled gift box + namkeen image (round 2) */
+.banner--nz { min-height: 500px; background: #4A0D16; }
+.banner--nz > img { object-position: right center; }
+.banner--nz::before { background: linear-gradient(90deg, rgba(62, 12, 20, .78) 0%, rgba(62, 12, 20, .45) 34%, rgba(62, 12, 20, 0) 58%); }
+@media (max-width: 760px) {
+  .banner--nz { min-height: 0; flex-direction: column; align-items: stretch; }
+  .banner--nz > img { position: relative; inset: auto; height: auto; aspect-ratio: 16 / 10; object-position: 78% center; opacity: 1; order: 2; }
+  .banner--nz::before { background: linear-gradient(180deg, rgba(62, 12, 20, 0) 55%, rgba(62, 12, 20, .9) 100%); bottom: auto; height: 100%; display: none; }
+  .banner--nz .banner__copy { order: 1; max-width: none; }
+}
