@@ -22,7 +22,7 @@
     { id: 'indo-chinese', name: 'Indo Chinese', hindi: 'इंडो चाइनीज़', img: 'assets/images/menu/indo-chinese.jpg', blurb: 'Desi-style Chinese, a favourite with the whole family.',
       items: ['Veg Chowmein', 'Veg Fried Rice', 'Chilli Paneer', 'Veg Manchurian', 'Gobhi Manchurian', 'Veg Momos', 'Paneer Momos', 'Noodle Burger', 'Veggie Burger'] },
     { id: 'desserts', name: 'Desserts', hindi: 'मिठाई', img: 'assets/images/menu/desserts.jpg', blurb: 'Finish with something sweet, made in our own kitchens.',
-      items: ['Gulab Jamun', 'Rasgulla', 'Rasmalai', 'Gajar Halwa', 'Moong Badam Halwa', 'Malai Kulfi', 'Badam Pista Kulfi'] },
+      items: ['Gulab Jamun', 'Rasgulla', 'Rasmalai', 'Gajar Halwa', 'Moong Badam Halwa', 'Malai Kulfi', 'Kesar Pista Kulfi', 'Badam Pista Kulfi', 'Mango Kulfi'] },
     { id: 'drinks', name: 'Beverages', hindi: 'पेय', img: 'assets/images/menu/lassi-chai.jpg', blurb: 'Lassi, chai and cold drinks.',
       items: ['Mango Lassi', 'Sweet Lassi', 'Salted Lassi', 'Masala Tea', 'Tea', 'Badam Pista Milk', 'Soft drinks'] },
     { id: 'mithai-boxes', name: 'Mithai Boxes', hindi: 'मिठाई डिब्बा', img: 'assets/images/photos/mithai-gift-box.jpg', blurb: 'Take home a box of fresh sweets from the counter, or order one online.',

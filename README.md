@@ -67,9 +67,12 @@ Shop, shelf and counter photos are real Mithaiwala photos supplied by the client
   its source photo, and whether its name still needs the client's confirmation.
 
 ## Restaurants, maps and Google reviews
-Store details live in `assets/js/restaurants.js`. Addresses, phone numbers, ratings and review counts were read from each store's Google Business Profile on 16 Dec 2026; refresh them before launch, or set `SHOW_RATINGS = false` to hide the stars. Testimonials are short, unedited excerpts of real 5-star Google reviews, credited by first name and initial and linked to the store's reviews. Maps are keyless Google Maps embeds.
+Addresses and phone numbers (sent by the client on 19 Dec 2026) live in `SHOP.stores` in `assets/js/main.js`; the footer and the restaurants page both use them. Ratings, reviews and map names live in `assets/js/restaurants.js`. Ratings and review counts were read from each store's Google Business Profile on 16 Dec 2026; refresh them before launch, or set `SHOW_RATINGS = false` to hide the stars. Testimonials are short, unedited excerpts of real 5-star Google reviews, credited by first name and initial and linked to the store's reviews. Maps are keyless Google Maps embeds.
 
 The restaurant menu lives in `assets/js/restaurant-menu.js` (items from the Henderson menu and the in-store boards). Dish photos in `assets/images/menu/` are AI-generated with ChatGPT, like the product photos.
+
+### Card photos
+Shop cards load small copies from `assets/images/photos/thumbs/`. After adding or replacing a product photo, run `powershell -ExecutionPolicy Bypass -File tools/make-thumbs.ps1`, then `node tools/generate-assets.js`.
 
 ## Fonts
 Gambetta (headings) and Switzer (body) from Fontshare, free for commercial use. Hindi lines use Tiro Devanagari Hindi (Google Fonts).

@@ -9,9 +9,9 @@
   const DATA = window.MW_DATA || { products: [], categories: [] };
   const SHOP = {
     name: 'Mithaiwala',
-    // Placeholders: replace phone, WhatsApp, email and Facebook with the client's real details.
-    phone: '+64 9 000 0000',
-    whatsapp: '6490000000',
+    // Main number shown in the footer: the Manurewa restaurant, first on the client's list. Email is still to be confirmed.
+    phone: '+64 9 267 5202',
+    whatsapp: '', // add the client's WhatsApp number (digits only, e.g. 6421...) to show the icon
     email: 'orders@mithaiwala.co.nz',
     facebook: 'https://www.facebook.com/mithainewzealand',
     facebookHamilton: 'https://www.facebook.com/Mithaiwalanz',
@@ -21,6 +21,19 @@
     country: 'New Zealand',
     hours: 'Open daily · 9:00 AM – 9:00 PM',
     restaurants: [{ city: 'Auckland', count: 7 }, { city: 'Hamilton', count: 2 }, { city: 'Tauranga', count: 1 }],
+    // All 10 restaurants, as sent by the client on 19 Dec 2026.
+    stores: [
+      { id: 'k-road', city: 'Auckland', name: 'K Road', address: '256 Karangahape Road, Auckland CBD, Auckland 1010', phone: '+64 9 379 7722' },
+      { id: 'sandringham', city: 'Auckland', name: 'Sandringham', address: '685 Sandringham Road, Sandringham, Auckland 1041', phone: '+64 9 620 0117' },
+      { id: 'north-shore', city: 'Auckland', name: 'North Shore', address: '75 Porana Road, Glenfield, Auckland 0627', phone: '+64 9 443 8288' },
+      { id: 'henderson', city: 'Auckland', name: 'Henderson', address: '7/254 Lincoln Road, Henderson, Auckland 0610', phone: '+64 9 948 0670' },
+      { id: 'flat-bush', city: 'Auckland', name: 'Flat Bush', address: '136 Chapel Road, Flat Bush, Auckland 2016', phone: '+64 9 271 0190' },
+      { id: 'manurewa', city: 'Auckland', name: 'Manurewa', address: '159 Great South Road, Manurewa, Auckland 2102', phone: '+64 9 267 5202' },
+      { id: 'papakura', city: 'Auckland', name: 'Papakura', address: '223 Great South Road, Papakura, Auckland 2110', phone: '+64 9 558 5493' },
+      { id: 'frankton', city: 'Hamilton', name: 'Frankton', address: '85C Greenwood Street, Frankton, Hamilton 3204', phone: '+64 7 847 5671' },
+      { id: 'five-cross-roads', city: 'Hamilton', name: 'Five Cross Roads', address: '8/12 Fifth Avenue, Enderley, Hamilton 3214', phone: '+64 7 560 1188' },
+      { id: 'tauranga', city: 'Tauranga', name: 'Tauranga', address: '198 Chadwick Road, Greerton, Tauranga 3112', phone: '+64 7 571 0196' },
+    ],
     freeShipAt: 80,
     shipFee: 10,
     coupons: { MITHAI10: { type: 'pct', value: 10, label: '10% off' }, FESTIVE20: { type: 'flat', value: 20, min: 150, label: '$20 off above $150' } },
@@ -259,7 +272,7 @@
           <p>Three generations of halwais and the flavours of royal Rajasthan, made fresh in New Zealand for 25 years.</p>
           <div class="socials">
             <a href="${SHOP.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icon('instagram')}</a><a href="${SHOP.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icon('facebook')}</a>
-            <a href="https://wa.me/${SHOP.whatsapp}" aria-label="WhatsApp">${icon('whatsapp')}</a><a href="#" aria-label="YouTube">${icon('youtube')}</a>
+            ${SHOP.whatsapp ? `<a href="https://wa.me/${SHOP.whatsapp}" aria-label="WhatsApp">${icon('whatsapp')}</a>` : ''}<a href="#" aria-label="YouTube">${icon('youtube')}</a>
           </div>
         </div>
         <div><h4>Shop</h4><ul>${cats}<li><a href="shop.html">All products</a></li></ul></div>
@@ -273,6 +286,10 @@
           <li style="display:flex;gap:10px">${icon('clock')}<span>${SHOP.hours}</span></li>
           <li style="display:flex;gap:10px">${icon('phone')}<a href="tel:${SHOP.phone.replace(/\s/g, '')}">${SHOP.phone}</a></li>
           <li style="display:flex;gap:10px">${icon('mail')}<a href="mailto:${SHOP.email}">${SHOP.email}</a></li></ul></div>
+      </div>
+      <div class="wrap footer-stores">
+        <h4>Find us, city by city</h4>
+        ${SHOP.restaurants.map(r => `<section class="footer-city"><h5>${r.city}</h5><ul>${SHOP.stores.filter(s => s.city === r.city).map(s => `<li><a href="restaurants.html#${s.id}"><b>${s.name}</b></a><span>${s.address}</span><a class="footer-tel" href="tel:${s.phone.replace(/\s/g, '')}">${s.phone.replace('+64 ', '0')}</a></li>`).join('')}</ul></section>`).join('')}
       </div>
       <div class="wrap footer-bottom">
         <span>© ${new Date().getFullYear()} ${SHOP.name}. Made with ghee &amp; love.</span>
@@ -373,7 +390,9 @@
   }
 
   /* ---------- Product card (WooCommerce loop markup) ---------- */
-  function productCard(p) {
+  // Cards load a small photo first. The first cards on a page skip lazy loading.
+  function productCard(p, i) {
+    const eager = i < 4;
     const d = defaultOpt(p);
     const opts = p.options ? `<div class="product__opts" role="group" aria-label="${p.options.label}">${p.options.values.map(v => `<button type="button" class="chip ${d && v.label === d.label ? 'is-active' : ''}" data-opt="${esc(v.label)}" data-price="${v.price}">${esc(v.label)}</button>`).join('')}</div>` : '';
     const wished = Wish.has(p.id);
@@ -383,7 +402,7 @@
       <button type="button" class="wish-btn ${wished ? 'is-on' : ''}" data-wish="${p.id}" aria-pressed="${wished}" aria-label="${wished ? 'Remove from' : 'Add to'} wishlist: ${esc(p.name)}">${icon('heart')}</button>
       <div class="product__media-wrap">
         <a href="product.html?id=${p.id}" class="product__media woocommerce-LoopProduct-link">
-          <img src="${p.image}" alt="${esc(p.name)}" loading="lazy" width="400" height="400">
+          <img src="${p.thumb || p.image}" alt="${esc(p.name)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="480" height="480">
         </a>
         <button type="button" class="quick-view" data-quick="${p.id}">${icon('eye')}Quick view</button>
       </div>
@@ -660,6 +679,9 @@
 
   /* ---------- Boot ---------- */
   window.MW ={ DATA, SHOP, Cart, Wish, Account, inr, byId, catOf, fromPrice, defaultOpt, priceFor, stars, esc, icon, productCard, toast, openPanel, closePanels, openQuickView, reveal, bumpCount };
+  // A soft shimmer sits behind each product photo until it has loaded.
+  ['load', 'error'].forEach(ev => document.addEventListener(ev, e => { const m = e.target.closest && e.target.closest('.product__media'); if (m) m.classList.add('is-loaded'); }, true));
+
   document.addEventListener('DOMContentLoaded', () => {
     injectSprite();
     mountLayout();

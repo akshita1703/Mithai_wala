@@ -233,8 +233,8 @@ ID,Type,SKU,Name,Parent,Published,Is featured?,Visibility in catalog,Short descr
 ,variation,MW-MALAI-KULFI-4PACK,Malai Kulfi - 4 pack,MW-MALAI-KULFI,1,0,visible,,,1,16,,,,Pack,4 pack,,0,
 ,variation,MW-MALAI-KULFI-8PACK,Malai Kulfi - 8 pack,MW-MALAI-KULFI,1,0,visible,,,1,32,,,,Pack,8 pack,,0,
 ,variable,MW-BADAM-PISTA-KULFI,Badam Pista Kulfi,,1,0,visible,"Rich kulfi with almonds (badam) and pistachios, made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/badam-pista-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
-,variation,MW-BADAM-PISTA-KULFI-4PACK,Badam Pista Kulfi - 4 pack,MW-BADAM-PISTA-KULFI,1,0,visible,,,1,22,,,,Pack,4 pack,,0,
-,variation,MW-BADAM-PISTA-KULFI-8PACK,Badam Pista Kulfi - 8 pack,MW-BADAM-PISTA-KULFI,1,0,visible,,,1,44,,,,Pack,8 pack,,0,
+,variation,MW-BADAM-PISTA-KULFI-4PACK,Badam Pista Kulfi - 4 pack,MW-BADAM-PISTA-KULFI,1,0,visible,,,1,16,,,,Pack,4 pack,,0,
+,variation,MW-BADAM-PISTA-KULFI-8PACK,Badam Pista Kulfi - 8 pack,MW-BADAM-PISTA-KULFI,1,0,visible,,,1,32,,,,Pack,8 pack,,0,
 ,variable,MW-KESAR-PISTA-KULFI,Kesar Pista Kulfi,,1,0,visible,"Saffron kulfi with pistachio, made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/kesar-pista-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
 ,variation,MW-KESAR-PISTA-KULFI-4PACK,Kesar Pista Kulfi - 4 pack,MW-KESAR-PISTA-KULFI,1,0,visible,,,1,16,,,,Pack,4 pack,,0,
 ,variation,MW-KESAR-PISTA-KULFI-8PACK,Kesar Pista Kulfi - 8 pack,MW-KESAR-PISTA-KULFI,1,0,visible,,,1,32,,,,Pack,8 pack,,0,

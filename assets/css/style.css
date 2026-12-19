@@ -1169,3 +1169,36 @@ li.product:hover .quick-view, .quick-view:focus-visible { opacity: 1; transform:
   .banner--nz::before { background: linear-gradient(180deg, rgba(62, 12, 20, 0) 55%, rgba(62, 12, 20, .9) 100%); bottom: auto; height: 100%; display: none; }
   .banner--nz .banner__copy { order: 1; max-width: none; }
 }
+
+/* =========================================================
+   25. Product photo placeholder + city-wise footer addresses
+   ========================================================= */
+.product__media:not(.is-loaded) { background: linear-gradient(100deg, #F3E6C9 30%, #FFF8E8 50%, #F3E6C9 70%); background-size: 220% 100%; animation: photoShimmer 1.5s ease-in-out infinite; }
+.product__media:not(.is-loaded) img { color: transparent; }
+@keyframes photoShimmer { from { background-position: 130% 0; } to { background-position: -90% 0; } }
+
+.footer-stores { display: grid; grid-template-columns: repeat(7, 1fr); gap: 26px 40px; padding-top: 44px; padding-bottom: 50px; border-top: 1px solid rgba(228, 199, 126, .18); }
+.footer-stores h4 { grid-column: 1 / -1; margin: 0; }
+.footer-city:nth-of-type(1) { grid-column: span 4; }
+.footer-city:nth-of-type(2) { grid-column: span 2; }
+.footer-city h5 { margin: 0 0 14px; font: 500 1.35rem/1.2 var(--f-display); color: var(--cream); }
+.site-footer .footer-city ul { gap: 18px 26px; font-size: 13.5px; line-height: 1.5; }
+.site-footer .footer-city:nth-of-type(1) ul { grid-template-columns: repeat(2, 1fr); }
+.footer-city li > * { display: block; }
+.footer-city b { font-weight: 600; color: var(--gold-light); }
+.footer-city .footer-tel { width: fit-content; color: var(--cream); border-bottom: 1px dotted var(--gold); }
+@media (max-width: 1000px) {
+  .footer-stores { grid-template-columns: 1fr 1fr; }
+  .footer-city:nth-of-type(1) { grid-column: 1 / -1; }
+  .footer-city:nth-of-type(2) { grid-column: auto; }
+}
+@media (max-width: 600px) {
+  .footer-stores { grid-template-columns: 1fr; }
+  .site-footer .footer-city:nth-of-type(1) ul { grid-template-columns: 1fr; }
+  .footer-city .footer-tel { padding: 4px 0; }
+}
+.store { scroll-margin-top: 140px; }
+@media (max-width: 920px) {
+  .visit > div, .newsletter input { min-width: 0; } /* keeps the newsletter box inside small screens */
+  .main-nav .main-nav__head .icon-btn { background: var(--cream); border-radius: 50%; }
+}

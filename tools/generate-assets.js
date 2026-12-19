@@ -454,10 +454,9 @@ const products = [
   P('cashews-masala', 'Masala Cashews', 'namkeen', 35, 'kaju', 'Whole cashews roasted with masala.', { featured: true }),
   // Kulfi (menu price $4 each)
   P('malai-kulfi', 'Malai Kulfi', 'kulfi', 4, 'kulfi-malai', 'Creamy, classic kulfi made with NZ milk and set on a stick.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
-  // Badam Pista Kulfi is on the Henderson ordering menu (appstation.co.nz/mithiawala-henderson): $5.80 there, which carries the app's 5% mark-up.
-  P('badam-pista-kulfi', 'Badam Pista Kulfi', 'kulfi', 5.5, 'kulfi-pista', 'Rich kulfi with almonds (badam) and pistachios, made with NZ milk and set on a stick.', { prices: [['4 pack', 22], ['8 pack', 44]] }),
+  P('badam-pista-kulfi', 'Badam Pista Kulfi', 'kulfi', 4, 'kulfi-pista', 'Rich kulfi with almonds (badam) and pistachios, made with NZ milk and set on a stick.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
   P('kesar-pista-kulfi', 'Kesar Pista Kulfi', 'kulfi', 4, 'kulfi-kesar', 'Saffron kulfi with pistachio, made with NZ milk and set on a stick.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
-  // Mango Kulfi added at the client's request (round 2). Price assumed the same as malai kulfi: confirm with the client.
+  // Mango Kulfi added at the client's request (round 2). All kulfi are $4.00 each, confirmed by the client on 19 Dec 2026.
   P('mango-kulfi', 'Mango Kulfi', 'kulfi', 4, 'kulfi-mango', 'Creamy kulfi with ripe mango pulp, made with NZ milk and set on a stick.', { badge: 'New', prices: [['4 pack', 16], ['8 pack', 32]] }),
   // Gift boxes
   // Gift boxes: sizes and prices from the "Mithai Boxes" menu on the Henderson ordering site, less its 5% app mark-up
@@ -487,10 +486,11 @@ categories.forEach((c, i) => write(`assets/images/categories/${c.slug}.svg`, pro
 products.forEach((p, i) => write(`assets/images/products/${p.id}.svg`, productScene(p.art, p.bg, 200 + i)));
 
 const photo = (name, fallback) => fs.existsSync(path.join(IMG, 'photos', name + '.jpg')) ? `assets/images/photos/${name}.jpg` : fallback;
+const thumb = name => fs.existsSync(path.join(IMG, 'photos', 'thumbs', name + '.jpg')) ? `assets/images/photos/thumbs/${name}.jpg` : null;
 const shopData = {
   categories: categories.map(({ slug, name, blurb }) => ({ slug, name, blurb, image: photo('cat-' + slug, `assets/images/categories/${slug}.svg`), illustration: `assets/images/categories/${slug}.svg` })),
   products: products.map(p => ({
-    id: p.id, name: p.name, category: p.cat, price: p.price, image: photo(p.id, `assets/images/products/${p.id}.svg`), illustration: `assets/images/products/${p.id}.svg`,
+    id: p.id, name: p.name, category: p.cat, price: p.price, image: photo(p.id, `assets/images/products/${p.id}.svg`), thumb: thumb(p.id), illustration: `assets/images/products/${p.id}.svg`,
     short: p.short, description: DESC[p.cat] || BASE, shelfLife: SHELF[p.cat],
     badge: p.badge || null, featured: !!p.featured, perKg: p.prices ? null : p.price,
     options: p.prices ? { label: p.cat === 'gift-boxes' ? 'Size' : 'Pack', values: p.prices.map(([l, v]) => ({ label: l, price: v })) }

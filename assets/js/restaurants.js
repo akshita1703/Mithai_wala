@@ -1,5 +1,5 @@
 /* Mithaiwala restaurants: store list, live Google Maps and Google reviews.
-   Addresses, phone numbers, ratings and review counts were read from each store's
+   Ratings and review counts were read from each store's
    public Google Business Profile on 16 Dec 2026. Ratings change over time: refresh
    them before launch, or set SHOW_RATINGS to false to hide the star ratings.
    Testimonials are short, unedited excerpts of real 5-star Google reviews, credited
@@ -8,18 +8,19 @@
   const SHOW_RATINGS = true;
   const RATINGS_AS_OF = 'December 2026';
 
+  // Addresses and phone numbers come from SHOP.stores in main.js.
   const STORES = [
-    { id: 'k-road', city: 'Auckland', name: 'K Road', area: 'Auckland CBD', gname: 'Mithaiwala K ROAD', address: '256 Karangahape Road, Auckland CBD, Auckland 1010', phone: '+64 9 379 7722', rating: 3.8, reviews: 593 },
-    { id: 'sandringham', city: 'Auckland', name: 'Sandringham', area: 'Sandringham Road', gname: 'Mithaiwala Indian Vegetarian Restaurant', address: '685 Sandringham Road, Wesley, Auckland 1041', phone: '+64 9 620 0117', rating: 3.5, reviews: 1269 },
-    { id: 'north-shore', city: 'Auckland', name: 'North Shore', area: 'Glenfield', gname: 'Mithaiwala North Shore', address: '75 Porana Road, Glenfield, Auckland 0627', phone: '+64 9 443 8288', rating: 4.2, reviews: 165 },
-    { id: 'henderson', city: 'Auckland', name: 'Henderson', area: 'West Auckland', gname: 'Mithaiwala Henderson', address: '7/254 Lincoln Road, Henderson, Auckland 0610', phone: '+64 9 948 0670', rating: 4.0, reviews: 157, order: 'https://appstation.co.nz/mithiawala-henderson' },
-    { id: 'flat-bush', city: 'Auckland', name: 'Flat Bush', area: 'Chapel Road', gname: 'Mithaiwala Chapel Road', address: '136 Chapel Road, Flat Bush, Auckland 2016', phone: '+64 9 271 0190', rating: 4.5, reviews: 156 },
-    { id: 'manurewa', city: 'Auckland', name: 'Manurewa', area: 'South Auckland', gname: 'Mithaiwala Manurewa', address: '159 Great South Road, Manurewa, Auckland 2102', phone: '+64 9 267 5202', rating: 3.6, reviews: 975 },
-    { id: 'papakura', city: 'Auckland', name: 'Papakura', area: 'South Auckland', gname: 'Mithaiwala Papakura', address: '223 Great South Road, Papakura, Auckland 2110', phone: '+64 9 558 5493', rating: 3.8, reviews: 218 },
-    { id: 'frankton', city: 'Hamilton', name: 'Frankton', area: 'Hamilton West', gname: 'Mithaiwala Frankton, Hamilton', address: '85C Greenwood Street, Frankton, Hamilton 3204', phone: '+64 7 847 5671', rating: 3.9, reviews: 1192 },
-    { id: 'five-cross-roads', city: 'Hamilton', name: 'Five Cross Roads', area: 'Enderley', gname: 'Mithaiwala Five Cross Roads', address: '8/12 Fifth Avenue, Enderley, Hamilton 3214', phone: '+64 7 560 1188', rating: 4.2, reviews: 261 },
-    { id: 'tauranga', city: 'Tauranga', name: 'Tauranga', area: 'Greerton', gname: 'Mithaiwala Tauranga', address: '198 Chadwick Road, Greerton, Tauranga 3112', phone: '+64 7 571 0196', rating: 4.1, reviews: 171 },
-  ];
+    { id: 'k-road', city: 'Auckland', name: 'K Road', area: 'Auckland CBD', gname: 'Mithaiwala K ROAD', rating: 3.8, reviews: 593 },
+    { id: 'sandringham', city: 'Auckland', name: 'Sandringham', area: 'Sandringham Road', gname: 'Mithaiwala Indian Vegetarian Restaurant', rating: 3.5, reviews: 1269 },
+    { id: 'north-shore', city: 'Auckland', name: 'North Shore', area: 'Glenfield', gname: 'Mithaiwala North Shore', rating: 4.2, reviews: 165 },
+    { id: 'henderson', city: 'Auckland', name: 'Henderson', area: 'West Auckland', gname: 'Mithaiwala Henderson', rating: 4.0, reviews: 157, order: 'https://appstation.co.nz/mithiawala-henderson' },
+    { id: 'flat-bush', city: 'Auckland', name: 'Flat Bush', area: 'Chapel Road', gname: 'Mithaiwala Chapel Road', rating: 4.5, reviews: 156 },
+    { id: 'manurewa', city: 'Auckland', name: 'Manurewa', area: 'South Auckland', gname: 'Mithaiwala Manurewa', rating: 3.6, reviews: 975 },
+    { id: 'papakura', city: 'Auckland', name: 'Papakura', area: 'South Auckland', gname: 'Mithaiwala Papakura', rating: 3.8, reviews: 218 },
+    { id: 'frankton', city: 'Hamilton', name: 'Frankton', area: 'Hamilton West', gname: 'Mithaiwala Frankton, Hamilton', rating: 3.9, reviews: 1192 },
+    { id: 'five-cross-roads', city: 'Hamilton', name: 'Five Cross Roads', area: 'Enderley', gname: 'Mithaiwala Five Cross Roads', rating: 4.2, reviews: 261 },
+    { id: 'tauranga', city: 'Tauranga', name: 'Tauranga', area: 'Greerton', gname: 'Mithaiwala Tauranga', rating: 4.1, reviews: 171 },
+  ].map(s => ({ ...window.MW.SHOP.stores.find(x => x.id === s.id), ...s }));
 
   const REVIEWS = [
     { store: 'henderson', who: 'Manjit S.', text: 'We ordered food for 30 people, and there was more than enough for everyone. The food was delicious, fresh and prepared with great care.' },
@@ -138,6 +139,10 @@
   document.querySelectorAll('[data-bigmap-root]').forEach(renderBigMap);
   document.querySelectorAll('[data-ratings-asof]').forEach(el => { el.textContent = RATINGS_AS_OF; });
   window.MW_STORES = STORES;
+
+  // Links such as restaurants.html#tauranga arrive before the cards exist, so go there once they do.
+  const target = location.hash && document.querySelector('.store' + CSS.escape(location.hash).replace('\\#', '#'));
+  if (target) window.addEventListener('load', () => target.scrollIntoView());
   // Fade in the cards added above (main.js only watches what was on the page at load).
   const fresh = document.querySelectorAll('.store.reveal, .g-review.reveal');
   if (!('IntersectionObserver' in window)) fresh.forEach(el => el.classList.add('is-in'));
