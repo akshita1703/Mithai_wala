@@ -214,7 +214,11 @@
       const active = href === here || (href === 'shop.html' && here === 'shop.html' && !location.search.includes('namkeen')) || (href.includes('namkeen') && location.search.includes('namkeen'));
       return `<li><a href="${href}" class="${active ? 'is-active' : ''}">${label}</a></li>`;
     });
-    const left = navHtml.slice(0, 4).join(''), right = navHtml.slice(4).join('');
+    const left = navHtml.slice(0, 4).join('');
+    // Right side: Restaurants and Our Menu share one dropdown, so both sides of the logo carry the same weight.
+    const inRestaurants = ['restaurants.html', 'restaurant-menu.html'].includes(here);
+    const right = `<li class="has-sub"><a href="restaurants.html" class="${inRestaurants ? 'is-active' : ''}" aria-haspopup="true">Restaurants<svg class="sub-caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      <ul class="sub-menu"><li><a href="restaurants.html">Our restaurants</a></li><li><a href="restaurant-menu.html">Our menu</a></li></ul></li>` + navHtml[6];
     return `
     <div class="announce" role="region" aria-label="Announcements"><div class="announce__track">
       <span>No Mithaiwala near you? We deliver sweets &amp; namkeen across New Zealand</span>
@@ -239,7 +243,7 @@
         </div>
         <a href="index.html" class="brand" aria-label="${SHOP.name} home">
           <img class="brand__logo" src="assets/images/brand/mithaiwala-logo.svg" alt="${SHOP.name}, fine art confectionery" width="144" height="62">
-          <span class="brand__tag">MADE IN<br>NEW ZEALAND</span>
+          <span class="brand__tag">MADE IN NEW ZEALAND</span>
         </a>
         <div class="header-actions">
           <nav class="main-nav main-nav--right" aria-label="Secondary" style="margin-right:8px"><ul>${right}</ul></nav>
@@ -292,7 +296,7 @@
         ${SHOP.restaurants.map(r => `<section class="footer-city"><h5>${r.city}</h5><ul>${SHOP.stores.filter(s => s.city === r.city).map(s => `<li><a href="restaurants.html#${s.id}"><b>${s.name}</b></a><span>${s.address}</span><a class="footer-tel" href="tel:${s.phone.replace(/\s/g, '')}">${s.phone.replace('+64 ', '0')}</a></li>`).join('')}</ul></section>`).join('')}
       </div>
       <div class="wrap footer-bottom">
-        <span>© ${new Date().getFullYear()} ${SHOP.name}. Made with ghee &amp; love.</span>
+        <span>© ${new Date().getFullYear()} ${SHOP.name}. Made with ghee &amp; love. <span class="footer-credit">Designed by <a href="https://creativebit.in/" target="_blank" rel="noopener">CreativeBit</a></span></span>
         <div class="pay-list"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>APPLE PAY</span><span>GOOGLE PAY</span></div>
       </div>
     </footer>
@@ -322,7 +326,7 @@
       if (mq.matches) {
         if (!mainNav.querySelector('.is-clone')) {
           const extra = ['<a href="account.html">My account</a>', '<a href="wishlist.html">Wishlist</a>'].map(h => Object.assign(document.createElement('li'), { innerHTML: h }));
-          [...[...rightItems.children].map(li => li.cloneNode(true)), ...extra].forEach(li => { li.classList.add('is-clone'); mainNav.appendChild(li); });
+          [...[...rightItems.children].flatMap(li => li.classList.contains('has-sub') ? [...li.querySelectorAll('.sub-menu > li')] : [li]).map(li => li.cloneNode(true)), ...extra].forEach(li => { li.classList.add('is-clone'); mainNav.appendChild(li); });
         }
         right.style.display = 'none';
       } else { mainNav.querySelectorAll('.is-clone').forEach(li => li.remove()); right.style.display = ''; }

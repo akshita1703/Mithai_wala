@@ -1202,3 +1202,39 @@ li.product:hover .quick-view, .quick-view:focus-visible { opacity: 1; transform:
   .visit > div, .newsletter input { min-width: 0; } /* keeps the newsletter box inside small screens */
   .main-nav .main-nav__head .icon-btn { background: var(--cream); border-radius: 50%; }
 }
+
+/* =========================================================
+   26. Balanced header, big screens, designer credit
+   ========================================================= */
+/* Logo with its tag underneath, so the logo sits in the true centre. */
+.site-header .brand { flex-direction: column; gap: 5px; }
+.brand > .brand__tag { padding-left: 0; border-left: 0; line-height: 1; font-size: 8.5px; letter-spacing: .34em; margin-right: -.34em; white-space: nowrap; }
+.site-header.is-scrolled .brand > .brand__tag { font-size: 8px; }
+.main-nav--right { margin-right: 14px !important; }
+
+/* Restaurants dropdown */
+.main-nav--right ul { align-items: center; }
+.main-nav .has-sub { position: relative; }
+.main-nav .has-sub > a { display: inline-flex; align-items: center; gap: 7px; }
+.sub-caret { width: 10px; height: 6px; transition: transform .3s var(--ease); }
+.main-nav .sub-menu { position: absolute; top: 100%; left: 50%; z-index: 5; display: grid; gap: 0; min-width: 210px; padding: 18px 0 0; opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: opacity .25s, transform .25s var(--ease), visibility .25s; }
+.main-nav .sub-menu::before { content: ""; position: absolute; inset: 10px 0 0; z-index: -1; background: var(--cream); border: 1px solid var(--line); border-top: 2px solid var(--gold); border-radius: 6px; box-shadow: 0 22px 40px -24px rgba(62, 12, 20, .55); }
+.main-nav .sub-menu a { display: block; padding: 12px 22px; letter-spacing: .1em; font-size: 12.5px; }
+.main-nav .sub-menu li + li a { border-top: 1px solid var(--line); margin: 0 12px; padding-inline: 10px; }
+.main-nav .sub-menu li:first-child a { margin: 0 12px; padding-inline: 10px; }
+.main-nav .sub-menu a::after { display: none; }
+.main-nav .sub-menu a:hover { color: var(--terracotta); }
+.main-nav .has-sub:hover .sub-menu, .main-nav .has-sub:focus-within .sub-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.main-nav .has-sub:hover .sub-caret, .main-nav .has-sub:focus-within .sub-caret { transform: rotate(180deg); }
+
+/* Designer credit */
+.footer-credit { margin-left: 10px; padding-left: 12px; border-left: 1px solid rgba(228, 199, 126, .3); white-space: nowrap; }
+.footer-credit a { color: var(--gold-light); border-bottom: 1px dotted var(--gold); }
+@media (max-width: 600px) { .footer-credit { display: block; margin: 8px 0 0; padding: 0; border: 0; } }
+
+/* Big monitors and TVs: a wider page, then everything scaled up so text stays readable from a distance. */
+@media (min-width: 1241px) { .main-nav:not(.main-nav--right) ul { gap: 38px; } }
+@media (min-width: 1600px) { :root { --wrap: 1440px; } }
+@media (min-width: 2200px) { html { zoom: 1.25; } }
+@media (min-width: 2700px) { html { zoom: 1.5; } }
+@media (min-width: 3300px) { html { zoom: 1.8; } }
