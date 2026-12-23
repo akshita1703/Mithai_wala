@@ -34,6 +34,10 @@
       { id: 'five-cross-roads', city: 'Hamilton', name: 'Five Cross Roads', address: '8/12 Fifth Avenue, Enderley, Hamilton 3214', phone: '+64 7 560 1188' },
       { id: 'tauranga', city: 'Tauranga', name: 'Tauranga', address: '198 Chadwick Road, Greerton, Tauranga 3112', phone: '+64 7 571 0196' },
     ],
+    // Delivery minimums from the client (23 Dec 2026): sweets by weight, namkeen by packet.
+    minSweetsKg: 2, minNamkeenPacks: 3,
+    sweetCats: ['ladoo', 'barfi', 'bengali', 'dry-fruit', 'peda-halwa'],
+    damageNote: 'Sweets can get damaged during delivery, and we are not responsible for any damage in transit.',
     freeShipAt: 80,
     shipFee: 10,
     coupons: { MITHAI10: { type: 'pct', value: 10, label: '10% off' }, FESTIVE20: { type: 'flat', value: 20, min: 150, label: '$20 off above $150' } },
@@ -138,6 +142,26 @@
       return { ok: true, msg: `Coupon ${code} applied — ${c.label}.` };
     },
     removeCoupon() { localStorage.removeItem('mw_coupon'); document.dispatchEvent(new CustomEvent('cart:change')); },
+    // Returns what is still needed for delivery, e.g. ['Add 0.5 kg more sweets ...'], or [] when the order can go.
+    minimums() {
+      let kg = 0, packs = 0, hasSweets = false, hasNamkeen = false;
+      this.lines().forEach(l => {
+        if (SHOP.sweetCats.includes(l.product.category)) {
+          hasSweets = true;
+          const m = /([\d.]+)\s*(kg|g)/i.exec(l.option || '');
+          if (m) kg += (m[2].toLowerCase() === 'kg' ? +m[1] : +m[1] / 1000) * l.qty;
+        } else if (l.product.category === 'namkeen') {
+          hasNamkeen = true;
+          const m = /^(\d+)\s*packs?/i.exec(l.option || '');
+          packs += (m ? +m[1] : 1) * l.qty;
+        }
+      });
+      const kgFmt = n => (Math.round(n * 100) / 100) + ' kg';
+      const out = [];
+      if (hasSweets && kg < SHOP.minSweetsKg - 1e-9) out.push(`Sweets: minimum ${SHOP.minSweetsKg} kg for delivery. You have ${kgFmt(kg)}, so add ${kgFmt(SHOP.minSweetsKg - kg)} more.`);
+      if (hasNamkeen && packs < SHOP.minNamkeenPacks) out.push(`Namkeen: minimum ${SHOP.minNamkeenPacks} packets for delivery. You have ${packs}, so add ${SHOP.minNamkeenPacks - packs} more.`);
+      return out;
+    },
     totals() {
       const sub = this.subtotal();
       let discount = 0; const code = this.coupon();
@@ -378,10 +402,15 @@
         <button class="remove" data-remove="${l.key}" aria-label="Remove ${esc(l.product.name)}">${icon('trash')}</button>
       </div>`).join('');
     const t = Cart.totals();
-    foot.innerHTML = `${shipMeter(t.sub)}
+    const need = Cart.minimums();
+    foot.innerHTML = `${shipMeter(t.sub)}${minNotice(need)}
       <div class="row"><span>Subtotal</span><strong>${inr(t.sub)}</strong></div>
-      <a href="checkout.html" class="btn btn--block">Checkout ${icon('arrow')}</a>
+      ${need.length ? '' : `<a href="checkout.html" class="btn btn--block">Checkout ${icon('arrow')}</a>`}
       <a href="cart.html" class="btn btn--ghost btn--block">View cart</a>`;
+  }
+
+  function minNotice(need) {
+    return need.length ? `<div class="min-notice" role="status"><b>Minimum order for delivery</b>${need.map(n => `<p>${esc(n)}</p>`).join('')}</div>` : '';
   }
 
   /* ---------- Toast ---------- */
@@ -682,7 +711,7 @@
   }
 
   /* ---------- Boot ---------- */
-  window.MW ={ DATA, SHOP, Cart, Wish, Account, inr, byId, catOf, fromPrice, defaultOpt, priceFor, stars, esc, icon, productCard, toast, openPanel, closePanels, openQuickView, reveal, bumpCount };
+  window.MW = { minNotice, DATA, SHOP, Cart, Wish, Account, inr, byId, catOf, fromPrice, defaultOpt, priceFor, stars, esc, icon, productCard, toast, openPanel, closePanels, openQuickView, reveal, bumpCount };
   // A soft shimmer sits behind each product photo until it has loaded.
   ['load', 'error'].forEach(ev => document.addEventListener(ev, e => { const m = e.target.closest && e.target.closest('.product__media'); if (m) m.classList.add('is-loaded'); }, true));
 

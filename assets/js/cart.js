@@ -1,6 +1,6 @@
 /* Cart page + checkout page. Both share the cart store from main.js. */
 document.addEventListener('mw:ready', () => {
-  const { Cart, Account, inr, esc, icon, SHOP, toast, catOf } = window.MW;
+  const { Cart, Account, inr, esc, icon, SHOP, toast, catOf, minNotice } = window.MW;
   const $ = s => document.querySelector(s);
 
   const totalsRows = t => `
@@ -48,7 +48,9 @@ document.addEventListener('mw:ready', () => {
           <h2>Cart totals</h2>
           ${t.sub < SHOP.freeShipAt ? `<p class="form-note" style="text-align:center">Add <b>${inr(SHOP.freeShipAt - t.sub)}</b> more for free delivery.</p>` : ''}
           <table class="totals-table">${totalsRows(t)}</table>
-          <a href="checkout.html" class="btn btn--block checkout-button">Proceed to checkout ${icon('arrow')}</a>
+          ${minNotice(Cart.minimums())}
+          ${Cart.minimums().length ? '' : `<a href="checkout.html" class="btn btn--block checkout-button">Proceed to checkout ${icon('arrow')}</a>`}
+          <p class="form-note damage-note">${esc(SHOP.damageNote)}</p>
         </div></div>
       </div>`;
     $('[data-apply-coupon]').addEventListener('click', () => {
@@ -73,6 +75,7 @@ document.addEventListener('mw:ready', () => {
     $('[data-review-items]').innerHTML = lines.map(l => `
       <div class="review-item"><img src="${l.product.image}" alt="" width="54" height="54"><div><b>${esc(l.product.name)}</b><small style="color:var(--muted)">${l.option ? esc(l.option) + ' · ' : ''}× ${l.qty}</small></div><span>${inr(l.total)}</span></div>`).join('');
     $('[data-review-totals]').innerHTML = totalsRows(Cart.totals());
+    const mn = $('[data-min-notice]'); if (mn) mn.innerHTML = minNotice(Cart.minimums());
     return true;
   }
   if (!renderReview()) return;
@@ -129,6 +132,8 @@ document.addEventListener('mw:ready', () => {
     });
     if (!ok) { toast('Please check the highlighted fields'); const first = form.querySelector('.invalid input, .invalid select'); first && first.focus(); return; }
     if (!form.elements.terms.checked) { toast('Please accept the terms to continue'); return; }
+    const need = Cart.minimums();
+    if (need.length) { toast(need[0]); $('[data-min-notice]').scrollIntoView({ block: 'center' }); return; }
     const pm = form.elements.payment_method.value;
     const t = Cart.totals();
 

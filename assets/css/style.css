@@ -1238,3 +1238,11 @@ li.product:hover .quick-view, .quick-view:focus-visible { opacity: 1; transform:
 @media (min-width: 2200px) { html { zoom: 1.25; } }
 @media (min-width: 2700px) { html { zoom: 1.5; } }
 @media (min-width: 3300px) { html { zoom: 1.8; } }
+
+/* 27. Delivery minimums and damage note */
+.min-notice { margin: 12px 0 16px; padding: 14px 16px; border: 1px solid rgba(181, 80, 46, .35); border-left: 3px solid var(--terracotta); border-radius: 6px; background: #FFF4EC; font-size: 13.5px; line-height: 1.5; color: var(--maroon); }
+.min-notice b { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--terracotta); }
+.min-notice p { margin: 0; }
+.min-notice p + p { margin-top: 4px; }
+.damage-note, .min-note { font-size: 12.5px; line-height: 1.5; }
+.min-note b { color: var(--maroon); font-weight: 600; }

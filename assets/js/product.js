@@ -1,6 +1,6 @@
 /* Single product page. Reads ?id=<product-id>. */
 document.addEventListener('mw:ready', () => {
-  const { DATA, Cart, inr, byId, catOf, defaultOpt, stars, esc, productCard, toast, openPanel, Wish } = window.MW;
+  const { SHOP, DATA, Cart, inr, byId, catOf, defaultOpt, stars, esc, productCard, toast, openPanel, Wish } = window.MW;
   const $ = s => document.querySelector(s);
   const id = new URLSearchParams(location.search).get('id');
   const p = byId(id) || DATA.products[0];
@@ -50,6 +50,11 @@ document.addEventListener('mw:ready', () => {
     }));
   }
   price();
+
+  // Delivery minimums for sweets and namkeen.
+  const mins = SHOP.sweetCats.includes(p.category) ? `Minimum ${SHOP.minSweetsKg} kg of sweets per delivery order.` : p.category === 'namkeen' ? `Minimum ${SHOP.minNamkeenPacks} packets of namkeen per delivery order.` : '';
+  const stock = document.querySelector('.stock-note');
+  if (stock) stock.insertAdjacentHTML('afterend', `<p class="form-note min-note">${mins ? `<b>${mins}</b> ` : ''}${SHOP.damageNote}</p>`);
 
   // Quantity + add to cart
   const qty = $('[data-qty]');
