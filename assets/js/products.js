@@ -2072,7 +2072,9 @@ window.MW_DATA = {
       "price": 25,
       "image": "assets/images/photos/kaju-barfi-gift-box.jpg",
       "thumb": "assets/images/photos/thumbs/kaju-barfi-gift-box.jpg",
-      "gallery": [],
+      "gallery": [
+        "assets/images/photos/kaju-barfi-gift-box-2.jpg"
+      ],
       "storeOnly": false,
       "short": "Our kaju barfi, packed in a Mithaiwala gift box.",
       "description": "Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian. For bulk or corporate gifting, contact us for a quote.",

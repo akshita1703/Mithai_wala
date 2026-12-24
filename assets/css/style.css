@@ -1262,3 +1262,9 @@ li.product:hover .quick-view, .quick-view:focus-visible { opacity: 1; transform:
 .store-only-box b { display: block; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--terracotta); }
 .store-only-box p { margin: 6px 0 14px; font-size: 14px; color: var(--maroon); }
 @media (max-width: 600px) { .store-only-tag { white-space: normal; text-align: center; font-size: 9.5px; letter-spacing: .06em; padding: 6px 8px; line-height: 1.2; } }
+
+/* 29. Restaurants CTA over a photo of the Mithaiwala dining room wall */
+.restaurants-cta--photo { position: relative; overflow: hidden; padding-block: 120px; background: var(--maroon-deep) url("../images/client/restaurant-wall.jpg") center 38% / cover no-repeat; }
+.restaurants-cta--photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(62, 12, 20, .94) 0%, rgba(62, 12, 20, .86) 45%, rgba(62, 12, 20, .45) 100%); }
+.restaurants-cta--photo > .wrap { position: relative; }
+@media (max-width: 1000px) { .restaurants-cta--photo { padding-block: 80px; } .restaurants-cta--photo::before { background: rgba(62, 12, 20, .84); } }
