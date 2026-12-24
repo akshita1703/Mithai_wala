@@ -410,19 +410,18 @@ const products = [
   P('cham-cham', 'Cham-Cham', 'bengali', 32, 'rasgulla', 'Oval chhena sweets, soft and lightly sweet.'),
   P('cham-cham-khoya', 'Cham-Cham with Khoya', 'bengali', 40, 'rasgulla', 'Cham-cham finished with khoya.'),
   P('jalebi', 'Jalebi', 'bengali', 25, 'jalebi', 'Crisp spirals soaked in syrup.', { featured: true }),
-  P('balusahi', 'Balusahi', 'bengali', 45, 'peda', 'Flaky, glazed balusahi.'),
+  P('balusahi', 'Balusahi', 'bengali', 40, 'peda', 'Flaky, glazed balusahi.'),
   // Kaju & dry fruit
   P('kaju-barfi', 'Kaju Barfi', 'dry-fruit', 45, 'katli', 'Smooth cashew barfi (kaju katli), cut into diamonds.', { featured: true }),
   P('kaju-kesar-barfi', 'Kaju Kesar Barfi', 'dry-fruit', 50, 'katli', 'Cashew barfi flavoured with saffron.'),
-  P('kaju-roll', 'Kaju Roll', 'dry-fruit', 50, 'katli', 'Rolled cashew sweet.'),
+  P('kaju-roll', 'Kaju Kesar Roll', 'dry-fruit', 50, 'katli', 'Rolled cashew sweet with a saffron (kesar) centre, finished with silver leaf.'),
   P('watermelon-kaju', 'Watermelon Kaju', 'dry-fruit', 50, 'katli', 'Cashew sweet shaped and coloured like little watermelon slices.', { featured: true }),
   P('badam-roll', 'Badam Roll', 'dry-fruit', 50, 'katli', 'Rolled almond sweet.'),
-  P('badam-barfi', 'Badam Barfi', 'dry-fruit', 50, 'katli', 'Almond barfi.'),
+  P('badam-barfi', 'Khoya Badam Barfi', 'dry-fruit', 50, 'katli', 'Soft khoya barfi topped with sliced almonds and pistachio.'),
   P('anjeer-barfi', 'Anjeer Barfi', 'dry-fruit', 50, 'anjeer', 'Rich fig barfi.'),
   // Peda, halwa & more
   P('white-peda', 'White Peda', 'peda-halwa', 40, 'peda', 'Classic milk peda, soft and lightly sweet.'),
   P('kesar-peda', 'Kesar Peda', 'peda-halwa', 40, 'peda', 'Milk peda flavoured with saffron.'),
-  P('sohan-halwa', 'Sohan Halwa', 'peda-halwa', 35, 'mysore', 'Dense, chewy sohan halwa with nuts.'),
   P('karachi-halwa', 'Karachi Halwa', 'peda-halwa', 35, 'kalakand', 'Glossy, chewy Karachi halwa with nuts.'),
   P('patisa', 'Patisa', 'peda-halwa', 35, 'soan', 'Flaky, layered patisa that melts on the tongue.'),
   P('petha', 'Petha', 'peda-halwa', 30, 'kalakand', 'Translucent ash-gourd petha.', { featured: true }),
@@ -443,14 +442,14 @@ const products = [
   P('gol-mathri', 'Gol Mathri', 'namkeen', 25, 'bhujia', 'Classic round mathri.'),
   P('tikoni-mathri', 'Tikoni Mathri', 'namkeen', 25, 'bhujia', 'Triangle (tikoni) mathri.'),
   P('karela-mathri', 'Karela Mathri', 'namkeen', 25, 'bhujia', 'Mathri twisted into karela shapes.'),
-  P('mini-samosa', 'Mini Samosa', 'namkeen', 20, 'bhujia', 'Bite-size crisp samosas for snacking.'),
-  P('mini-kachori', 'Mini Kachori', 'namkeen', 20, 'bhujia', 'Bite-size crisp kachoris.'),
   P('bhakar-badi', 'Bhakar Badi', 'namkeen', 20, 'bhujia', 'Spiced, rolled bhakarwadi.'),
   P('masala-peas', 'Masala Green Peas', 'namkeen', 20, 'kaju', 'Crunchy roasted green peas with spices.'),
   P('peanuts-salted', 'Salted Peanuts', 'namkeen', 20, 'kaju', 'Roasted, salted peanuts.'),
   P('masala-peanuts', 'Masala Peanuts', 'namkeen', 20, 'kaju', 'Spice-coated, crunchy peanuts.'),
   P('almonds-masala', 'Masala Almonds', 'namkeen', 35, 'kaju', 'Roasted almonds tossed in masala.'),
   P('cashews-salted', 'Salted Cashews', 'namkeen', 35, 'kaju', 'Roasted, salted whole cashews.'),
+  // Added at the client's request (24 Dec 2026). Price assumed the same as the other cashews: confirm with the client.
+  P('salt-pepper-kaju', 'Salt & Pepper Kaju', 'namkeen', 35, 'kaju', 'Roasted whole cashews tossed with salt and cracked black pepper.'),
   P('cashews-masala', 'Masala Cashews', 'namkeen', 35, 'kaju', 'Whole cashews roasted with masala.', { featured: true }),
   // Kulfi (menu price $4 each)
   P('malai-kulfi', 'Malai Kulfi', 'kulfi', 4, 'kulfi-malai', 'Creamy, classic kulfi made with NZ milk and set on a stick.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
@@ -470,7 +469,7 @@ const WEIGHTS = [['250 g', .25], ['500 g', .5], ['1 kg', 1]];
 const BASE = 'Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.';
 const DESC = {
   'namkeen': 'Made fresh in New Zealand using ingredients bought here in New Zealand, then packed fresh so it travels well to any town in the country. 100% vegetarian.',
-  'kulfi': 'Made with NZ milk and kept frozen. 100% vegetarian.',
+  'kulfi': 'Made with NZ milk and kept frozen. 100% vegetarian. Available in store only: kulfi cannot be delivered.',
   'gift-boxes': BASE + ' For bulk or corporate gifting, contact us for a quote.',
 };
 // Shelf life is a guide only. Confirm with the kitchen before launch.
@@ -490,7 +489,9 @@ const thumb = name => fs.existsSync(path.join(IMG, 'photos', 'thumbs', name + '.
 const shopData = {
   categories: categories.map(({ slug, name, blurb }) => ({ slug, name, blurb, image: photo('cat-' + slug, `assets/images/categories/${slug}.svg`), illustration: `assets/images/categories/${slug}.svg` })),
   products: products.map(p => ({
-    id: p.id, name: p.name, category: p.cat, price: p.price, image: photo(p.id, `assets/images/products/${p.id}.svg`), thumb: thumb(p.id), illustration: `assets/images/products/${p.id}.svg`,
+    id: p.id, name: p.name, category: p.cat, price: p.price, image: photo(p.id, `assets/images/products/${p.id}.svg`), thumb: thumb(p.id),
+    gallery: [2, 3, 4, 5].map(n => p.id + '-' + n).filter(n => fs.existsSync(path.join(IMG, 'photos', n + '.jpg'))).map(n => `assets/images/photos/${n}.jpg`),
+    storeOnly: p.cat === 'kulfi', // client, 24 Dec 2026: kulfi is sold in store only and cannot be delivered illustration: `assets/images/products/${p.id}.svg`,
     short: p.short, description: DESC[p.cat] || BASE, shelfLife: SHELF[p.cat],
     badge: p.badge || null, featured: !!p.featured, perKg: p.prices ? null : p.price,
     options: p.prices ? { label: p.cat === 'gift-boxes' ? 'Size' : 'Pack', values: p.prices.map(([l, v]) => ({ label: l, price: v })) }

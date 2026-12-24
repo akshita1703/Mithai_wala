@@ -1246,3 +1246,19 @@ li.product:hover .quick-view, .quick-view:focus-visible { opacity: 1; transform:
 .min-notice p + p { margin-top: 4px; }
 .damage-note, .min-note { font-size: 12.5px; line-height: 1.5; }
 .min-note b { color: var(--maroon); font-weight: 600; }
+
+/* 28. Bigger logo, guest checkout, kulfi in store only */
+.brand img { height: 78px; }
+.site-header__inner { height: 108px; }
+.site-header.is-scrolled .brand img { height: 60px; }
+.site-header.is-scrolled .site-header__inner { height: 84px; }
+@media (max-width: 920px) { .brand img { height: 56px; } .site-header__inner { height: 82px; } .site-header.is-scrolled .brand img { height: 48px; } .site-header.is-scrolled .site-header__inner { height: 70px; } }
+@media (max-width: 920px) { .menu-nav { top: 84px; } }
+.guest-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 30px; padding: 28px 32px; border: 1px dashed var(--gold); border-radius: 12px; background: var(--ivory, #FFFBF2); }
+.guest-card h2 { margin: 6px 0 6px; }
+.guest-card p { margin: 0; }
+.store-only-tag { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--terracotta); border: 1px solid rgba(181, 80, 46, .4); border-radius: 20px; padding: 7px 12px; white-space: nowrap; }
+.store-only-box { margin: 18px 0; padding: 18px 20px; border: 1px solid rgba(181, 80, 46, .35); border-left: 3px solid var(--terracotta); border-radius: 8px; background: #FFF4EC; }
+.store-only-box b { display: block; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--terracotta); }
+.store-only-box p { margin: 6px 0 14px; font-size: 14px; color: var(--maroon); }
+@media (max-width: 600px) { .store-only-tag { white-space: normal; text-align: center; font-size: 9.5px; letter-spacing: .06em; padding: 6px 8px; line-height: 1.2; } }

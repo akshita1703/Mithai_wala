@@ -10,7 +10,7 @@
   const SHOP = {
     name: 'Mithaiwala',
     // Main number shown in the footer: the Manurewa restaurant, first on the client's list. Email is still to be confirmed.
-    phone: '+64 9 267 5202',
+    phone: '021 110 2714', // client's call-us number (24 Dec 2026)
     whatsapp: '', // add the client's WhatsApp number (digits only, e.g. 6421...) to show the icon
     email: 'orders@mithaiwala.co.nz',
     facebook: 'https://www.facebook.com/mithainewzealand',
@@ -89,6 +89,7 @@
 
   /* ---------- Formatting & lookups ---------- */
   // Prices are in New Zealand dollars (whole dollars show without cents).
+  const telOf = n => { const d = n.replace(/[^\d+]/g, ''); return d.startsWith('0') ? '+64' + d.slice(1) : d; };
   const inr = n => '$' + (Number.isInteger(+n) ? (+n).toLocaleString('en-NZ') : (+n).toLocaleString('en-NZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   const byId = id => DATA.products.find(p => p.id === id);
   const catOf = slug => DATA.categories.find(c => c.slug === slug) || { name: '', slug };
@@ -116,7 +117,7 @@
     },
     save(items) { localStorage.setItem(KEY, JSON.stringify(items)); document.dispatchEvent(new CustomEvent('cart:change')); },
     add(id, option, qty = 1) {
-      const p = byId(id); if (!p) return;
+      const p = byId(id); if (!p || p.storeOnly) return;
       const opt = option || (defaultOpt(p) && defaultOpt(p).label) || null;
       const items = this.items();
       const k = id + '|' + (opt || '');
@@ -128,7 +129,7 @@
     remove(k) { this.save(this.items().filter(i => i.key !== k)); },
     clear() { this.save([]); localStorage.removeItem('mw_coupon'); },
     lines() {
-      return this.items().map(i => { const p = byId(i.id); return p ? { ...i, product: p, price: priceFor(p, i.option), total: priceFor(p, i.option) * i.qty } : null; }).filter(Boolean);
+      return this.items().map(i => { const p = byId(i.id); return p && !p.storeOnly ? { ...i, product: p, price: priceFor(p, i.option), total: priceFor(p, i.option) * i.qty } : null; }).filter(Boolean);
     },
     count() { return this.items().reduce((s, i) => s + i.qty, 0); },
     subtotal() { return this.lines().reduce((s, l) => s + l.total, 0); },
@@ -312,7 +313,7 @@
           <li style="display:flex;gap:10px">${icon('pin')}<span>${SHOP.restaurants.map(r => `${r.city} (${r.count})`).join(' · ')}, New Zealand</span></li>
           <li style="display:flex;gap:10px">${icon('star')}<span>Price range <b>${SHOP.priceRange}</b></span></li>
           <li style="display:flex;gap:10px">${icon('clock')}<span>${SHOP.hours}</span></li>
-          <li style="display:flex;gap:10px">${icon('phone')}<a href="tel:${SHOP.phone.replace(/\s/g, '')}">${SHOP.phone}</a></li>
+          <li style="display:flex;gap:10px">${icon('phone')}<a href="tel:${telOf(SHOP.phone)}">${SHOP.phone}</a></li>
           <li style="display:flex;gap:10px">${icon('mail')}<a href="mailto:${SHOP.email}">${SHOP.email}</a></li></ul></div>
       </div>
       <div class="wrap footer-stores">
@@ -446,7 +447,7 @@
         ${opts}
         <div class="product__foot">
           <span class="price" data-price-el>${inr(d ? d.price : p.price)}${d ? `<small>/ ${esc(d.label)}</small>` : ''}</span>
-          <button type="button" class="button add_to_cart_button ajax_add_to_cart" data-add="${p.id}" data-option="${d ? esc(d.label) : ''}" aria-label="Add ${esc(p.name)} to cart">${ADD_LABEL}</button>
+          ${p.storeOnly ? `<a class="store-only-tag" href="restaurants.html">In store only</a>` : `<button type="button" class="button add_to_cart_button ajax_add_to_cart" data-add="${p.id}" data-option="${d ? esc(d.label) : ''}" aria-label="Add ${esc(p.name)} to cart">${ADD_LABEL}</button>`}
         </div>
       </div>
     </li>`;
@@ -493,19 +494,19 @@
           <p class="price" data-qv-price>${inr(d ? d.price : p.price)}${d ? `<small> / ${esc(d.label)}</small>` : ''}</p>
           <p class="qv__short">${esc(p.short)}</p>
           ${p.options ? `<div class="variations"><label>${esc(p.options.label)}</label><div class="chips">${p.options.values.map(v => `<button type="button" class="chip ${d && v.label === d.label ? 'is-active' : ''}" data-qv-opt="${esc(v.label)}" data-price="${v.price}">${esc(v.label)}</button>`).join('')}</div></div>` : ''}
-          <div class="cart-row">
+          ${p.storeOnly ? `<div class="store-only-box"><b>Available in store only</b><p>Kulfi cannot be delivered. Pick some up at any of our 10 restaurants.</p><a class="btn btn--block" href="restaurants.html">Find a restaurant</a></div>` : `<div class="cart-row">
             <div class="qty qty--lg"><button type="button" data-qv-step="-1" aria-label="Decrease quantity">${icon('minus')}</button><input type="number" value="1" min="1" max="99" aria-label="Quantity" data-qv-qty><button type="button" data-qv-step="1" aria-label="Increase quantity">${icon('plus')}</button></div>
             <button type="button" class="btn" data-qv-add>Add to cart ${icon('bag')}</button>
           </div>
           <div class="qv__row">
             <button type="button" class="btn btn--gold btn--block" data-qv-buy>${icon('bolt')} Buy it now</button>
             <button type="button" class="wish-btn wish-btn--inline ${Wish.has(p.id) ? 'is-on' : ''}" data-wish="${p.id}" aria-label="Toggle wishlist">${icon('heart')}</button>
-          </div>
+          </div>`}
           <a class="link-arrow" href="product.html?id=${p.id}">View full details ${icon('arrow')}</a>
         </div>
       </div>`;
     openPanel('.modal');
-    setTimeout(() => body.querySelector('[data-qv-add]').focus(), 50);
+    setTimeout(() => { const f = body.querySelector('[data-qv-add], .store-only-box a'); f && f.focus(); }, 50);
   }
   function qvState() {
     const qv = document.querySelector('[data-qv]');

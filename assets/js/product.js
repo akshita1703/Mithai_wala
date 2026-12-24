@@ -20,7 +20,7 @@ document.addEventListener('mw:ready', () => {
   wishBtn.classList.toggle('is-on', Wish.has(p.id)); wishBtn.querySelector('[data-wish-label]').textContent = Wish.has(p.id) ? 'Saved to wishlist' : 'Add to wishlist';
 
   // Gallery: product shot + category shot (replace with real photo angles later).
-  const shots = [...new Set([p.image, catOf(p.category).image, p.illustration].filter(Boolean))];
+  const shots = [...new Set([p.image, ...(p.gallery || []), catOf(p.category).image, p.illustration].filter(Boolean))];
   const main = $('[data-main-img]');
   const setShot = i => {
     main.src = shots[i]; main.alt = p.name;
@@ -54,14 +54,18 @@ document.addEventListener('mw:ready', () => {
   // Delivery minimums for sweets and namkeen.
   const mins = SHOP.sweetCats.includes(p.category) ? `Minimum ${SHOP.minSweetsKg} kg of sweets per delivery order.` : p.category === 'namkeen' ? `Minimum ${SHOP.minNamkeenPacks} packets of namkeen per delivery order.` : '';
   const stock = document.querySelector('.stock-note');
-  if (stock) stock.insertAdjacentHTML('afterend', `<p class="form-note min-note">${mins ? `<b>${mins}</b> ` : ''}${SHOP.damageNote}</p>`);
+  if (p.storeOnly) {
+    // Kulfi: sold in store only, so no cart buttons or delivery check.
+    document.querySelectorAll('.cart-row, [data-buy-now], [data-pincode]').forEach(el => { el.hidden = true; el.style.display = 'none'; });
+    if (stock) stock.outerHTML = '<div class="store-only-box"><b>Available in store only</b><p>Kulfi cannot be delivered. Pick some up at any of our 10 restaurants.</p><a class="btn" href="restaurants.html">Find a restaurant</a></div>';
+  } else if (stock) stock.insertAdjacentHTML('afterend', `<p class="form-note min-note">${mins ? `<b>${mins}</b> ` : ''}${SHOP.damageNote}</p>`);
 
   // Quantity + add to cart
   const qty = $('[data-qty]');
   document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { qty.value = Math.max(1, Math.min(99, (+qty.value || 1) + (+b.dataset.q))); }));
   const add = () => { Cart.add(p.id, option, Math.max(1, +qty.value || 1)); };
   $('[data-cart-form]').addEventListener('submit', e => {
-    e.preventDefault(); add();
+    e.preventDefault(); if (p.storeOnly) return; add();
     toast(`${qty.value} × ${p.name}${option ? ' (' + option + ')' : ''} added to your cart`, true);
     setTimeout(() => openPanel('.drawer'), 350);
   });

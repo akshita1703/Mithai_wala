@@ -23,7 +23,13 @@ document.addEventListener('mw:ready', () => {
   const NOTES = {
     'gift-boxes': '<strong>More gift options and boxes are available in store.</strong> Contact us for more options, or for bulk and corporate gifting.<br><a class="btn btn--ghost" href="about.html#contact">Contact us</a>',
     'namkeen': '<strong>Made fresh in New Zealand, using ingredients bought in New Zealand.</strong> Packed fresh so it travels well to any town in the country.',
-    'kulfi': '<strong>Every kulfi comes on a stick.</strong> Made with NZ milk and kept frozen, then packed with ice packs for delivery.',
+    'kulfi': '<strong>Available in store only. Kulfi cannot be delivered.</strong> Every kulfi comes on a stick, made with NZ milk. Pick some up at any of our 10 restaurants.<br><a class="btn btn--ghost" href="restaurants.html">Find a restaurant</a>',
+    'all': '<strong>We have 100+ varieties of sweets in store.</strong> Our range changes and grows with every festive season. If you want something you can’t see here, contact us and we will make it for you.<br><a class="btn btn--ghost" href="about.html#contact">Contact us</a>',
+    'ladoo': '<strong>We have 100+ varieties of sweets in store.</strong> Our range changes and grows with every festive season. If you want something you can’t see here, contact us and we will make it for you.<br><a class="btn btn--ghost" href="about.html#contact">Contact us</a>',
+    'barfi': '<strong>We have 100+ varieties of sweets in store.</strong> Our range changes and grows with every festive season. If you want something you can’t see here, contact us and we will make it for you.<br><a class="btn btn--ghost" href="about.html#contact">Contact us</a>',
+    'bengali': '<strong>We have 100+ varieties of sweets in store.</strong> Our range changes and grows with every festive season. If you want something you can’t see here, contact us and we will make it for you.<br><a class="btn btn--ghost" href="about.html#contact">Contact us</a>',
+    'dry-fruit': '<strong>We have 100+ varieties of sweets in store.</strong> Our range changes and grows with every festive season. If you want something you can’t see here, contact us and we will make it for you.<br><a class="btn btn--ghost" href="about.html#contact">Contact us</a>',
+    'peda-halwa': '<strong>We have 100+ varieties of sweets in store.</strong> Our range changes and grows with every festive season. If you want something you can’t see here, contact us and we will make it for you.<br><a class="btn btn--ghost" href="about.html#contact">Contact us</a>',
   };
   function catNote() {
     const el = $('[data-cat-note]'); if (!el) return;

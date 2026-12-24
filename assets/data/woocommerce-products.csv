@@ -84,9 +84,9 @@ ID,Type,SKU,Name,Parent,Published,Is featured?,Visibility in catalog,Short descr
 ,variation,MW-JALEBI-500G,Jalebi - 500 g,MW-JALEBI,1,0,visible,,,1,12.5,,,,Weight,500 g,,0,
 ,variation,MW-JALEBI-1KG,Jalebi - 1 kg,MW-JALEBI,1,0,visible,,,1,25,,,,Weight,1 kg,,0,
 ,variable,MW-BALUSAHI,Balusahi,,1,0,visible,"Flaky, glazed balusahi.",Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.,1,,Syrup & Bengali Sweets,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/balusahi.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
-,variation,MW-BALUSAHI-250G,Balusahi - 250 g,MW-BALUSAHI,1,0,visible,,,1,11.25,,,,Weight,250 g,,0,
-,variation,MW-BALUSAHI-500G,Balusahi - 500 g,MW-BALUSAHI,1,0,visible,,,1,22.5,,,,Weight,500 g,,0,
-,variation,MW-BALUSAHI-1KG,Balusahi - 1 kg,MW-BALUSAHI,1,0,visible,,,1,45,,,,Weight,1 kg,,0,
+,variation,MW-BALUSAHI-250G,Balusahi - 250 g,MW-BALUSAHI,1,0,visible,,,1,10,,,,Weight,250 g,,0,
+,variation,MW-BALUSAHI-500G,Balusahi - 500 g,MW-BALUSAHI,1,0,visible,,,1,20,,,,Weight,500 g,,0,
+,variation,MW-BALUSAHI-1KG,Balusahi - 1 kg,MW-BALUSAHI,1,0,visible,,,1,40,,,,Weight,1 kg,,0,
 ,variable,MW-KAJU-BARFI,Kaju Barfi,,1,1,visible,"Smooth cashew barfi (kaju katli), cut into diamonds.",Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.,1,,Kaju & Dry Fruit,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/kaju-barfi.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
 ,variation,MW-KAJU-BARFI-250G,Kaju Barfi - 250 g,MW-KAJU-BARFI,1,0,visible,,,1,11.25,,,,Weight,250 g,,0,
 ,variation,MW-KAJU-BARFI-500G,Kaju Barfi - 500 g,MW-KAJU-BARFI,1,0,visible,,,1,22.5,,,,Weight,500 g,,0,
@@ -95,10 +95,10 @@ ID,Type,SKU,Name,Parent,Published,Is featured?,Visibility in catalog,Short descr
 ,variation,MW-KAJU-KESAR-BARFI-250G,Kaju Kesar Barfi - 250 g,MW-KAJU-KESAR-BARFI,1,0,visible,,,1,12.5,,,,Weight,250 g,,0,
 ,variation,MW-KAJU-KESAR-BARFI-500G,Kaju Kesar Barfi - 500 g,MW-KAJU-KESAR-BARFI,1,0,visible,,,1,25,,,,Weight,500 g,,0,
 ,variation,MW-KAJU-KESAR-BARFI-1KG,Kaju Kesar Barfi - 1 kg,MW-KAJU-KESAR-BARFI,1,0,visible,,,1,50,,,,Weight,1 kg,,0,
-,variable,MW-KAJU-ROLL,Kaju Roll,,1,0,visible,Rolled cashew sweet.,Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.,1,,Kaju & Dry Fruit,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/kaju-roll.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
-,variation,MW-KAJU-ROLL-250G,Kaju Roll - 250 g,MW-KAJU-ROLL,1,0,visible,,,1,12.5,,,,Weight,250 g,,0,
-,variation,MW-KAJU-ROLL-500G,Kaju Roll - 500 g,MW-KAJU-ROLL,1,0,visible,,,1,25,,,,Weight,500 g,,0,
-,variation,MW-KAJU-ROLL-1KG,Kaju Roll - 1 kg,MW-KAJU-ROLL,1,0,visible,,,1,50,,,,Weight,1 kg,,0,
+,variable,MW-KAJU-ROLL,Kaju Kesar Roll,,1,0,visible,"Rolled cashew sweet with a saffron (kesar) centre, finished with silver leaf.",Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.,1,,Kaju & Dry Fruit,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/kaju-roll.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-KAJU-ROLL-250G,Kaju Kesar Roll - 250 g,MW-KAJU-ROLL,1,0,visible,,,1,12.5,,,,Weight,250 g,,0,
+,variation,MW-KAJU-ROLL-500G,Kaju Kesar Roll - 500 g,MW-KAJU-ROLL,1,0,visible,,,1,25,,,,Weight,500 g,,0,
+,variation,MW-KAJU-ROLL-1KG,Kaju Kesar Roll - 1 kg,MW-KAJU-ROLL,1,0,visible,,,1,50,,,,Weight,1 kg,,0,
 ,variable,MW-WATERMELON-KAJU,Watermelon Kaju,,1,1,visible,Cashew sweet shaped and coloured like little watermelon slices.,Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.,1,,Kaju & Dry Fruit,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/watermelon-kaju.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
 ,variation,MW-WATERMELON-KAJU-250G,Watermelon Kaju - 250 g,MW-WATERMELON-KAJU,1,0,visible,,,1,12.5,,,,Weight,250 g,,0,
 ,variation,MW-WATERMELON-KAJU-500G,Watermelon Kaju - 500 g,MW-WATERMELON-KAJU,1,0,visible,,,1,25,,,,Weight,500 g,,0,
@@ -107,10 +107,10 @@ ID,Type,SKU,Name,Parent,Published,Is featured?,Visibility in catalog,Short descr
 ,variation,MW-BADAM-ROLL-250G,Badam Roll - 250 g,MW-BADAM-ROLL,1,0,visible,,,1,12.5,,,,Weight,250 g,,0,
 ,variation,MW-BADAM-ROLL-500G,Badam Roll - 500 g,MW-BADAM-ROLL,1,0,visible,,,1,25,,,,Weight,500 g,,0,
 ,variation,MW-BADAM-ROLL-1KG,Badam Roll - 1 kg,MW-BADAM-ROLL,1,0,visible,,,1,50,,,,Weight,1 kg,,0,
-,variable,MW-BADAM-BARFI,Badam Barfi,,1,0,visible,Almond barfi.,Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.,1,,Kaju & Dry Fruit,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/badam-barfi.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
-,variation,MW-BADAM-BARFI-250G,Badam Barfi - 250 g,MW-BADAM-BARFI,1,0,visible,,,1,12.5,,,,Weight,250 g,,0,
-,variation,MW-BADAM-BARFI-500G,Badam Barfi - 500 g,MW-BADAM-BARFI,1,0,visible,,,1,25,,,,Weight,500 g,,0,
-,variation,MW-BADAM-BARFI-1KG,Badam Barfi - 1 kg,MW-BADAM-BARFI,1,0,visible,,,1,50,,,,Weight,1 kg,,0,
+,variable,MW-BADAM-BARFI,Khoya Badam Barfi,,1,0,visible,Soft khoya barfi topped with sliced almonds and pistachio.,Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.,1,,Kaju & Dry Fruit,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/badam-barfi.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-BADAM-BARFI-250G,Khoya Badam Barfi - 250 g,MW-BADAM-BARFI,1,0,visible,,,1,12.5,,,,Weight,250 g,,0,
+,variation,MW-BADAM-BARFI-500G,Khoya Badam Barfi - 500 g,MW-BADAM-BARFI,1,0,visible,,,1,25,,,,Weight,500 g,,0,
+,variation,MW-BADAM-BARFI-1KG,Khoya Badam Barfi - 1 kg,MW-BADAM-BARFI,1,0,visible,,,1,50,,,,Weight,1 kg,,0,
 ,variable,MW-ANJEER-BARFI,Anjeer Barfi,,1,0,visible,Rich fig barfi.,Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.,1,,Kaju & Dry Fruit,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/anjeer-barfi.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
 ,variation,MW-ANJEER-BARFI-250G,Anjeer Barfi - 250 g,MW-ANJEER-BARFI,1,0,visible,,,1,12.5,,,,Weight,250 g,,0,
 ,variation,MW-ANJEER-BARFI-500G,Anjeer Barfi - 500 g,MW-ANJEER-BARFI,1,0,visible,,,1,25,,,,Weight,500 g,,0,
@@ -123,10 +123,6 @@ ID,Type,SKU,Name,Parent,Published,Is featured?,Visibility in catalog,Short descr
 ,variation,MW-KESAR-PEDA-250G,Kesar Peda - 250 g,MW-KESAR-PEDA,1,0,visible,,,1,10,,,,Weight,250 g,,0,
 ,variation,MW-KESAR-PEDA-500G,Kesar Peda - 500 g,MW-KESAR-PEDA,1,0,visible,,,1,20,,,,Weight,500 g,,0,
 ,variation,MW-KESAR-PEDA-1KG,Kesar Peda - 1 kg,MW-KESAR-PEDA,1,0,visible,,,1,40,,,,Weight,1 kg,,0,
-,variable,MW-SOHAN-HALWA,Sohan Halwa,,1,0,visible,"Dense, chewy sohan halwa with nuts.",Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.,1,,"Peda, Halwa & More",,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/sohan-halwa.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
-,variation,MW-SOHAN-HALWA-250G,Sohan Halwa - 250 g,MW-SOHAN-HALWA,1,0,visible,,,1,8.75,,,,Weight,250 g,,0,
-,variation,MW-SOHAN-HALWA-500G,Sohan Halwa - 500 g,MW-SOHAN-HALWA,1,0,visible,,,1,17.5,,,,Weight,500 g,,0,
-,variation,MW-SOHAN-HALWA-1KG,Sohan Halwa - 1 kg,MW-SOHAN-HALWA,1,0,visible,,,1,35,,,,Weight,1 kg,,0,
 ,variable,MW-KARACHI-HALWA,Karachi Halwa,,1,0,visible,"Glossy, chewy Karachi halwa with nuts.",Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian.,1,,"Peda, Halwa & More",,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/karachi-halwa.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
 ,variation,MW-KARACHI-HALWA-250G,Karachi Halwa - 250 g,MW-KARACHI-HALWA,1,0,visible,,,1,8.75,,,,Weight,250 g,,0,
 ,variation,MW-KARACHI-HALWA-500G,Karachi Halwa - 500 g,MW-KARACHI-HALWA,1,0,visible,,,1,17.5,,,,Weight,500 g,,0,
@@ -193,14 +189,6 @@ ID,Type,SKU,Name,Parent,Published,Is featured?,Visibility in catalog,Short descr
 ,variation,MW-KARELA-MATHRI-250G,Karela Mathri - 250 g,MW-KARELA-MATHRI,1,0,visible,,,1,6.25,,,,Weight,250 g,,0,
 ,variation,MW-KARELA-MATHRI-500G,Karela Mathri - 500 g,MW-KARELA-MATHRI,1,0,visible,,,1,12.5,,,,Weight,500 g,,0,
 ,variation,MW-KARELA-MATHRI-1KG,Karela Mathri - 1 kg,MW-KARELA-MATHRI,1,0,visible,,,1,25,,,,Weight,1 kg,,0,
-,variable,MW-MINI-SAMOSA,Mini Samosa,,1,0,visible,Bite-size crisp samosas for snacking.,"Made fresh in New Zealand using ingredients bought here in New Zealand, then packed fresh so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/mini-samosa.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
-,variation,MW-MINI-SAMOSA-250G,Mini Samosa - 250 g,MW-MINI-SAMOSA,1,0,visible,,,1,5,,,,Weight,250 g,,0,
-,variation,MW-MINI-SAMOSA-500G,Mini Samosa - 500 g,MW-MINI-SAMOSA,1,0,visible,,,1,10,,,,Weight,500 g,,0,
-,variation,MW-MINI-SAMOSA-1KG,Mini Samosa - 1 kg,MW-MINI-SAMOSA,1,0,visible,,,1,20,,,,Weight,1 kg,,0,
-,variable,MW-MINI-KACHORI,Mini Kachori,,1,0,visible,Bite-size crisp kachoris.,"Made fresh in New Zealand using ingredients bought here in New Zealand, then packed fresh so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/mini-kachori.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
-,variation,MW-MINI-KACHORI-250G,Mini Kachori - 250 g,MW-MINI-KACHORI,1,0,visible,,,1,5,,,,Weight,250 g,,0,
-,variation,MW-MINI-KACHORI-500G,Mini Kachori - 500 g,MW-MINI-KACHORI,1,0,visible,,,1,10,,,,Weight,500 g,,0,
-,variation,MW-MINI-KACHORI-1KG,Mini Kachori - 1 kg,MW-MINI-KACHORI,1,0,visible,,,1,20,,,,Weight,1 kg,,0,
 ,variable,MW-BHAKAR-BADI,Bhakar Badi,,1,0,visible,"Spiced, rolled bhakarwadi.","Made fresh in New Zealand using ingredients bought here in New Zealand, then packed fresh so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/bhakar-badi.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
 ,variation,MW-BHAKAR-BADI-250G,Bhakar Badi - 250 g,MW-BHAKAR-BADI,1,0,visible,,,1,5,,,,Weight,250 g,,0,
 ,variation,MW-BHAKAR-BADI-500G,Bhakar Badi - 500 g,MW-BHAKAR-BADI,1,0,visible,,,1,10,,,,Weight,500 g,,0,
@@ -225,20 +213,24 @@ ID,Type,SKU,Name,Parent,Published,Is featured?,Visibility in catalog,Short descr
 ,variation,MW-CASHEWS-SALTED-250G,Salted Cashews - 250 g,MW-CASHEWS-SALTED,1,0,visible,,,1,8.75,,,,Weight,250 g,,0,
 ,variation,MW-CASHEWS-SALTED-500G,Salted Cashews - 500 g,MW-CASHEWS-SALTED,1,0,visible,,,1,17.5,,,,Weight,500 g,,0,
 ,variation,MW-CASHEWS-SALTED-1KG,Salted Cashews - 1 kg,MW-CASHEWS-SALTED,1,0,visible,,,1,35,,,,Weight,1 kg,,0,
+,variable,MW-SALT-PEPPER-KAJU,Salt & Pepper Kaju,,1,0,visible,Roasted whole cashews tossed with salt and cracked black pepper.,"Made fresh in New Zealand using ingredients bought here in New Zealand, then packed fresh so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/salt-pepper-kaju.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
+,variation,MW-SALT-PEPPER-KAJU-250G,Salt & Pepper Kaju - 250 g,MW-SALT-PEPPER-KAJU,1,0,visible,,,1,8.75,,,,Weight,250 g,,0,
+,variation,MW-SALT-PEPPER-KAJU-500G,Salt & Pepper Kaju - 500 g,MW-SALT-PEPPER-KAJU,1,0,visible,,,1,17.5,,,,Weight,500 g,,0,
+,variation,MW-SALT-PEPPER-KAJU-1KG,Salt & Pepper Kaju - 1 kg,MW-SALT-PEPPER-KAJU,1,0,visible,,,1,35,,,,Weight,1 kg,,0,
 ,variable,MW-CASHEWS-MASALA,Masala Cashews,,1,1,visible,Whole cashews roasted with masala.,"Made fresh in New Zealand using ingredients bought here in New Zealand, then packed fresh so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/cashews-masala.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
 ,variation,MW-CASHEWS-MASALA-250G,Masala Cashews - 250 g,MW-CASHEWS-MASALA,1,0,visible,,,1,8.75,,,,Weight,250 g,,0,
 ,variation,MW-CASHEWS-MASALA-500G,Masala Cashews - 500 g,MW-CASHEWS-MASALA,1,0,visible,,,1,17.5,,,,Weight,500 g,,0,
 ,variation,MW-CASHEWS-MASALA-1KG,Masala Cashews - 1 kg,MW-CASHEWS-MASALA,1,0,visible,,,1,35,,,,Weight,1 kg,,0,
-,variable,MW-MALAI-KULFI,Malai Kulfi,,1,0,visible,"Creamy, classic kulfi made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/malai-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
+,variable,MW-MALAI-KULFI,Malai Kulfi,,1,0,visible,"Creamy, classic kulfi made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian. Available in store only: kulfi cannot be delivered.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/malai-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
 ,variation,MW-MALAI-KULFI-4PACK,Malai Kulfi - 4 pack,MW-MALAI-KULFI,1,0,visible,,,1,16,,,,Pack,4 pack,,0,
 ,variation,MW-MALAI-KULFI-8PACK,Malai Kulfi - 8 pack,MW-MALAI-KULFI,1,0,visible,,,1,32,,,,Pack,8 pack,,0,
-,variable,MW-BADAM-PISTA-KULFI,Badam Pista Kulfi,,1,0,visible,"Rich kulfi with almonds (badam) and pistachios, made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/badam-pista-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
+,variable,MW-BADAM-PISTA-KULFI,Badam Pista Kulfi,,1,0,visible,"Rich kulfi with almonds (badam) and pistachios, made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian. Available in store only: kulfi cannot be delivered.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/badam-pista-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
 ,variation,MW-BADAM-PISTA-KULFI-4PACK,Badam Pista Kulfi - 4 pack,MW-BADAM-PISTA-KULFI,1,0,visible,,,1,16,,,,Pack,4 pack,,0,
 ,variation,MW-BADAM-PISTA-KULFI-8PACK,Badam Pista Kulfi - 8 pack,MW-BADAM-PISTA-KULFI,1,0,visible,,,1,32,,,,Pack,8 pack,,0,
-,variable,MW-KESAR-PISTA-KULFI,Kesar Pista Kulfi,,1,0,visible,"Saffron kulfi with pistachio, made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/kesar-pista-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
+,variable,MW-KESAR-PISTA-KULFI,Kesar Pista Kulfi,,1,0,visible,"Saffron kulfi with pistachio, made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian. Available in store only: kulfi cannot be delivered.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/kesar-pista-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
 ,variation,MW-KESAR-PISTA-KULFI-4PACK,Kesar Pista Kulfi - 4 pack,MW-KESAR-PISTA-KULFI,1,0,visible,,,1,16,,,,Pack,4 pack,,0,
 ,variation,MW-KESAR-PISTA-KULFI-8PACK,Kesar Pista Kulfi - 8 pack,MW-KESAR-PISTA-KULFI,1,0,visible,,,1,32,,,,Pack,8 pack,,0,
-,variable,MW-MANGO-KULFI,Mango Kulfi,,1,0,visible,"Creamy kulfi with ripe mango pulp, made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian.,1,,Kulfi,New,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/mango-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
+,variable,MW-MANGO-KULFI,Mango Kulfi,,1,0,visible,"Creamy kulfi with ripe mango pulp, made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian. Available in store only: kulfi cannot be delivered.,1,,Kulfi,New,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/mango-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
 ,variation,MW-MANGO-KULFI-4PACK,Mango Kulfi - 4 pack,MW-MANGO-KULFI,1,0,visible,,,1,16,,,,Pack,4 pack,,0,
 ,variation,MW-MANGO-KULFI-8PACK,Mango Kulfi - 8 pack,MW-MANGO-KULFI,1,0,visible,,,1,32,,,,Pack,8 pack,,0,
 ,variable,MW-MITHAI-GIFT-BOX,Assorted Sweets Gift Box,,1,1,visible,A Mithaiwala gift box filled with an assortment of our sweets. Tell us your favourites in the order note.,"Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian. For bulk or corporate gifting, contact us for a quote.",1,,Gift Boxes,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/mithai-gift-box.jpg,Size,"Medium, Large",1,0,Large

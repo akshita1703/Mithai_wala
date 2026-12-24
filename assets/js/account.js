@@ -70,6 +70,10 @@ document.addEventListener('mw:ready', () => {
           <button class="btn btn--ghost btn--block" type="submit">Create account</button>
         </form>
       </div>
+      <div class="guest-card">
+        <div><span class="eyebrow">No account needed</span><h2>Checkout as a guest</h2><p class="muted">Order without signing in. Just add your delivery details at checkout.</p></div>
+        <a class="btn btn--gold" href="checkout.html">Continue as guest</a>
+      </div>
       <div class="track-card" id="track">
         <span class="eyebrow">No account needed</span>
         <h2>Track an order</h2>
