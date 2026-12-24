@@ -484,13 +484,15 @@ write('assets/images/pattern-jaali.svg', jaali);
 categories.forEach((c, i) => write(`assets/images/categories/${c.slug}.svg`, productScene(c.art, c.bg, 100 + i)));
 products.forEach((p, i) => write(`assets/images/products/${p.id}.svg`, productScene(p.art, p.bg, 200 + i)));
 
-const photo = (name, fallback) => fs.existsSync(path.join(IMG, 'photos', name + '.jpg')) ? `assets/images/photos/${name}.jpg` : fallback;
-const thumb = name => fs.existsSync(path.join(IMG, 'photos', 'thumbs', name + '.jpg')) ? `assets/images/photos/thumbs/${name}.jpg` : null;
+// ?v= changes whenever a photo file changes, so browsers fetch the new photo instead of a cached copy.
+const ver = file => '?v=' + Math.round(fs.statSync(file).mtimeMs / 1000).toString(36);
+const photo = (name, fallback) => { const file = path.join(IMG, 'photos', name + '.jpg'); return fs.existsSync(file) ? `assets/images/photos/${name}.jpg${ver(file)}` : fallback; };
+const thumb = name => { const file = path.join(IMG, 'photos', 'thumbs', name + '.jpg'); return fs.existsSync(file) ? `assets/images/photos/thumbs/${name}.jpg${ver(file)}` : null; };
 const shopData = {
   categories: categories.map(({ slug, name, blurb }) => ({ slug, name, blurb, image: photo('cat-' + slug, `assets/images/categories/${slug}.svg`), illustration: `assets/images/categories/${slug}.svg` })),
   products: products.map(p => ({
     id: p.id, name: p.name, category: p.cat, price: p.price, image: photo(p.id, `assets/images/products/${p.id}.svg`), thumb: thumb(p.id),
-    gallery: [2, 3, 4, 5].map(n => p.id + '-' + n).filter(n => fs.existsSync(path.join(IMG, 'photos', n + '.jpg'))).map(n => `assets/images/photos/${n}.jpg`),
+    gallery: [2, 3, 4, 5].map(n => p.id + '-' + n).filter(n => fs.existsSync(path.join(IMG, 'photos', n + '.jpg'))).map(n => `assets/images/photos/${n}.jpg${ver(path.join(IMG, 'photos', n + '.jpg'))}`),
     storeOnly: p.cat === 'kulfi', // client, 24 Dec 2026: kulfi is sold in store only and cannot be delivered illustration: `assets/images/products/${p.id}.svg`,
     short: p.short, description: DESC[p.cat] || BASE, shelfLife: SHELF[p.cat],
     badge: p.badge || null, featured: !!p.featured, perKg: p.prices ? null : p.price,
