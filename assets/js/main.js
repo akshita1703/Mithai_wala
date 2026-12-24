@@ -677,7 +677,7 @@
       const render = cat => {
         // Products with a real shop photo come first.
         const list = DATA.products.filter(p => cat === 'all' ? p.featured : p.category === cat)
-          .sort((a, b) => b.image.endsWith('.jpg') - a.image.endsWith('.jpg')).slice(0, 8);
+          .sort((a, b) => b.image.includes('.jpg') - a.image.includes('.jpg')).slice(0, 8);
         grid.innerHTML = list.map(productCard).join('');
       };
       render('all');
