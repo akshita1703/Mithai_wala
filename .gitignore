@@ -1,0 +1,5 @@
+
+# WordPress theme build output (rebuild with: node tools/build-wp-theme.js)
+wordpress/build/
+deliverables/mithaiwala-wordpress-theme.zip
+wordpress/LOCAL-TEST.txt
