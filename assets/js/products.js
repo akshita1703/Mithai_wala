@@ -1656,7 +1656,7 @@ window.MW_DATA = {
       "id": "bhakar-badi",
       "name": "Bhakar Badi",
       "category": "namkeen",
-      "price": 20,
+      "price": 25,
       "image": "assets/images/photos/bhakar-badi.jpg?v=tq36q9",
       "thumb": "assets/images/photos/thumbs/bhakar-badi.jpg?v=tqlqnf",
       "gallery": [],
@@ -1666,21 +1666,21 @@ window.MW_DATA = {
       "shelfLife": "30 days",
       "badge": null,
       "featured": false,
-      "perKg": 20,
+      "perKg": 25,
       "options": {
         "label": "Weight",
         "values": [
           {
             "label": "250 g",
-            "price": 5
+            "price": 6.25
           },
           {
             "label": "500 g",
-            "price": 10
+            "price": 12.5
           },
           {
             "label": "1 kg",
-            "price": 20
+            "price": 25
           }
         ]
       }
@@ -1689,7 +1689,7 @@ window.MW_DATA = {
       "id": "masala-peas",
       "name": "Masala Green Peas",
       "category": "namkeen",
-      "price": 20,
+      "price": 25,
       "image": "assets/images/photos/masala-peas.jpg?v=tq30xc",
       "thumb": "assets/images/photos/thumbs/masala-peas.jpg?v=tqlqnf",
       "gallery": [],
@@ -1699,21 +1699,21 @@ window.MW_DATA = {
       "shelfLife": "30 days",
       "badge": null,
       "featured": false,
-      "perKg": 20,
+      "perKg": 25,
       "options": {
         "label": "Weight",
         "values": [
           {
             "label": "250 g",
-            "price": 5
+            "price": 6.25
           },
           {
             "label": "500 g",
-            "price": 10
+            "price": 12.5
           },
           {
             "label": "1 kg",
-            "price": 20
+            "price": 25
           }
         ]
       }
@@ -1722,7 +1722,7 @@ window.MW_DATA = {
       "id": "peanuts-salted",
       "name": "Salted Peanuts",
       "category": "namkeen",
-      "price": 20,
+      "price": 25,
       "image": "assets/images/photos/peanuts-salted.jpg?v=tq36ta",
       "thumb": "assets/images/photos/thumbs/peanuts-salted.jpg?v=tqlqnf",
       "gallery": [],
@@ -1732,21 +1732,21 @@ window.MW_DATA = {
       "shelfLife": "30 days",
       "badge": null,
       "featured": false,
-      "perKg": 20,
+      "perKg": 25,
       "options": {
         "label": "Weight",
         "values": [
           {
             "label": "250 g",
-            "price": 5
+            "price": 6.25
           },
           {
             "label": "500 g",
-            "price": 10
+            "price": 12.5
           },
           {
             "label": "1 kg",
-            "price": 20
+            "price": 25
           }
         ]
       }
@@ -1755,7 +1755,7 @@ window.MW_DATA = {
       "id": "masala-peanuts",
       "name": "Masala Peanuts",
       "category": "namkeen",
-      "price": 20,
+      "price": 25,
       "image": "assets/images/photos/masala-peanuts.jpg?v=tq33mb",
       "thumb": "assets/images/photos/thumbs/masala-peanuts.jpg?v=tqlqnf",
       "gallery": [],
@@ -1765,21 +1765,21 @@ window.MW_DATA = {
       "shelfLife": "30 days",
       "badge": null,
       "featured": false,
-      "perKg": 20,
+      "perKg": 25,
       "options": {
         "label": "Weight",
         "values": [
           {
             "label": "250 g",
-            "price": 5
+            "price": 6.25
           },
           {
             "label": "500 g",
-            "price": 10
+            "price": 12.5
           },
           {
             "label": "1 kg",
-            "price": 20
+            "price": 25
           }
         ]
       }
@@ -1935,12 +1935,8 @@ window.MW_DATA = {
         "label": "Pack",
         "values": [
           {
-            "label": "4 pack",
-            "price": 16
-          },
-          {
-            "label": "8 pack",
-            "price": 32
+            "label": "1 piece",
+            "price": 4
           }
         ]
       }
@@ -1964,12 +1960,8 @@ window.MW_DATA = {
         "label": "Pack",
         "values": [
           {
-            "label": "4 pack",
-            "price": 16
-          },
-          {
-            "label": "8 pack",
-            "price": 32
+            "label": "1 piece",
+            "price": 4
           }
         ]
       }
@@ -1993,12 +1985,8 @@ window.MW_DATA = {
         "label": "Pack",
         "values": [
           {
-            "label": "4 pack",
-            "price": 16
-          },
-          {
-            "label": "8 pack",
-            "price": 32
+            "label": "1 piece",
+            "price": 4
           }
         ]
       }
@@ -2022,12 +2010,8 @@ window.MW_DATA = {
         "label": "Pack",
         "values": [
           {
-            "label": "4 pack",
-            "price": 16
-          },
-          {
-            "label": "8 pack",
-            "price": 32
+            "label": "1 piece",
+            "price": 4
           }
         ]
       }

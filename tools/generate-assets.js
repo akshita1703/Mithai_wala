@@ -442,21 +442,21 @@ const products = [
   P('gol-mathri', 'Gol Mathri', 'namkeen', 25, 'bhujia', 'Classic round mathri.'),
   P('tikoni-mathri', 'Tikoni Mathri', 'namkeen', 25, 'bhujia', 'Triangle (tikoni) mathri.'),
   P('karela-mathri', 'Karela Mathri', 'namkeen', 25, 'bhujia', 'Mathri twisted into karela shapes.'),
-  P('bhakar-badi', 'Bhakar Badi', 'namkeen', 20, 'bhujia', 'Spiced, rolled bhakarwadi.'),
-  P('masala-peas', 'Masala Green Peas', 'namkeen', 20, 'kaju', 'Crunchy roasted green peas with spices.'),
-  P('peanuts-salted', 'Salted Peanuts', 'namkeen', 20, 'kaju', 'Roasted, salted peanuts.'),
-  P('masala-peanuts', 'Masala Peanuts', 'namkeen', 20, 'kaju', 'Spice-coated, crunchy peanuts.'),
+  P('bhakar-badi', 'Bhakar Badi', 'namkeen', 25, 'bhujia', 'Spiced, rolled bhakarwadi.'),
+  P('masala-peas', 'Masala Green Peas', 'namkeen', 25, 'kaju', 'Crunchy roasted green peas with spices.'),
+  P('peanuts-salted', 'Salted Peanuts', 'namkeen', 25, 'kaju', 'Roasted, salted peanuts.'),
+  P('masala-peanuts', 'Masala Peanuts', 'namkeen', 25, 'kaju', 'Spice-coated, crunchy peanuts.'),
   P('almonds-masala', 'Masala Almonds', 'namkeen', 35, 'kaju', 'Roasted almonds tossed in masala.'),
   P('cashews-salted', 'Salted Cashews', 'namkeen', 35, 'kaju', 'Roasted, salted whole cashews.'),
   // Added at the client's request (24 Dec 2026). Price assumed the same as the other cashews: confirm with the client.
   P('salt-pepper-kaju', 'Salt & Pepper Kaju', 'namkeen', 35, 'kaju', 'Roasted whole cashews tossed with salt and cracked black pepper.'),
   P('cashews-masala', 'Masala Cashews', 'namkeen', 35, 'kaju', 'Whole cashews roasted with masala.', { featured: true }),
-  // Kulfi (menu price $4 each)
-  P('malai-kulfi', 'Malai Kulfi', 'kulfi', 4, 'kulfi-malai', 'Creamy, classic kulfi made with NZ milk and set on a stick.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
-  P('badam-pista-kulfi', 'Badam Pista Kulfi', 'kulfi', 4, 'kulfi-pista', 'Rich kulfi with almonds (badam) and pistachios, made with NZ milk and set on a stick.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
-  P('kesar-pista-kulfi', 'Kesar Pista Kulfi', 'kulfi', 4, 'kulfi-kesar', 'Saffron kulfi with pistachio, made with NZ milk and set on a stick.', { prices: [['4 pack', 16], ['8 pack', 32]] }),
+  // Kulfi: $4 per piece (client, 28 Dec 2026)
+  P('malai-kulfi', 'Malai Kulfi', 'kulfi', 4, 'kulfi-malai', 'Creamy, classic kulfi made with NZ milk and set on a stick.', { prices: [['1 piece', 4]] }),
+  P('badam-pista-kulfi', 'Badam Pista Kulfi', 'kulfi', 4, 'kulfi-pista', 'Rich kulfi with almonds (badam) and pistachios, made with NZ milk and set on a stick.', { prices: [['1 piece', 4]] }),
+  P('kesar-pista-kulfi', 'Kesar Pista Kulfi', 'kulfi', 4, 'kulfi-kesar', 'Saffron kulfi with pistachio, made with NZ milk and set on a stick.', { prices: [['1 piece', 4]] }),
   // Mango Kulfi added at the client's request (round 2). All kulfi are $4.00 each, confirmed by the client on 19 Dec 2026.
-  P('mango-kulfi', 'Mango Kulfi', 'kulfi', 4, 'kulfi-mango', 'Creamy kulfi with ripe mango pulp, made with NZ milk and set on a stick.', { badge: 'New', prices: [['4 pack', 16], ['8 pack', 32]] }),
+  P('mango-kulfi', 'Mango Kulfi', 'kulfi', 4, 'kulfi-mango', 'Creamy kulfi with ripe mango pulp, made with NZ milk and set on a stick.', { badge: 'New', prices: [['1 piece', 4]] }),
   // Gift boxes
   // Gift boxes: sizes and prices from the "Mithai Boxes" menu on the Henderson ordering site, less its 5% app mark-up
   // (Assorted $31.50/$52.50, Kaju Barfi $26.30/$52.50, Dry Fruit Jars $26.30-$63, Dry Fruit Boxes $36.80-$52.50).

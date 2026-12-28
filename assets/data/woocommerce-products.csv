@@ -190,21 +190,21 @@ ID,Type,SKU,Name,Parent,Published,Is featured?,Visibility in catalog,Short descr
 ,variation,MW-KARELA-MATHRI-500G,Karela Mathri - 500 g,MW-KARELA-MATHRI,1,0,visible,,,1,12.5,,,,Weight,500 g,,0,
 ,variation,MW-KARELA-MATHRI-1KG,Karela Mathri - 1 kg,MW-KARELA-MATHRI,1,0,visible,,,1,25,,,,Weight,1 kg,,0,
 ,variable,MW-BHAKAR-BADI,Bhakar Badi,,1,0,visible,"Spiced, rolled bhakarwadi.","Made fresh in New Zealand using ingredients bought here in New Zealand, then packed fresh so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/bhakar-badi.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
-,variation,MW-BHAKAR-BADI-250G,Bhakar Badi - 250 g,MW-BHAKAR-BADI,1,0,visible,,,1,5,,,,Weight,250 g,,0,
-,variation,MW-BHAKAR-BADI-500G,Bhakar Badi - 500 g,MW-BHAKAR-BADI,1,0,visible,,,1,10,,,,Weight,500 g,,0,
-,variation,MW-BHAKAR-BADI-1KG,Bhakar Badi - 1 kg,MW-BHAKAR-BADI,1,0,visible,,,1,20,,,,Weight,1 kg,,0,
+,variation,MW-BHAKAR-BADI-250G,Bhakar Badi - 250 g,MW-BHAKAR-BADI,1,0,visible,,,1,6.25,,,,Weight,250 g,,0,
+,variation,MW-BHAKAR-BADI-500G,Bhakar Badi - 500 g,MW-BHAKAR-BADI,1,0,visible,,,1,12.5,,,,Weight,500 g,,0,
+,variation,MW-BHAKAR-BADI-1KG,Bhakar Badi - 1 kg,MW-BHAKAR-BADI,1,0,visible,,,1,25,,,,Weight,1 kg,,0,
 ,variable,MW-MASALA-PEAS,Masala Green Peas,,1,0,visible,Crunchy roasted green peas with spices.,"Made fresh in New Zealand using ingredients bought here in New Zealand, then packed fresh so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/masala-peas.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
-,variation,MW-MASALA-PEAS-250G,Masala Green Peas - 250 g,MW-MASALA-PEAS,1,0,visible,,,1,5,,,,Weight,250 g,,0,
-,variation,MW-MASALA-PEAS-500G,Masala Green Peas - 500 g,MW-MASALA-PEAS,1,0,visible,,,1,10,,,,Weight,500 g,,0,
-,variation,MW-MASALA-PEAS-1KG,Masala Green Peas - 1 kg,MW-MASALA-PEAS,1,0,visible,,,1,20,,,,Weight,1 kg,,0,
+,variation,MW-MASALA-PEAS-250G,Masala Green Peas - 250 g,MW-MASALA-PEAS,1,0,visible,,,1,6.25,,,,Weight,250 g,,0,
+,variation,MW-MASALA-PEAS-500G,Masala Green Peas - 500 g,MW-MASALA-PEAS,1,0,visible,,,1,12.5,,,,Weight,500 g,,0,
+,variation,MW-MASALA-PEAS-1KG,Masala Green Peas - 1 kg,MW-MASALA-PEAS,1,0,visible,,,1,25,,,,Weight,1 kg,,0,
 ,variable,MW-PEANUTS-SALTED,Salted Peanuts,,1,0,visible,"Roasted, salted peanuts.","Made fresh in New Zealand using ingredients bought here in New Zealand, then packed fresh so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/peanuts-salted.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
-,variation,MW-PEANUTS-SALTED-250G,Salted Peanuts - 250 g,MW-PEANUTS-SALTED,1,0,visible,,,1,5,,,,Weight,250 g,,0,
-,variation,MW-PEANUTS-SALTED-500G,Salted Peanuts - 500 g,MW-PEANUTS-SALTED,1,0,visible,,,1,10,,,,Weight,500 g,,0,
-,variation,MW-PEANUTS-SALTED-1KG,Salted Peanuts - 1 kg,MW-PEANUTS-SALTED,1,0,visible,,,1,20,,,,Weight,1 kg,,0,
+,variation,MW-PEANUTS-SALTED-250G,Salted Peanuts - 250 g,MW-PEANUTS-SALTED,1,0,visible,,,1,6.25,,,,Weight,250 g,,0,
+,variation,MW-PEANUTS-SALTED-500G,Salted Peanuts - 500 g,MW-PEANUTS-SALTED,1,0,visible,,,1,12.5,,,,Weight,500 g,,0,
+,variation,MW-PEANUTS-SALTED-1KG,Salted Peanuts - 1 kg,MW-PEANUTS-SALTED,1,0,visible,,,1,25,,,,Weight,1 kg,,0,
 ,variable,MW-MASALA-PEANUTS,Masala Peanuts,,1,0,visible,"Spice-coated, crunchy peanuts.","Made fresh in New Zealand using ingredients bought here in New Zealand, then packed fresh so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/masala-peanuts.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
-,variation,MW-MASALA-PEANUTS-250G,Masala Peanuts - 250 g,MW-MASALA-PEANUTS,1,0,visible,,,1,5,,,,Weight,250 g,,0,
-,variation,MW-MASALA-PEANUTS-500G,Masala Peanuts - 500 g,MW-MASALA-PEANUTS,1,0,visible,,,1,10,,,,Weight,500 g,,0,
-,variation,MW-MASALA-PEANUTS-1KG,Masala Peanuts - 1 kg,MW-MASALA-PEANUTS,1,0,visible,,,1,20,,,,Weight,1 kg,,0,
+,variation,MW-MASALA-PEANUTS-250G,Masala Peanuts - 250 g,MW-MASALA-PEANUTS,1,0,visible,,,1,6.25,,,,Weight,250 g,,0,
+,variation,MW-MASALA-PEANUTS-500G,Masala Peanuts - 500 g,MW-MASALA-PEANUTS,1,0,visible,,,1,12.5,,,,Weight,500 g,,0,
+,variation,MW-MASALA-PEANUTS-1KG,Masala Peanuts - 1 kg,MW-MASALA-PEANUTS,1,0,visible,,,1,25,,,,Weight,1 kg,,0,
 ,variable,MW-ALMONDS-MASALA,Masala Almonds,,1,0,visible,Roasted almonds tossed in masala.,"Made fresh in New Zealand using ingredients bought here in New Zealand, then packed fresh so it travels well to any town in the country. 100% vegetarian.",1,,Namkeen,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/almonds-masala.jpg,Weight,"250 g, 500 g, 1 kg",1,0,500 g
 ,variation,MW-ALMONDS-MASALA-250G,Masala Almonds - 250 g,MW-ALMONDS-MASALA,1,0,visible,,,1,8.75,,,,Weight,250 g,,0,
 ,variation,MW-ALMONDS-MASALA-500G,Masala Almonds - 500 g,MW-ALMONDS-MASALA,1,0,visible,,,1,17.5,,,,Weight,500 g,,0,
@@ -221,18 +221,14 @@ ID,Type,SKU,Name,Parent,Published,Is featured?,Visibility in catalog,Short descr
 ,variation,MW-CASHEWS-MASALA-250G,Masala Cashews - 250 g,MW-CASHEWS-MASALA,1,0,visible,,,1,8.75,,,,Weight,250 g,,0,
 ,variation,MW-CASHEWS-MASALA-500G,Masala Cashews - 500 g,MW-CASHEWS-MASALA,1,0,visible,,,1,17.5,,,,Weight,500 g,,0,
 ,variation,MW-CASHEWS-MASALA-1KG,Masala Cashews - 1 kg,MW-CASHEWS-MASALA,1,0,visible,,,1,35,,,,Weight,1 kg,,0,
-,variable,MW-MALAI-KULFI,Malai Kulfi,,1,0,visible,"Creamy, classic kulfi made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian. Available in store only: kulfi cannot be delivered.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/malai-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
-,variation,MW-MALAI-KULFI-4PACK,Malai Kulfi - 4 pack,MW-MALAI-KULFI,1,0,visible,,,1,16,,,,Pack,4 pack,,0,
-,variation,MW-MALAI-KULFI-8PACK,Malai Kulfi - 8 pack,MW-MALAI-KULFI,1,0,visible,,,1,32,,,,Pack,8 pack,,0,
-,variable,MW-BADAM-PISTA-KULFI,Badam Pista Kulfi,,1,0,visible,"Rich kulfi with almonds (badam) and pistachios, made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian. Available in store only: kulfi cannot be delivered.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/badam-pista-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
-,variation,MW-BADAM-PISTA-KULFI-4PACK,Badam Pista Kulfi - 4 pack,MW-BADAM-PISTA-KULFI,1,0,visible,,,1,16,,,,Pack,4 pack,,0,
-,variation,MW-BADAM-PISTA-KULFI-8PACK,Badam Pista Kulfi - 8 pack,MW-BADAM-PISTA-KULFI,1,0,visible,,,1,32,,,,Pack,8 pack,,0,
-,variable,MW-KESAR-PISTA-KULFI,Kesar Pista Kulfi,,1,0,visible,"Saffron kulfi with pistachio, made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian. Available in store only: kulfi cannot be delivered.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/kesar-pista-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
-,variation,MW-KESAR-PISTA-KULFI-4PACK,Kesar Pista Kulfi - 4 pack,MW-KESAR-PISTA-KULFI,1,0,visible,,,1,16,,,,Pack,4 pack,,0,
-,variation,MW-KESAR-PISTA-KULFI-8PACK,Kesar Pista Kulfi - 8 pack,MW-KESAR-PISTA-KULFI,1,0,visible,,,1,32,,,,Pack,8 pack,,0,
-,variable,MW-MANGO-KULFI,Mango Kulfi,,1,0,visible,"Creamy kulfi with ripe mango pulp, made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian. Available in store only: kulfi cannot be delivered.,1,,Kulfi,New,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/mango-kulfi.jpg,Pack,"4 pack, 8 pack",1,0,8 pack
-,variation,MW-MANGO-KULFI-4PACK,Mango Kulfi - 4 pack,MW-MANGO-KULFI,1,0,visible,,,1,16,,,,Pack,4 pack,,0,
-,variation,MW-MANGO-KULFI-8PACK,Mango Kulfi - 8 pack,MW-MANGO-KULFI,1,0,visible,,,1,32,,,,Pack,8 pack,,0,
+,variable,MW-MALAI-KULFI,Malai Kulfi,,1,0,visible,"Creamy, classic kulfi made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian. Available in store only: kulfi cannot be delivered.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/malai-kulfi.jpg,Pack,1 piece,1,0,1 piece
+,variation,MW-MALAI-KULFI-1PIECE,Malai Kulfi - 1 piece,MW-MALAI-KULFI,1,0,visible,,,1,4,,,,Pack,1 piece,,0,
+,variable,MW-BADAM-PISTA-KULFI,Badam Pista Kulfi,,1,0,visible,"Rich kulfi with almonds (badam) and pistachios, made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian. Available in store only: kulfi cannot be delivered.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/badam-pista-kulfi.jpg,Pack,1 piece,1,0,1 piece
+,variation,MW-BADAM-PISTA-KULFI-1PIECE,Badam Pista Kulfi - 1 piece,MW-BADAM-PISTA-KULFI,1,0,visible,,,1,4,,,,Pack,1 piece,,0,
+,variable,MW-KESAR-PISTA-KULFI,Kesar Pista Kulfi,,1,0,visible,"Saffron kulfi with pistachio, made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian. Available in store only: kulfi cannot be delivered.,1,,Kulfi,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/kesar-pista-kulfi.jpg,Pack,1 piece,1,0,1 piece
+,variation,MW-KESAR-PISTA-KULFI-1PIECE,Kesar Pista Kulfi - 1 piece,MW-KESAR-PISTA-KULFI,1,0,visible,,,1,4,,,,Pack,1 piece,,0,
+,variable,MW-MANGO-KULFI,Mango Kulfi,,1,0,visible,"Creamy kulfi with ripe mango pulp, made with NZ milk and set on a stick.",Made with NZ milk and kept frozen. 100% vegetarian. Available in store only: kulfi cannot be delivered.,1,,Kulfi,New,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/mango-kulfi.jpg,Pack,1 piece,1,0,1 piece
+,variation,MW-MANGO-KULFI-1PIECE,Mango Kulfi - 1 piece,MW-MANGO-KULFI,1,0,visible,,,1,4,,,,Pack,1 piece,,0,
 ,variable,MW-MITHAI-GIFT-BOX,Assorted Sweets Gift Box,,1,1,visible,A Mithaiwala gift box filled with an assortment of our sweets. Tell us your favourites in the order note.,"Made fresh in our New Zealand kitchens with NZ milk and NZ ghee. 100% vegetarian. For bulk or corporate gifting, contact us for a quote.",1,,Gift Boxes,,https://YOUR-DOMAIN.com/wp-content/uploads/mithaiwala/mithai-gift-box.jpg,Size,"Medium, Large",1,0,Large
 ,variation,MW-MITHAI-GIFT-BOX-MEDIUM,Assorted Sweets Gift Box - Medium,MW-MITHAI-GIFT-BOX,1,0,visible,,,1,30,,,,Size,Medium,,0,
 ,variation,MW-MITHAI-GIFT-BOX-LARGE,Assorted Sweets Gift Box - Large,MW-MITHAI-GIFT-BOX,1,0,visible,,,1,50,,,,Size,Large,,0,
