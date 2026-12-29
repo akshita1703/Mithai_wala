@@ -65,6 +65,12 @@ add_filter( 'body_class', function ( $classes ) {
 	return array_unique( $classes );
 } );
 
+// The site's own pages carry WooCommerce class names (ul.products, li.product ...) and are fully styled by
+// style.css, so WooCommerce's stylesheets stay off them; they would squeeze the product grid.
+add_filter( 'woocommerce_enqueue_styles', function ( $styles ) {
+	return mw_page() ? array() : $styles;
+} );
+
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'mw-fonts', 'https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,401,501&f[]=switzer@300,400,500,600&display=swap', array(), null );
 	wp_enqueue_style( 'mw-fonts-hindi', 'https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap', array(), null );
@@ -75,7 +81,9 @@ add_action( 'wp_enqueue_scripts', function () {
 			$deps[] = $h;
 		}
 	}
-	wp_enqueue_style( 'mw-wp', MW_URI . 'assets-wp/wp.css', $deps, mw_asset_ver( 'assets-wp/wp.css' ) );
+	if ( ! mw_page() ) { // wp.css styles WooCommerce's own pages (checkout, My account) only.
+		wp_enqueue_style( 'mw-wp', MW_URI . 'assets-wp/wp.css', $deps, mw_asset_ver( 'assets-wp/wp.css' ) );
+	}
 
 	wp_enqueue_script( 'mw-wp-cart', MW_URI . 'assets-wp/wp-cart.js', array(), mw_asset_ver( 'assets-wp/wp-cart.js' ), true );
 	wp_add_inline_script( 'mw-wp-cart', 'window.MW_WP = ' . wp_json_encode( mw_client_config() ) . ';' . "\n" . 'window.MW_DATA = ' . wp_json_encode( mw_shop_data() ) . ';', 'before' );

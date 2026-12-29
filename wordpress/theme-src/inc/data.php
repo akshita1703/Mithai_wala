@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-const MW_DATA_CACHE = 'mw_shop_data_v1';
+const MW_DATA_CACHE = 'mw_shop_data_v2';
 
 function mw_img( $id, $size ) {
 	$s = $id ? wp_get_attachment_image_src( $id, $size ) : false;
@@ -67,7 +67,7 @@ function mw_shop_data() {
 		$cats[] = array(
 			'slug'  => $t->slug,
 			'name'  => html_entity_decode( $t->name ),
-			'blurb' => wp_strip_all_tags( $t->description ),
+			'blurb' => html_entity_decode( wp_strip_all_tags( $t->description ), ENT_QUOTES ),
 			'image' => $thumb ? mw_img( $thumb, 'large' ) : MW_URI . 'assets/images/categories/' . $t->slug . '.svg',
 		);
 	}
@@ -86,8 +86,8 @@ function mw_shop_data() {
 			'thumb'       => $img ? mw_img( $img, 'woocommerce_thumbnail' ) : null,
 			'gallery'     => array_values( array_filter( array_map( function ( $g ) { return mw_img( $g, 'large' ); }, $p->get_gallery_image_ids() ) ) ),
 			'storeOnly'   => mw_store_only( $p ),
-			'short'       => trim( wp_strip_all_tags( $p->get_short_description() ) ),
-			'description' => trim( wp_strip_all_tags( $p->get_description() ) ),
+			'short'       => trim( html_entity_decode( wp_strip_all_tags( $p->get_short_description() ), ENT_QUOTES ) ),
+			'description' => trim( html_entity_decode( wp_strip_all_tags( $p->get_description() ), ENT_QUOTES ) ),
 			'shelfLife'   => $p->get_meta( '_mw_shelf_life' ) ? $p->get_meta( '_mw_shelf_life' ) : null,
 			'badge'       => $p->get_meta( '_mw_badge' ) ? $p->get_meta( '_mw_badge' ) : null,
 			'featured'    => $p->get_featured(),
